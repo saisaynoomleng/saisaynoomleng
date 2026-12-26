@@ -10,7 +10,10 @@
     "format": "biome format --write",
     "storybook": "storybook dev -p 6006",
     "build-storybook": "storybook build",
-    "email": "email dev --port 4000 --dir ./src/components/emails"
+    "email": "email dev --port 4000 --dir ./src/components/emails",
+    "db:push": "drizzle-kit push",
+    "db:migrate": "drizzle-kit migrate",
+    "db:generate": "drizzle-kit generate"
   },
   "dependencies": {
     "@base-ui/react": "1.10.0",

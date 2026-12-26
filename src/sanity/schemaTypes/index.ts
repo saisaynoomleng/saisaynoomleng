@@ -1,5 +1,10 @@
-import { type SchemaTypeDefinition } from 'sanity'
+import { type SchemaTypeDefinition } from 'sanity';
+import { blockContent, imageWithAlt } from './share.type';
 
 export const schema: { types: SchemaTypeDefinition[] } = {
-  types: [],
-}
+  types: [
+    // share types
+    imageWithAlt,
+    blockContent,
+  ],
+};

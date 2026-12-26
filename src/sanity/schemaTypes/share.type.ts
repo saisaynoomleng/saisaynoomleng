@@ -50,3 +50,75 @@ export const blockContent = defineType({
     }),
   ],
 });
+
+export const seo = defineType({
+  name: 'seo',
+  type: 'object',
+  fields: [
+    defineField({
+      name: 'metaTitle',
+      type: 'string',
+    }),
+    defineField({
+      name: 'metaDescription',
+      type: 'text',
+    }),
+    defineField({
+      name: 'noIndex',
+      type: 'boolean',
+      initialValue: false,
+    }),
+    defineField({
+      name: 'ogIimage',
+      type: 'imageWithAlt',
+    }),
+  ],
+});
+
+export const socialLink = defineType({
+  name: 'socialLink',
+  type: 'object',
+  fields: [
+    defineField({
+      name: 'platform',
+      type: 'string',
+      options: {
+        list: [
+          { title: 'GitHub', value: 'git_hub' },
+          { title: 'LinkedIn', value: 'linked_in' },
+          { title: 'LeetCode', value: 'leet_code' },
+        ],
+        layout: 'radio',
+      },
+    }),
+    defineField({
+      name: 'url',
+      type: 'url',
+    }),
+  ],
+});
+
+export const navLink = defineType({
+  name: 'navLink',
+  type: 'object',
+  fields: [
+    defineField({
+      name: 'label',
+      type: 'string',
+    }),
+    defineField({
+      name: 'href',
+      type: 'string',
+    }),
+    defineField({
+      name: 'isButton',
+      type: 'boolean',
+      initialValue: false,
+    }),
+    defineField({
+      name: 'isExternal',
+      type: 'boolean',
+      initialValue: false,
+    }),
+  ],
+});

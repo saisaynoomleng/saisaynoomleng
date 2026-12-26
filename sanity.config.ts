@@ -27,4 +27,7 @@ export default defineConfig({
     visionTool({ defaultApiVersion: apiVersion }),
     media(),
   ],
+  document: {
+    singletons: ['siteSettings', 'about-me'],
+  },
 });

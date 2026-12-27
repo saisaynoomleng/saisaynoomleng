@@ -1,4 +1,4 @@
-import { defineField, defineType } from 'sanity';
+import { defineArrayMember, defineField, defineType } from 'sanity';
 import { RiRobot2Line } from 'react-icons/ri';
 
 export const aboutMeType = defineType({
@@ -7,30 +7,35 @@ export const aboutMeType = defineType({
   icon: RiRobot2Line,
   fields: [
     defineField({
-      name: 'education',
-      type: 'object',
-      fields: [
-        defineField({
-          name: 'name',
-          type: 'string',
-          description: 'School name',
-        }),
-        defineField({
-          name: 'degree',
-          type: 'string',
-        }),
-        defineField({
-          name: 'isBreak',
-          type: 'boolean',
-          initialValue: false,
-        }),
-        defineField({
-          name: 'startedAt',
-          type: 'date',
-        }),
-        defineField({
-          name: 'endedAt',
-          type: 'date',
+      name: 'educations',
+      type: 'array',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          fields: [
+            defineField({
+              name: 'name',
+              type: 'string',
+              description: 'School name',
+            }),
+            defineField({
+              name: 'degree',
+              type: 'string',
+            }),
+            defineField({
+              name: 'isBreak',
+              type: 'boolean',
+              initialValue: false,
+            }),
+            defineField({
+              name: 'startedAt',
+              type: 'date',
+            }),
+            defineField({
+              name: 'endedAt',
+              type: 'date',
+            }),
+          ],
         }),
       ],
     }),

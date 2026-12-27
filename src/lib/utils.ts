@@ -1,6 +1,12 @@
 export { cn } from 'cn';
 
-export const toTitleCase = (input: string) => {
+/**
+ * Captalize every word in a sentence
+ * @param input string
+ * @returns string
+ * @example toTitleCase('hello'); // 'Hello';
+ */
+export const toTitleCase = (input: string): string => {
   return input
     .trim()
     .replace(/\s+/g, ' ')
@@ -9,6 +15,12 @@ export const toTitleCase = (input: string) => {
     .join(' ');
 };
 
+/**
+ * Format a Date into readable US Date string
+ * @param date Date | striing
+ * @returns string
+ * @example formatDateUS('2026-12-27'); // 27 Dec, 2026
+ */
 export const formatDateUS = (date: Date | string) => {
   const parsedDate = new Date(date);
 
@@ -20,5 +32,22 @@ export const formatDateUS = (date: Date | string) => {
     day: 'numeric',
     month: 'short',
     year: 'numeric',
-  });
+  }).format(parsedDate);
+};
+
+/**
+ * Convert a string into URL friendly slug
+ * @param input string
+ * @returns string
+ * @example santySlugifier('Hello World'); // 'hello-world'
+ */
+export const sanitySlugifier = (input: string): string => {
+  return input
+    .trim()
+    .toLowerCase()
+    .replace(/[^\w\d\s-]/g, '')
+    .replace(/\s+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '')
+    .slice(0, 200);
 };

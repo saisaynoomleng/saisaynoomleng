@@ -1,0 +1,1 @@
+import{l}from"./from-B_8GdKrT.js";function t(t,n,r,i,a){return function(o,s){var c=r,e=n,u=0;o.subscribe(l(s,function(l){var n=u++;e=c?t(e,l,n):(c=!0,l),i&&s.next(e)},a&&(function(){c&&s.next(e),s.complete()})))}}export{t};

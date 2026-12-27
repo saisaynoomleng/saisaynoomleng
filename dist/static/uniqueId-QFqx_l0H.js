@@ -1,0 +1,1 @@
+import{b as e}from"./format-L7-5a5e8.js";var t=0;function n(n){var r=++t;return e(n)+r}export{n as t};

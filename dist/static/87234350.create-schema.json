@@ -1,0 +1,1527 @@
+[
+  {
+    "fields": [
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "custom"
+              },
+              {
+                "flag": "custom"
+              }
+            ]
+          }
+        ],
+        "name": "name",
+        "type": "slug"
+      }
+    ],
+    "preview": {
+      "select": {
+        "name": "name"
+      }
+    },
+    "name": "media.tag",
+    "type": "document"
+  },
+  {
+    "fields": [
+      {
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "weak": true,
+        "to": [
+          {
+            "type": "media.folder"
+          }
+        ],
+        "name": "parent",
+        "type": "reference"
+      }
+    ],
+    "preview": {
+      "select": {
+        "name": "name",
+        "parentName": "parent.name"
+      }
+    },
+    "name": "media.folder",
+    "type": "document"
+  },
+  {
+    "liveEdit": true,
+    "fields": [
+      {
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "options": {
+          "list": [
+            {
+              "title": "Active",
+              "value": "active"
+            },
+            {
+              "title": "Archiving",
+              "value": "archiving"
+            },
+            {
+              "title": "Unarchiving",
+              "value": "unarchiving"
+            },
+            {
+              "title": "Archived",
+              "value": "archived"
+            },
+            {
+              "title": "Published",
+              "value": "published"
+            },
+            {
+              "title": "Publishing",
+              "value": "publishing"
+            },
+            {
+              "title": "Scheduled",
+              "value": "scheduled"
+            },
+            {
+              "title": "Scheduling",
+              "value": "scheduling"
+            }
+          ]
+        },
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "valid",
+                "constraint": [
+                  "active",
+                  "archiving",
+                  "unarchiving",
+                  "archived",
+                  "published",
+                  "publishing",
+                  "scheduled",
+                  "scheduling"
+                ]
+              }
+            ]
+          }
+        ],
+        "name": "state",
+        "type": "string"
+      },
+      {
+        "description": "Set when an action on the release failed, such as publishing or scheduling.",
+        "fields": [
+          {
+            "name": "message",
+            "type": "string"
+          }
+        ],
+        "hidden": true,
+        "name": "error",
+        "type": "object"
+      },
+      {
+        "name": "publishAt",
+        "type": "datetime",
+        "title": "Publish at"
+      },
+      {
+        "name": "publishedAt",
+        "type": "datetime",
+        "title": "Published at"
+      },
+      {
+        "name": "metadata",
+        "type": "sanity.releaseMetadata"
+      },
+      {
+        "description": "Documents that were in the release when it was published or archived.",
+        "of": [
+          {
+            "fields": [
+              {
+                "name": "id",
+                "type": "string",
+                "title": "Document ID"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "hidden": true,
+        "name": "finalDocumentStates",
+        "type": "array",
+        "title": "Final document states"
+      },
+      {
+        "description": "The user who took an action on the release that runs in the background, such as scheduling, unscheduling or publishing.",
+        "hidden": true,
+        "name": "userId",
+        "type": "string",
+        "title": "User ID"
+      }
+    ],
+    "readOnly": true,
+    "preview": {
+      "select": {
+        "title": "metadata.title",
+        "subtitle": "state"
+      }
+    },
+    "name": "system.release",
+    "type": "document",
+    "title": "Release"
+  },
+  {
+    "fields": [
+      {
+        "name": "title",
+        "type": "string"
+      },
+      {
+        "name": "description",
+        "type": "text"
+      },
+      {
+        "initialValue": "undecided",
+        "options": {
+          "list": [
+            {
+              "title": "ASAP",
+              "value": "asap"
+            },
+            {
+              "title": "At time",
+              "value": "scheduled"
+            },
+            {
+              "title": "Undecided",
+              "value": "undecided"
+            }
+          ]
+        },
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "valid",
+                "constraint": [
+                  "asap",
+                  "scheduled",
+                  "undecided"
+                ]
+              },
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "releaseType",
+        "type": "string",
+        "title": "Release type"
+      },
+      {
+        "hidden": "conditional",
+        "name": "intendedPublishAt",
+        "type": "datetime",
+        "title": "Intended publish date"
+      },
+      {
+        "options": {
+          "list": [
+            {
+              "title": "Many documents",
+              "value": "many"
+            },
+            {
+              "title": "One document",
+              "value": "one"
+            }
+          ]
+        },
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "valid",
+                "constraint": [
+                  "many",
+                  "one"
+                ]
+              }
+            ]
+          }
+        ],
+        "hidden": true,
+        "name": "cardinality",
+        "type": "string"
+      }
+    ],
+    "name": "sanity.releaseMetadata",
+    "type": "object",
+    "title": "Release metadata"
+  },
+  {
+    "options": {
+      "hotspot": true
+    },
+    "fields": [
+      {
+        "validation": [
+          {
+            "level": "info",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ],
+            "message": "Alternative text is required for accessibility."
+          }
+        ],
+        "name": "alt",
+        "type": "string"
+      }
+    ],
+    "name": "imageWithAlt",
+    "type": "image"
+  },
+  {
+    "of": [
+      {
+        "options": {
+          "hotspot": true
+        },
+        "type": "imageWithAlt"
+      },
+      {
+        "lists": [
+          {
+            "value": "number",
+            "title": "Numbered"
+          },
+          {
+            "value": "bullet",
+            "title": "Bullet"
+          }
+        ],
+        "marks": {
+          "annotations": [
+            {
+              "i18nTitleKey": "inputs.portable-text.annotation.link",
+              "options": {
+                "modal": {
+                  "type": "popover"
+                }
+              },
+              "fields": [
+                {
+                  "validation": [
+                    {
+                      "level": "error",
+                      "rules": [
+                        {
+                          "flag": "uri",
+                          "constraint": {
+                            "options": {
+                              "scheme": [
+                                "/^http$/",
+                                "/^https$/",
+                                "/^tel$/",
+                                "/^mailto$/"
+                              ],
+                              "allowRelative": true,
+                              "relativeOnly": false,
+                              "allowCredentials": false
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  ],
+                  "description": "A valid web, email, phone, or relative link.",
+                  "name": "href",
+                  "type": "url",
+                  "title": "Link"
+                }
+              ],
+              "name": "link",
+              "type": "object"
+            }
+          ],
+          "decorators": [
+            {
+              "value": "strong",
+              "title": "B"
+            },
+            {
+              "value": "em",
+              "title": "Emphasis"
+            }
+          ]
+        },
+        "of": [],
+        "styles": [
+          {
+            "value": "normal",
+            "title": "Normal"
+          },
+          {
+            "value": "h1",
+            "title": "H1"
+          },
+          {
+            "value": "h2",
+            "title": "H2"
+          },
+          {
+            "value": "h3",
+            "title": "H3"
+          },
+          {
+            "value": "h4",
+            "title": "H4"
+          },
+          {
+            "value": "h5",
+            "title": "H5"
+          },
+          {
+            "value": "h6",
+            "title": "H6"
+          }
+        ],
+        "type": "block"
+      }
+    ],
+    "name": "blockContent",
+    "type": "array"
+  },
+  {
+    "fields": [
+      {
+        "name": "metaTitle",
+        "type": "string"
+      },
+      {
+        "name": "metaDescription",
+        "type": "text"
+      },
+      {
+        "initialValue": false,
+        "name": "noIndex",
+        "type": "boolean"
+      },
+      {
+        "options": {
+          "hotspot": true
+        },
+        "name": "ogIimage",
+        "type": "imageWithAlt"
+      }
+    ],
+    "name": "seo",
+    "type": "object"
+  },
+  {
+    "fields": [
+      {
+        "options": {
+          "list": [
+            {
+              "title": "GitHub",
+              "value": "git_hub"
+            },
+            {
+              "title": "LinkedIn",
+              "value": "linked_in"
+            },
+            {
+              "title": "LeetCode",
+              "value": "leet_code"
+            }
+          ],
+          "layout": "radio"
+        },
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "valid",
+                "constraint": [
+                  "git_hub",
+                  "linked_in",
+                  "leet_code"
+                ]
+              }
+            ]
+          }
+        ],
+        "name": "platform",
+        "type": "string"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "uri",
+                "constraint": {
+                  "options": {
+                    "scheme": [
+                      "/^http$/",
+                      "/^https$/"
+                    ],
+                    "allowRelative": false,
+                    "relativeOnly": false,
+                    "allowCredentials": false
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "name": "url",
+        "type": "url"
+      }
+    ],
+    "name": "socialLink",
+    "type": "object"
+  },
+  {
+    "fields": [
+      {
+        "name": "label",
+        "type": "string"
+      },
+      {
+        "name": "href",
+        "type": "string"
+      },
+      {
+        "initialValue": false,
+        "name": "isButton",
+        "type": "boolean"
+      },
+      {
+        "initialValue": false,
+        "name": "isExternal",
+        "type": "boolean"
+      }
+    ],
+    "name": "navLink",
+    "type": "object"
+  },
+  {
+    "fields": [
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "siteName",
+        "type": "string"
+      },
+      {
+        "options": {
+          "hotspot": true
+        },
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "primaryLogo",
+        "type": "imageWithAlt"
+      },
+      {
+        "options": {
+          "hotspot": true
+        },
+        "name": "secondaryLogo",
+        "type": "imageWithAlt"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "seo",
+        "type": "seo"
+      },
+      {
+        "fields": [
+          {
+            "name": "city",
+            "type": "string"
+          },
+          {
+            "name": "state",
+            "type": "string"
+          },
+          {
+            "name": "excerpt",
+            "type": "text"
+          }
+        ],
+        "name": "metadata",
+        "type": "object"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "of": [
+          {
+            "type": "navLink"
+          }
+        ],
+        "name": "navigations",
+        "type": "array"
+      },
+      {
+        "name": "footerText",
+        "type": "text"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "of": [
+          {
+            "type": "socialLink"
+          }
+        ],
+        "name": "socialLinks",
+        "type": "array"
+      }
+    ],
+    "name": "siteSettings",
+    "type": "document"
+  },
+  {
+    "fields": [
+      {
+        "fields": [
+          {
+            "description": "School name",
+            "name": "name",
+            "type": "string"
+          },
+          {
+            "name": "degree",
+            "type": "string"
+          },
+          {
+            "initialValue": false,
+            "name": "isBreak",
+            "type": "boolean"
+          },
+          {
+            "name": "startedAt",
+            "type": "date"
+          },
+          {
+            "name": "endedAt",
+            "type": "date"
+          }
+        ],
+        "name": "education",
+        "type": "object"
+      },
+      {
+        "of": [
+          {
+            "fields": [
+              {
+                "name": "name",
+                "type": "string"
+              },
+              {
+                "name": "role",
+                "type": "string"
+              },
+              {
+                "name": "organization",
+                "type": "string"
+              },
+              {
+                "name": "body",
+                "type": "text"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "name": "testimonials",
+        "type": "array"
+      },
+      {
+        "of": [
+          {
+            "fields": [
+              {
+                "name": "prefix",
+                "type": "number"
+              },
+              {
+                "name": "title",
+                "type": "text"
+              },
+              {
+                "name": "body",
+                "type": "text"
+              }
+            ],
+            "type": "object"
+          }
+        ],
+        "name": "principles",
+        "type": "array"
+      },
+      {
+        "name": "body",
+        "type": "blockContent"
+      },
+      {
+        "name": "philosophy",
+        "type": "blockContent"
+      },
+      {
+        "fields": [
+          {
+            "name": "city",
+            "type": "string"
+          },
+          {
+            "name": "state",
+            "type": "string"
+          }
+        ],
+        "name": "info",
+        "type": "object"
+      },
+      {
+        "of": [
+          {
+            "type": "string"
+          }
+        ],
+        "name": "currentRoles",
+        "type": "array"
+      }
+    ],
+    "name": "about-me",
+    "type": "document"
+  },
+  {
+    "fields": [
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "custom"
+              },
+              {
+                "flag": "custom"
+              },
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "slug",
+        "type": "slug"
+      },
+      {
+        "of": [
+          {
+            "validation": [
+              {
+                "level": "error",
+                "rules": [
+                  {
+                    "flag": "presence",
+                    "constraint": "required"
+                  }
+                ]
+              }
+            ],
+            "type": "string"
+          }
+        ],
+        "name": "stacks",
+        "type": "array"
+      },
+      {
+        "name": "prefix",
+        "type": "number"
+      }
+    ],
+    "preview": {
+      "select": {
+        "name": "name",
+        "prefix": "prefix"
+      }
+    },
+    "name": "techStack",
+    "type": "document"
+  },
+  {
+    "fields": [
+      {
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "custom"
+              },
+              {
+                "flag": "custom"
+              },
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "slug",
+        "type": "slug"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "role",
+        "type": "string"
+      },
+      {
+        "name": "organization",
+        "type": "string"
+      },
+      {
+        "name": "startedAt",
+        "type": "date"
+      },
+      {
+        "name": "endedAt",
+        "type": "date"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "of": [
+          {
+            "type": "string"
+          }
+        ],
+        "name": "body",
+        "type": "array"
+      }
+    ],
+    "preview": {
+      "select": {
+        "name": "name",
+        "organization": "organization",
+        "role": "role",
+        "date": "startedAt"
+      }
+    },
+    "name": "experience",
+    "type": "document"
+  },
+  {
+    "fields": [
+      {
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "custom"
+              },
+              {
+                "flag": "custom"
+              },
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "slug",
+        "type": "slug"
+      }
+    ],
+    "name": "projectCategory",
+    "type": "document"
+  },
+  {
+    "fields": [
+      {
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "custom"
+              },
+              {
+                "flag": "custom"
+              },
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "slug",
+        "type": "slug"
+      }
+    ],
+    "name": "projectTag",
+    "type": "document"
+  },
+  {
+    "fields": [
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "custom"
+              },
+              {
+                "flag": "custom"
+              },
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "slug",
+        "type": "slug"
+      },
+      {
+        "name": "startedAt",
+        "type": "date"
+      },
+      {
+        "name": "endedAt",
+        "type": "date"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "excerpt",
+        "type": "text"
+      },
+      {
+        "of": [
+          {
+            "type": "string"
+          }
+        ],
+        "name": "stacks",
+        "type": "array"
+      },
+      {
+        "options": {
+          "hotspot": true
+        },
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "imageUrl",
+        "type": "imageWithAlt"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "uri",
+                "constraint": {
+                  "options": {
+                    "scheme": [
+                      "/^http$/",
+                      "/^https$/"
+                    ],
+                    "allowRelative": false,
+                    "relativeOnly": false,
+                    "allowCredentials": false
+                  }
+                }
+              },
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "repoUrl",
+        "type": "url"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "uri",
+                "constraint": {
+                  "options": {
+                    "scheme": [
+                      "/^http$/",
+                      "/^https$/"
+                    ],
+                    "allowRelative": false,
+                    "relativeOnly": false,
+                    "allowCredentials": false
+                  }
+                }
+              },
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "siteUrl",
+        "type": "url"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "role",
+        "type": "string"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "to": [
+          {
+            "type": "projectTag"
+          }
+        ],
+        "name": "tag",
+        "type": "reference",
+        "fieldset": "reference"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "to": [
+          {
+            "type": "projectCategory"
+          }
+        ],
+        "name": "category",
+        "type": "reference",
+        "fieldset": "reference"
+      },
+      {
+        "initialValue": false,
+        "name": "isAI",
+        "type": "boolean"
+      },
+      {
+        "of": [
+          {
+            "type": "string"
+          }
+        ],
+        "name": "models",
+        "type": "array"
+      },
+      {
+        "of": [
+          {
+            "type": "string"
+          }
+        ],
+        "name": "integratioins",
+        "type": "array"
+      },
+      {
+        "initialValue": false,
+        "name": "isPrivate",
+        "type": "boolean"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "totalCommit",
+        "type": "number"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "myCommit",
+        "type": "number"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "testCases",
+        "type": "number"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "coverage",
+        "type": "number"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "performance",
+        "type": "number"
+      },
+      {
+        "name": "problem",
+        "type": "blockContent"
+      },
+      {
+        "name": "solution",
+        "type": "blockContent"
+      },
+      {
+        "name": "architecture",
+        "type": "blockContent"
+      },
+      {
+        "name": "tradeOff",
+        "type": "blockContent"
+      },
+      {
+        "name": "nextVersion",
+        "type": "blockContent"
+      },
+      {
+        "name": "walkthrough",
+        "type": "blockContent"
+      }
+    ],
+    "fieldsets": [
+      {
+        "name": "reference",
+        "title": "References"
+      }
+    ],
+    "preview": {
+      "select": {
+        "name": "name",
+        "isAI": "isAI",
+        "tag": "tag.name",
+        "category": "tag.category",
+        "image": "imageUrl"
+      }
+    },
+    "name": "project",
+    "type": "document"
+  },
+  {
+    "fields": [
+      {
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "custom"
+              },
+              {
+                "flag": "custom"
+              },
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "slug",
+        "type": "slug"
+      }
+    ],
+    "name": "blogCategory",
+    "type": "document"
+  },
+  {
+    "fields": [
+      {
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "custom"
+              },
+              {
+                "flag": "custom"
+              },
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "slug",
+        "type": "slug"
+      }
+    ],
+    "name": "blogTag",
+    "type": "document"
+  },
+  {
+    "fields": [
+      {
+        "name": "name",
+        "type": "string"
+      },
+      {
+        "options": {
+          "source": "name",
+          "maxLength": 96
+        },
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "custom"
+              },
+              {
+                "flag": "custom"
+              },
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "slug",
+        "type": "slug"
+      },
+      {
+        "name": "excerpt",
+        "type": "text"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "publishedAt",
+        "type": "date"
+      },
+      {
+        "name": "minRead",
+        "type": "number"
+      },
+      {
+        "to": [
+          {
+            "type": "blogTag"
+          }
+        ],
+        "name": "tag",
+        "type": "reference",
+        "fieldset": "reference"
+      },
+      {
+        "to": [
+          {
+            "type": "blogCategory"
+          }
+        ],
+        "name": "category",
+        "type": "reference",
+        "fieldset": "reference"
+      },
+      {
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "body",
+        "type": "blockContent"
+      },
+      {
+        "options": {
+          "hotspot": true
+        },
+        "validation": [
+          {
+            "level": "error",
+            "rules": [
+              {
+                "flag": "presence",
+                "constraint": "required"
+              }
+            ]
+          }
+        ],
+        "name": "imageUrl",
+        "type": "imageWithAlt"
+      }
+    ],
+    "fieldsets": [
+      {
+        "name": "reference",
+        "title": "References"
+      }
+    ],
+    "preview": {
+      "select": {
+        "name": "name",
+        "publishedAt": "publishedAt",
+        "min": "minRead",
+        "image": "imageUrl"
+      }
+    },
+    "name": "blog",
+    "type": "document"
+  }
+]

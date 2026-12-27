@@ -1,0 +1,1 @@
+import{a as e}from"./dist-YeF2ESim.js";import{gt as t}from"./datastores-6c52443f-DdgvVQ0L.js";function n(){let{renderingContext:n,getRenderingContext:r}=t();return e(n,r)}export{n as t};

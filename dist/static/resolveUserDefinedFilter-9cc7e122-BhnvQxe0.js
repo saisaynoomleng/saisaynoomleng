@@ -1,0 +1,1 @@
+import{n}from"./paths-BIjrilWT.js";async function t(t){let{options:e,document:r,valuePath:i,perspective:a,getClient:o}=t;if(!e)return{};if(typeof e.filter==`function`){let t=i.slice(0,-1),s=n(r,t);return await e.filter({document:r,parentPath:t,parent:s,perspective:a,getClient:o})}return{filter:e.filter,params:`filterParams`in e?e.filterParams:void 0}}export{t};

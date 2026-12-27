@@ -1,5 +1,5 @@
+import { describe, expect, it } from 'vitest';
 import { formatDateUS, sanitySlugifier, toTitleCase } from '@/lib/utils';
-import { describe, it, expect } from 'vitest';
 
 describe('toTitleCase', () => {
   it('should capitalize every word in a string', () => {

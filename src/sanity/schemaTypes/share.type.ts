@@ -1,7 +1,7 @@
-import { defineArrayMember, defineField, defineType } from 'sanity';
-import { MdFormatBold } from 'react-icons/md';
-import { ImListNumbered } from 'react-icons/im';
 import { HiMiniListBullet } from 'react-icons/hi2';
+import { ImListNumbered } from 'react-icons/im';
+import { MdFormatBold } from 'react-icons/md';
+import { defineArrayMember, defineField, defineType } from 'sanity';
 
 export const imageWithAlt = defineType({
   name: 'imageWithAlt',

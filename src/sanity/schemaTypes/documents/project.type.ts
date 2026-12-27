@@ -1,6 +1,6 @@
-import { toTitleCase } from '@/lib/utils';
 import { PiEngine } from 'react-icons/pi';
 import { defineField, defineType } from 'sanity';
+import { toTitleCase } from '@/lib/utils';
 
 export const projectType = defineType({
   name: 'project',

@@ -1,3 +1,0 @@
-import{t}from"./isString-BN93u994.js";function e(e){let n=[`projectId`in e&&"`projectId` not allowed in plugin configuration",`dataset`in e&&"`dataset` not allowed in plugin configuration"].filter(t);if(n.length)throw Error(`Invalid plugin configuration:
-${n.map(t=>`	${t}`).join(`
-`)}`)}function n(t){if(typeof t==`function`){let n=t;return t=>{let r=n(t);return e(r),r}}return e(t),()=>t}export{n as t};

@@ -1,1 +1,0 @@
-import{u as e}from"./format-L7-5a5e8.js";function t(t,n){return+e(t)<+e(n)}export{t};

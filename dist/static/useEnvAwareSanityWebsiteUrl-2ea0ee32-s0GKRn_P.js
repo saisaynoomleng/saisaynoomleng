@@ -1,1 +1,0 @@
-import{N as e}from"./format-L7-5a5e8.js";function t(){let{getClient:t}=e();return t({apiVersion:`2025-08-15`}).config().apiHost.endsWith(`.work`)?`https://www.sanity.work`:`https://www.sanity.io`}export{t};

@@ -1,0 +1,1 @@
+import{r}from"./rolldown-runtime-BLXQ4ufn.js";import{t}from"./react-DH7zPAd7.js";import{vt as n}from"./_singletons-CrxxW3V4.js";var e=r(t(),1);function i(){let r=e.use(n);if(!r)throw Error(`usePerspective must be used within a PerspectiveProvider`);return r}export{i as t};

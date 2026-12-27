@@ -1,0 +1,1 @@
+import{t}from"./compiler-runtime-D1NcF9S4.js";import{t as e}from"./CommonDateEqual-2625277e-DCu-cBaC.js";import{t as n}from"./jsx-runtime-DXfvUiC4.js";var r=t(),i=n();function a(t){let n=r.c(2),a;return n[0]===t?a=n[1]:(a=i.jsx(e,{...t,isDateTime:!0}),n[0]=t,n[1]=a),a}export{a as default};

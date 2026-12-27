@@ -1,0 +1,2 @@
+const __vite__mapDeps=(i,m=__vite__mapDeps,d=(m.f||(m.f=["static/resources-8a8cc634-jubXD8Hh.js","static/helpers-036ca1ed-LPrTV6JG.js"])))=>i.map(i=>d[i]);
+import{n}from"./helpers-036ca1ed-LPrTV6JG.js";import{t}from"./preload-helper-CcJL2XWe.js";var e=`structure`,r=n({locale:`en-US`,namespace:e,resources:()=>t(()=>import(`./resources-8a8cc634-jubXD8Hh.js`),__vite__mapDeps([0,1]))});export{r as n,e as t};

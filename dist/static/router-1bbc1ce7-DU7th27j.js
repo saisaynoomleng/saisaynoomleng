@@ -1,0 +1,1 @@
+import{t}from"./route-3f9135a8-tuFhImFZ.js";function e(e){let{basePath:n=`/`,tools:r}=e,i=t.create(`/:tool`,e=>{let n=r.find(t=>t.name===e.tool);return n?t.scope(n.name,`/`,n.router):t.create(`/`)});return t.create(n,[t.intents(`/intent`),i])}export{e as t};

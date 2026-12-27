@@ -1,0 +1,1 @@
+import{c as e,i,u as n}from"./shareReplay-Bg7wsRdE.js";import{i as r}from"./projectStore-cf4f4c4a-CVvC9vzr.js";function t(e){return!!(e?.[`sanity.project`])?.some(e=>e.grants.some(e=>e.name===`deployStudio`))}function a(a){return a.config().projectId?e(r(a).pipe(i(()=>n({})))).then(t):Promise.resolve(!1)}export{t as n,a as t};

@@ -1,0 +1,1 @@
+import{Fn as e}from"./datastores-6c52443f-DdgvVQ0L.js";var t=new WeakMap;function n(n){let r=t.get(n);if(r)return r;let i=e();return t.set(n,i),i}export{n as t};

@@ -1,0 +1,1 @@
+import{t}from"./compiler-runtime-D1NcF9S4.js";import{o,r}from"./Button-c3b29078-C-ZuL0xa.js";import{t as n}from"./jsx-runtime-DXfvUiC4.js";var i=t(),a=n(),e=t=>{let n=i.c(2),e;return n[0]===t.children?e=n[1]:(e=a.jsx(o,{delay:r,children:t.children}),n[0]=t.children,n[1]=e),e};export{e as t};

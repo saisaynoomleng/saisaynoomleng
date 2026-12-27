@@ -1,6 +1,6 @@
 import { defineMain } from '@storybook/nextjs-vite/node';
-import { mergeConfig } from 'vite';
 import tailwindcss from '@tailwindcss/vite';
+import { mergeConfig } from 'vite';
 
 export default defineMain({
   stories: ['../src/**/*.mdx', '../src/**/*.stories.@(js|jsx|mjs|ts|tsx)'],

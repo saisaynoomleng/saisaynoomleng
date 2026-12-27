@@ -1,6 +1,6 @@
-import { defineField, defineType } from 'sanity';
 import { PiSuitcase } from 'react-icons/pi';
-import { toTitleCase, formatDateUS } from '@/lib/utils';
+import { defineField, defineType } from 'sanity';
+import { formatDateUS, toTitleCase } from '@/lib/utils';
 
 export const experienceType = defineType({
   name: 'experience',

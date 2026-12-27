@@ -1,6 +1,6 @@
-import { defineField, defineType } from 'sanity';
 import { GiNewspaper } from 'react-icons/gi';
-import { toTitleCase, formatDateUS } from '@/lib/utils';
+import { defineField, defineType } from 'sanity';
+import { formatDateUS, toTitleCase } from '@/lib/utils';
 
 export const blogType = defineType({
   name: 'blog',

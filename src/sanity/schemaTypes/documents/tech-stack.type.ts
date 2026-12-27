@@ -1,5 +1,5 @@
-import { defineField, defineType } from 'sanity';
 import { FaLinux } from 'react-icons/fa';
+import { defineField, defineType } from 'sanity';
 import { toTitleCase } from '@/lib/utils';
 
 export const techStackType = defineType({

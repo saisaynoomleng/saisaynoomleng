@@ -1,5 +1,5 @@
-import { defineArrayMember, defineField, defineType } from 'sanity';
 import { RiRobot2Line } from 'react-icons/ri';
+import { defineArrayMember, defineField, defineType } from 'sanity';
 
 export const aboutMeType = defineType({
   name: 'about-me',

@@ -13,7 +13,11 @@
     "email": "email dev --port 4000 --dir ./src/components/emails",
     "db:push": "drizzle-kit push",
     "db:migrate": "drizzle-kit migrate",
-    "db:generate": "drizzle-kit generate"
+    "db:generate": "drizzle-kit generate",
+    "test:unit": "vitest --project unit",
+    "test:coverage": "vitest run --coverage",
+    "sanity:schema": "sanity extract --path=./src/sanity/extract.json",
+    "sanity:typegen": "sanity typegen generate"
   },
   "dependencies": {
     "@base-ui/react": "1.10.0",
@@ -60,6 +64,7 @@
     "@storybook/nextjs-vite": "11.1.0",
     "@t3-oss/env-nextjs": "0.13.11",
     "@tailwindcss/turbopack": "4.3.3",
+    "@tailwindcss/vite": "4.3.3",
     "@types/node": "20.19.43",
     "@types/react": "19.3.4",
     "@types/react-dom": "19.3.0",
@@ -76,11 +81,12 @@
     "tsx": "4.23.16",
     "typescript": "5.9.3",
     "vite": "8.4.6",
+    "vite-tsconfig-paths": "6.1.1",
     "vitest": "4.1.12"
   },
   "packageManager": "pnpm@12.18.0",
   "engines": {
     "node": ">=26.13.1",
-    "pnpm": "12.18.0"
+    "pnpm": ">=12.18.0"
   }
 }

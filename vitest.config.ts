@@ -5,9 +5,11 @@ import { defineConfig } from 'vitest/config';
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin';
 
 import { playwright } from '@vitest/browser-playwright';
+import tsConfigPaths from 'vite-tsconfig-paths';
 
 // More info at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon
 export default defineConfig({
+  plugins: [tsConfigPaths()],
   test: {
     projects: [
       {
@@ -15,7 +17,9 @@ export default defineConfig({
         plugins: [
           // The plugin will run tests for the stories defined in your Storybook config
           // See options at: https://storybook.js.org/docs/next/writing-tests/integrations/vitest-addon#storybooktest
-          storybookTest({ configDir: path.join(import.meta.dirname, '.storybook') }),
+          storybookTest({
+            configDir: path.join(import.meta.dirname, '.storybook'),
+          }),
         ],
         test: {
           name: 'storybook',
@@ -25,6 +29,13 @@ export default defineConfig({
             provider: playwright({}),
             instances: [{ browser: 'chromium' }],
           },
+        },
+      },
+      {
+        extends: true,
+        test: {
+          name: 'unit',
+          include: ['src/**/*.test.ts', 'src/**/*.spec.ts'],
         },
       },
     ],

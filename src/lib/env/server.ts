@@ -22,13 +22,6 @@ export const env = createEnv({
     SANITY_WRITE_TOKEN: z
       .string()
       .min(1, { error: 'Sanity Write Token is required.' }),
-
-    // SANITY_STUDIO_DATASET: z
-    //   .enum(['production', 'development'])
-    //   .default('production'),
-    // SANITY_STUDIO_PROJECT_ID: z
-    //   .string()
-    //   .min(1, { error: 'Sanity Project ID is required' }),
   },
   runtimeEnv: {
     DATABASE_URL: process.env.DATABASE_URL,
@@ -36,7 +29,5 @@ export const env = createEnv({
     APP_URL: process.env.APP_URL,
     SANITY_READ_TOKEN: process.env.SANITY_READ_TOKEN,
     SANITY_WRITE_TOKEN: process.env.SANITY_WRITE_TOKEN,
-    // SANITY_STUDIO_DATASET: process.env.SANITY_STUDIO_DATASET,
-    // SANITY_STUDIO_PROJECT_ID: process.env.SANITY_STUDIO_PROJECT_ID,
   },
 });

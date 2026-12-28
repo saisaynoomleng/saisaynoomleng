@@ -7,14 +7,12 @@ export const env = createEnv({
     APP_URL: z
       .url({ error: 'Must be a valid URL' })
       .min(1, { error: 'App URL is required' }),
+    APP_NAME: z.string().min(1, { error: 'App name is required' }),
 
     DATABASE_URL: z
       .string()
       .startsWith('postgresql://')
       .min(1, { error: 'Database URL is required' }),
-    BETTER_AUTH_SECRET: z
-      .string()
-      .min(1, { error: 'BetterAuth Secret is required' }),
 
     SANITY_READ_TOKEN: z
       .string()
@@ -22,12 +20,24 @@ export const env = createEnv({
     SANITY_WRITE_TOKEN: z
       .string()
       .min(1, { error: 'Sanity Write Token is required.' }),
+
+    BETTER_AUTH_SECRET: z
+      .string()
+      .min(1, { error: 'BetterAuth Secret is required' }),
+    BETTER_AUTH_URL: z
+      .url({ error: 'Must be a valid URL' })
+      .min(1, { error: 'BetterAuth URL is required.' }),
   },
   runtimeEnv: {
-    DATABASE_URL: process.env.DATABASE_URL,
-    BETTER_AUTH_SECRET: process.env.BETTER_AUTH_SECRET,
     APP_URL: process.env.APP_URL,
+    APP_NAME: process.env.APP_NAME,
+
+    DATABASE_URL: process.env.DATABASE_URL,
+
     SANITY_READ_TOKEN: process.env.SANITY_READ_TOKEN,
     SANITY_WRITE_TOKEN: process.env.SANITY_WRITE_TOKEN,
+
+    BETTER_AUTH_SECRET: process.env.BETTER_AUTH_SECRET,
+    BETTER_AUTH_URL: process.env.BETTER_AUTH_URL,
   },
 });

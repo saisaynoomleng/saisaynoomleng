@@ -1,0 +1,59 @@
+import { defineQuery } from 'next-sanity';
+
+export const NAVIGATION_QUERY = defineQuery(`*[_type == 'siteSettings'][0]{
+  navigations[]{
+    label,
+    href
+  },
+  "logoURL": primaryLogo.asset->url,
+  "logoAlt": primaryLogo.alt
+}`);
+
+export const FOOTER_QUERY = defineQuery(`*[_type == 'siteSettings'][0]{
+  "text": footerText,
+  "email": metadata.email,
+  "city": metadata.city,
+  "state": metadata.state,
+  "logoURL": primaryLogo.asset->url,
+  "logoAlt": primaryLogo.alt
+}`);
+
+export const HOME_PAGE_QUERY = defineQuery(`{
+  "hero": *[_type == 'about-me'][0]{
+    "roles": currentRoles[],
+    "city": info.city,
+    "state": info.state
+  },
+  "techStacks": *[_type == 'techStack'
+             && defined(slug.current)]
+              | order(prefix asc){
+              _id,
+              name,
+              stacks,
+              prefix
+             },
+  "projects": *[_type == 'project'
+               && defined(slug.current)]
+                | order(_createdAt){
+                _id,
+                "slug": slug.current,
+                "imageUrl": imageUrl.asset->url,
+                "alt": imageUrl.alt,
+                isAI,
+                name,
+                excerpt,
+                stacks,
+                repoUrl,
+                siteUrl,
+               },
+  "experiences": *[_type == 'experience'
+                  && defined(slug.current)]{
+                    _id,
+                    startedAt,
+                    role,
+                    "details": body[],
+                    name,
+                    "organization": coalesce(organization)
+                  },
+  "principles": *[_type == 'about-me'].principles[]{title},
+}`);

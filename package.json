@@ -16,11 +16,13 @@
     "db:generate": "drizzle-kit generate",
     "test:unit": "vitest --project unit",
     "test:coverage": "vitest run --coverage",
-    "sanity:schema": "sanity extract --path=./src/sanity/extract.json",
-    "sanity:typegen": "sanity typegen generate"
+    "sanity:schema": "sanity schema extract --path=./src/sanity/extract.json",
+    "sanity:typegen": "sanity typegen generate",
+    "sanity:deploy": "sanity deploy"
   },
   "dependencies": {
     "@base-ui/react": "1.10.0",
+    "@sanity/client": "8.18.0",
     "@sanity/image-url": "2.2.0",
     "@sanity/vision": "7.1.0",
     "@shadcn/react": "0.3.1",

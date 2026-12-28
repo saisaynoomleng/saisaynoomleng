@@ -1,5 +1,9 @@
 import { RiRobot2Line } from 'react-icons/ri';
 import { defineArrayMember, defineField, defineType } from 'sanity';
+import { BiSolidSchool } from 'react-icons/bi';
+import { toTitleCase } from '@/lib/utils';
+import { IoSchoolSharp } from 'react-icons/io5';
+import { MdOutlineRule } from 'react-icons/md';
 
 export const aboutMeType = defineType({
   name: 'about-me',
@@ -12,6 +16,7 @@ export const aboutMeType = defineType({
       of: [
         defineArrayMember({
           type: 'object',
+          icon: IoSchoolSharp,
           fields: [
             defineField({
               name: 'name',
@@ -36,6 +41,24 @@ export const aboutMeType = defineType({
               type: 'date',
             }),
           ],
+          preview: {
+            select: {
+              name: 'name',
+              degeree: 'degree',
+            },
+            prepare({ name, degeree }) {
+              const formatName = name ? toTitleCase(name) : 'No School name';
+              const formatDegree = degeree
+                ? toTitleCase(degeree)
+                : 'No degree provided';
+
+              return {
+                title: formatName,
+                subtitle: formatDegree,
+                media: IoSchoolSharp,
+              };
+            },
+          },
         }),
       ],
     }),
@@ -44,7 +67,7 @@ export const aboutMeType = defineType({
       name: 'testimonials',
       type: 'array',
       of: [
-        {
+        defineArrayMember({
           type: 'object',
           fields: [
             defineField({
@@ -64,7 +87,27 @@ export const aboutMeType = defineType({
               type: 'text',
             }),
           ],
-        },
+          preview: {
+            select: {
+              name: 'name',
+              role: 'role',
+              organization: 'organizaton',
+            },
+            prepare({ name, role, organization }) {
+              const formatName = name ? toTitleCase(name) : 'Name not provided';
+              const formatRole = role ? toTitleCase(role) : 'Role not provided';
+              const formatOrg = organization
+                ? toTitleCase(organization)
+                : 'Organization name not provided';
+
+              return {
+                title: `${formatName}(${formatRole})`,
+                subtitle: `Organization: ${organization}`,
+                media: BiSolidSchool,
+              };
+            },
+          },
+        }),
       ],
     }),
 
@@ -72,7 +115,7 @@ export const aboutMeType = defineType({
       name: 'principles',
       type: 'array',
       of: [
-        {
+        defineArrayMember({
           type: 'object',
           fields: [
             defineField({
@@ -88,12 +131,34 @@ export const aboutMeType = defineType({
               type: 'text',
             }),
           ],
-        },
+          preview: {
+            select: {
+              name: 'title',
+              prefix: 'prefix',
+            },
+            prepare({ name, prefix }) {
+              const formatName = name
+                ? toTitleCase(name)
+                : 'Principle title not provided';
+              const formatPrefix = prefix && String(prefix).padStart(3, '00');
+
+              return {
+                title: `${prefix}. ${formatName}`,
+                media: MdOutlineRule,
+              };
+            },
+          },
+        }),
       ],
     }),
 
     defineField({
       name: 'body',
+      type: 'blockContent',
+    }),
+
+    defineField({
+      name: 'resumeBio',
       type: 'blockContent',
     }),
 
@@ -123,4 +188,13 @@ export const aboutMeType = defineType({
       of: [{ type: 'string' }],
     }),
   ],
+
+  preview: {
+    prepare() {
+      return {
+        title: 'Sai Say Noom Leng',
+        subtitle: `Fullstack & AI engineer`,
+      };
+    },
+  },
 });

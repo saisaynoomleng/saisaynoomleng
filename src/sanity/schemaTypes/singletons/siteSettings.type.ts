@@ -51,6 +51,10 @@ export const siteSettingsType = defineType({
           name: 'excerpt',
           type: 'text',
         }),
+        defineField({
+          name: 'email',
+          type: 'email',
+        }),
       ],
       group: 'branding',
     }),

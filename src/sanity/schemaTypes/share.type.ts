@@ -2,6 +2,7 @@ import { HiMiniListBullet } from 'react-icons/hi2';
 import { ImListNumbered } from 'react-icons/im';
 import { MdFormatBold } from 'react-icons/md';
 import { defineArrayMember, defineField, defineType } from 'sanity';
+import { CiLink } from 'react-icons/ci';
 
 export const imageWithAlt = defineType({
   name: 'imageWithAlt',
@@ -78,6 +79,7 @@ export const seo = defineType({
 export const socialLink = defineType({
   name: 'socialLink',
   type: 'object',
+  icon: CiLink,
   fields: [
     defineField({
       name: 'platform',
@@ -101,6 +103,7 @@ export const socialLink = defineType({
 export const navLink = defineType({
   name: 'navLink',
   type: 'object',
+  icon: CiLink,
   fields: [
     defineField({
       name: 'label',

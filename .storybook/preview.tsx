@@ -1,6 +1,12 @@
 import addonA11y from '@storybook/addon-a11y';
 import addonDocs from '@storybook/addon-docs';
-import { definePreview } from '@storybook/nextjs-vite';
+import { definePreview, ReactRenderer } from '@storybook/nextjs-vite';
+import { withThemeByClassName } from '@storybook/addon-themes';
+
+import '../src/app/globals.css';
+import '@fontsource/space-grotesk';
+import '@fontsource/gugi';
+import { Toaster } from '../src/components/ui/sonner';
 
 export default definePreview({
   addons: [addonA11y(), addonDocs()],
@@ -12,4 +18,19 @@ export default definePreview({
       },
     },
   },
+  decorators: [
+    (Story) => (
+      <>
+        <Story />
+        <Toaster closeButton richColors position="bottom-center" />
+      </>
+    ),
+    withThemeByClassName<ReactRenderer>({
+      themes: {
+        light: 'light',
+        dark: 'dark',
+      },
+      defaultTheme: 'dark',
+    }),
+  ],
 });

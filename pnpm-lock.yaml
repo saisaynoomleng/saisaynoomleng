@@ -169,6 +169,12 @@ importers:
       '@base-ui/react':
         specifier: 1.10.0
         version: 1.10.0(@date-fns/tz@1.5.0)(@types/react@19.3.4)(date-fns@4.4.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@fontsource/gugi':
+        specifier: ^6.0.0
+        version: 6.0.0
+      '@fontsource/space-grotesk':
+        specifier: ^6.0.1
+        version: 6.0.1
       '@sanity/client':
         specifier: 8.18.0
         version: 8.18.0(vitest@4.1.12)
@@ -284,6 +290,9 @@ importers:
       '@storybook/addon-docs':
         specifier: 11.1.0
         version: 11.1.0(@types/react@19.3.4)(storybook@11.1.0(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))
+      '@storybook/addon-themes':
+        specifier: ^11.1.0
+        version: 11.1.0(storybook@11.1.0(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))
       '@storybook/addon-vitest':
         specifier: 11.1.0
         version: 11.1.0(@vitest/browser-playwright@4.1.12)(@vitest/browser@4.1.12)(react@19.3.1)(storybook@11.1.0(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))(vitest@4.1.12)
@@ -1585,6 +1594,12 @@ packages:
 
   '@floating-ui/utils@0.2.13':
     resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
+
+  '@fontsource/gugi@6.0.0':
+    resolution: {integrity: sha512-7Wys6GZiNO1Nq6M8+1jiq1L+QuLNR+HnaMPOyV+jNLpeQOAb9NlDmx5Gcd1de3e3ePsnCEvftI/zH9INTiSRuQ==}
+
+  '@fontsource/space-grotesk@6.0.1':
+    resolution: {integrity: sha512-wnAy4EByT3+hvfRbGhoFWUJqwiypadw+KqMK6OBS/qz+NhKRYKG5zIiEzCHrCsADFgDN9tQuk75Y9CB0Pqws1A==}
 
   '@hookform/resolvers@6.0.2':
     resolution: {integrity: sha512-e2dqUOlaGuirKVOd/iZWk/Yg5zeaGw7t0hSc3LzxL3o7eZGwZkTyEbBL8H52m0wRKEsNLWoMGOiXGHbPHTXlEQ==}
@@ -4347,6 +4362,11 @@ packages:
     peerDependenciesMeta:
       '@types/react':
         optional: true
+
+  '@storybook/addon-themes@11.1.0':
+    resolution: {integrity: sha512-tccNq5JVYHDyfuTt7f7Rt9622nQAd40hGbLIpg32LXPPeasozy49V8JpcXNydigJ23Akjwa+U97HHY3M6kTOWA==}
+    peerDependencies:
+      storybook: ^11.1.0
 
   '@storybook/addon-vitest@11.1.0':
     resolution: {integrity: sha512-zl6mZ8vVmZjdxpxX7EI/A7GP7Pgun+2pxxNYnRsfzfy2TiiBk8lCdiqm/DWNrNiTfboToK8cXD4vFwSMJyDR/w==}
@@ -10179,6 +10199,10 @@ snapshots:
 
   '@floating-ui/utils@0.2.13': {}
 
+  '@fontsource/gugi@6.0.0': {}
+
+  '@fontsource/space-grotesk@6.0.1': {}
+
   '@hookform/resolvers@6.0.2(@standard-schema/spec@1.1.0)(ajv-formats@2.1.1(ajv@8.20.0))(ajv@8.20.0)(react-hook-form@7.94.0(@types/react@19.3.4)(react@19.3.1))(valibot@1.6.0(typescript@5.9.3))(zod@4.6.7)':
     dependencies:
       '@standard-schema/utils': 0.3.0
@@ -13149,6 +13173,10 @@ snapshots:
       unplugin: 2.3.11
     optionalDependencies:
       '@types/react': 19.3.4
+
+  '@storybook/addon-themes@11.1.0(storybook@11.1.0(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))':
+    dependencies:
+      storybook: 11.1.0(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1)
 
   '@storybook/addon-vitest@11.1.0(@vitest/browser-playwright@4.1.12)(@vitest/browser@4.1.12)(react@19.3.1)(storybook@11.1.0(@types/react@19.3.4)(prettier@3.10.3)(react@19.3.1))(vitest@4.1.12)':
     dependencies:

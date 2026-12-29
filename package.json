@@ -22,6 +22,8 @@
   },
   "dependencies": {
     "@base-ui/react": "1.10.0",
+    "@fontsource/gugi": "^6.0.0",
+    "@fontsource/space-grotesk": "^6.0.1",
     "@sanity/client": "8.18.0",
     "@sanity/image-url": "2.2.0",
     "@sanity/vision": "7.1.0",
@@ -62,6 +64,7 @@
     "@react-email/ui": "6.11.23",
     "@storybook/addon-a11y": "11.1.0",
     "@storybook/addon-docs": "11.1.0",
+    "@storybook/addon-themes": "^11.1.0",
     "@storybook/addon-vitest": "11.1.0",
     "@storybook/nextjs-vite": "11.1.0",
     "@t3-oss/env-nextjs": "0.13.11",

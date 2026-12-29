@@ -44,7 +44,7 @@ export const Bounded = <T extends React.ElementType>({
   isCentered = false,
   children,
   ...props
-}: BoundedProps<T>) => {
+}: BoundedProps<T>): React.ReactNode => {
   const Comp = as ?? 'section';
 
   return (

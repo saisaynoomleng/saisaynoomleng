@@ -33,16 +33,16 @@ export const ProjectCard = ({
   } = project;
   const [expand, setExpand] = useState<boolean>(false);
 
-  if (!imageUrl) return null;
+  if (!project) return null;
 
   return (
     <div
       className={cn(
-        'border-primary w-100 space-y-4 border px-4 py-2 md:w-200 md:space-y-6',
+        'border-primary space-y-4 border px-4 py-2 max-md:max-w-100 md:space-y-6',
         className,
       )}
     >
-      <div className="flex items-center justify-between">
+      <div className="flex flex-col md:flex-row md:items-center md:justify-between">
         <p className="text-fs-500 font-header" data-testid="project-name">
           {name}
         </p>
@@ -62,7 +62,7 @@ export const ProjectCard = ({
         <button
           onClick={() => setExpand((prev) => !prev)}
           className={cn(
-            'transition-transform duration-200 ease-in-out',
+            'transition-transform duration-200 ease-in-out max-md:self-end',
             expand ? 'rotate-90' : 'rotate-0',
           )}
         >
@@ -76,13 +76,13 @@ export const ProjectCard = ({
       {expand ? (
         <div className="grid gap-2 md:grid-cols-2">
           {imageUrl && (
-            <div className="overflow-hidden p-6 md:p-8">
+            <div className="p-6 md:p-8">
               <Image
                 src={urlFor(imageUrl).format('webp').url()}
                 alt={imageAlt ?? ''}
                 width={400}
                 height={400}
-                className="image-shadow object-contain"
+                className="image-shadow w-75 object-contain md:w-full"
               />
             </div>
           )}
@@ -92,7 +92,7 @@ export const ProjectCard = ({
 
             <div className="flex items-center gap-x-4">
               <Link
-                href={`/projects/${slug}`}
+                href={`/deployments/${slug}`}
                 className="decoration-primary underline underline-offset-4"
               >
                 Preview

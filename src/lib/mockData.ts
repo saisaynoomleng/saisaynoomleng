@@ -3,6 +3,12 @@ import {
   ALL_EXPERIENCES_QUERY_RESULT,
   ALL_PROJECTS_QUERY_RESULT,
 } from '@/sanity/types';
+import { fn } from 'storybook/test';
+
+export const mockFormAction = fn(async () => ({
+  success: true as const,
+  message: 'Submitted',
+}));
 
 export const mockProject = {
   category: 'Learning',

@@ -1,0 +1,41 @@
+import { cn } from 'cn';
+import Link from 'next/link';
+import React from 'react';
+import { RxExternalLink } from 'react-icons/rx';
+import { VscGithub } from 'react-icons/vsc';
+
+type SocialLinkProps = {
+  className?: string;
+  repoUrl: string;
+  siteUrl: string;
+};
+
+export const SocialLinks = ({
+  className,
+  repoUrl,
+  siteUrl,
+}: SocialLinkProps): React.JSX.Element => {
+  return (
+    <div className={cn('flex items-center gap-x-4', className)}>
+      <Link
+        href={siteUrl}
+        target="_blank"
+        rel="nofollow noreferrer"
+        className="decoration-primary flex items-center gap-x-1 underline underline-offset-4"
+        data-testid="site-url"
+      >
+        <span>Live Site</span>
+        <span>
+          <RxExternalLink aria-hidden className="text-primary" />
+        </span>
+      </Link>
+
+      <Link href={repoUrl} data-testid="repo">
+        <span>
+          <VscGithub aria-hidden className="text-primary size-6" />
+        </span>
+        <span className="sr-only">Repository URL</span>
+      </Link>
+    </div>
+  );
+};

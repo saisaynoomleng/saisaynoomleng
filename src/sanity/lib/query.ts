@@ -57,3 +57,17 @@ export const HOME_PAGE_QUERY = defineQuery(`{
                   },
   "principles": *[_type == 'about-me'].principles[]{title},
 }`);
+
+export const ALL_PROJECTS_QUERY = defineQuery(`*[_type == 'project'
+ && defined(slug.current)]
+  | order(startedAt desc){
+    name,
+    "slug": slug.current,
+    repoUrl,
+    siteUrl,
+    excerpt,
+    "category": category->name,
+    "tag": tag->name,
+    "imageUrl": imageUrl.asset->url,
+    "imageAlt": imageUrl.alt
+ }`);

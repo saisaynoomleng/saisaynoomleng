@@ -3,9 +3,10 @@ import addonDocs from '@storybook/addon-docs';
 import { definePreview, ReactRenderer } from '@storybook/nextjs-vite';
 import { withThemeByClassName } from '@storybook/addon-themes';
 
-import '../src/app/globals.css';
 import '@fontsource/space-grotesk';
 import '@fontsource/gugi';
+import './styles.css';
+import '../src/app/globals.css';
 import { Toaster } from '../src/components/ui/sonner';
 
 export default definePreview({

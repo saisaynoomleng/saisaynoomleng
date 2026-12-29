@@ -157,3 +157,16 @@
   );
   filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#4B8268", endColorstr="#D96277", GradientType=0);
 }
+
+@utility clip-button {
+  clip-path: polygon(
+    0% 0%,
+    70% 0%,
+    100% 26%,
+    100% 70%,
+    100% 100%,
+    31% 100%,
+    0% 70%,
+    0% 30%
+  );
+}

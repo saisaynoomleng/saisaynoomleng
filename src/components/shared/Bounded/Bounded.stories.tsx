@@ -74,6 +74,11 @@ const meta: Meta<typeof Bounded> = {
         },
       },
     },
+
+    children: {
+      control: false,
+      description: 'React node',
+    },
   },
 };
 

@@ -1,6 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
+import { expect } from 'storybook/test';
 import { ContactForm } from './ContactForm';
-import { expect, fn } from 'storybook/test';
+import { mockFormAction } from '@/lib/mockData';
 
 const meta: Meta<typeof ContactForm> = {
   title: 'Forms/ContactForm',
@@ -16,10 +17,7 @@ const meta: Meta<typeof ContactForm> = {
   },
 
   args: {
-    action: fn(async () => ({
-      success: true as const,
-      message: 'Submitted',
-    })),
+    action: mockFormAction,
     className: 'md:w-200',
   },
   argTypes: {},
@@ -30,7 +28,7 @@ type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {
   render: (args) => <ContactForm {...args} />,
-  play: async ({ canvas, userEvent }) => {
+  play: async ({ canvas }) => {
     const name = canvas.getByLabelText(/name/i);
     const email = canvas.getByLabelText(/email/i);
     const message = canvas.getByLabelText(/message/i);
@@ -52,9 +50,9 @@ export const Invalid: Story = {
     const submit = canvas.getByRole('button');
 
     await userEvent.click(submit);
-    await expect(name).toHaveAttribute('aria-invalid', 'true');
-    await expect(email).toHaveAttribute('aria-invalid', 'true');
-    await expect(message).toHaveAttribute('aria-invalid', 'true');
+    await expect(name).toBeInvalid();
+    await expect(email).toBeInvalid();
+    await expect(message).toBeInvalid();
   },
 };
 

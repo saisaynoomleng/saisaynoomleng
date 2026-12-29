@@ -29,7 +29,7 @@ export const MobileNav = ({ className, menu }: MobileNavProps) => {
       )}
     >
       {mobileLogoUrl && (
-        <div className="overflow-hidden">
+        <Link href={'/'} className="overflow-hidden">
           <Image
             src={urlFor(mobileLogoUrl).format('webp').url()}
             alt={mobileLogoAlt ?? ''}
@@ -38,7 +38,7 @@ export const MobileNav = ({ className, menu }: MobileNavProps) => {
             className="mx-auto"
             preload
           />
-        </div>
+        </Link>
       )}
 
       <button

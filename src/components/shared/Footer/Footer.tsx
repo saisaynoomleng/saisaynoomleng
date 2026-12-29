@@ -11,7 +11,7 @@ type FooterProps = {
   className?: string;
 };
 
-export const Footer = async () => {
+export const Footer = async ({ className }: FooterProps) => {
   const { data: footer } = await sanityFetch({
     query: FOOTER_QUERY,
     stega: false,
@@ -26,6 +26,7 @@ export const Footer = async () => {
     <footer
       className={cn(
         'bg-brand-neutral-800 flex flex-col gap-y-4 px-4 py-10 md:gap-y-6 md:px-6',
+        className,
       )}
     >
       <div className="flex flex-col gap-y-2 md:flex-row md:items-center md:justify-between">

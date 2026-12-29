@@ -24,16 +24,16 @@ const sizeVariants: Record<Size, string> = {
 
 const paddingVariants: Record<Padding, string> = {
   none: '',
-  sm: 'px-4 md:px-6 lg:px-8',
-  md: 'px-6 md:px-8 lg:px-10',
-  lg: 'px-8 md:px-10 lg:px-12',
+  sm: 'px-4 md:px-6',
+  md: 'px-6 md:px-8 ',
+  lg: 'px-8 md:px-10 ',
 };
 
 const spacingVariants: Record<Spacing, string> = {
   none: '',
-  sm: 'space-y-6 md:space-y-8 lg:space-y-10',
-  md: 'space-y-8 md:space-y-10 lg:space-y-12',
-  lg: 'space-y-10 md:space-y-12 lg:space-y-14',
+  sm: 'space-y-2 md:space-y-4 lg:space-y-6',
+  md: 'space-y-4 md:space-y-6 lg:space-y-8',
+  lg: 'space-y-6 md:space-y-8 lg:space-y-10',
 };
 
 export const Bounded = <T extends React.ElementType>({

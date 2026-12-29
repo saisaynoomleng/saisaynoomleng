@@ -29,7 +29,7 @@ export const DesktopNav = ({ className, menu }: DesktopNavProps) => {
       )}
     >
       {logoURL && (
-        <div className="overflow-hidden">
+        <Link href={'/'} className="overflow-hidden">
           <Image
             src={urlFor(logoURL).format('webp').url()}
             alt={logoAlt ?? ''}
@@ -37,7 +37,7 @@ export const DesktopNav = ({ className, menu }: DesktopNavProps) => {
             height={30}
             className="mx-auto"
           />
-        </div>
+        </Link>
       )}
 
       <nav aria-label="Main Menu" className={cn('')}>

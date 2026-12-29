@@ -170,3 +170,9 @@
     0% 30%
   );
 }
+
+@utility image-shadow {
+  box-shadow: 1px 5px 19px 9px rgba(167, 139, 250, 0.75);
+  -webkit-box-shadow: 1px 5px 19px 9px rgba(167, 139, 250, 0.75);
+  -moz-box-shadow: 1px 5px 19px 9px rgba(167, 139, 250, 0.75);
+}

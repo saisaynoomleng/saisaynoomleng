@@ -28,7 +28,7 @@ const ContactEmail = ({
           <title>Your message have reached!</title>
         </Head>
 
-        <Body className="bg-[#1c1f24] font-mono text-[#eaecf2]">
+        <Body className="bg-[#1c1f24] pb-14 font-mono text-[#eaecf2]">
           <Preview>Your message have reached!</Preview>
 
           <Container className="mobile:mt-0 mx-auto mt-8 w-full max-w-160 px-4">

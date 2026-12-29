@@ -618,6 +618,17 @@ export type ALL_BLOGS_QUERY_ASC_RESULT = Array<{
   imageAlt: string | null;
 }>;
 
+// Source: src/sanity/lib/query.ts
+// Variable: ALL_EXPERIENCES_QUERY
+// Query: *[_type == 'experience' && defined(slug.current)]  | order(startedAt asc){  name,  startedAt,  role,  "organization": coalesce(organization),  "detail": body[] }
+export type ALL_EXPERIENCES_QUERY_RESULT = Array<{
+  name: string | null;
+  startedAt: string | null;
+  role: string | null;
+  organization: string | null;
+  detail: Array<string> | null;
+}>;
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
@@ -627,6 +638,7 @@ declare global {
     '*[_type == \'project\'\n && defined(slug.current)]\n  | order(startedAt desc){\n    name,\n    "slug": slug.current,\n    repoUrl,\n    siteUrl,\n    excerpt,\n    "category": category->name,\n    "tag": tag->name,\n    "imageUrl": imageUrl.asset->url,\n    "imageAlt": imageUrl.alt\n }': ALL_PROJECTS_QUERY_RESULT;
     '*[_type == \'blog\'\n && defined(slug.current)]\n  | order(publishedAt desc){\n  name,\n  "slug": slug.current,\n  publishedAt,\n  excerpt,\n  "category": category->name,\n  "tag": tag->name,\n  "imageUrl": imageUrl.asset->url,\n  "imageAlt": imageUrl.alt\n }': ALL_BLOGS_QUERY_DESC_RESULT;
     '*[_type == \'blog\'\n && defined(slug.current)]\n  | order(publishedAt asc){\n  name,\n  "slug": slug.current,\n  publishedAt,\n  excerpt,\n  "category": category->name,\n  "tag": tag->name,\n  "imageUrl": imageUrl.asset->url,\n  "imageAlt": imageUrl.alt\n }': ALL_BLOGS_QUERY_ASC_RESULT;
+    '*[_type == \'experience\'\n && defined(slug.current)]\n  | order(startedAt asc){\n  name,\n  startedAt,\n  role,\n  "organization": coalesce(organization),\n  "detail": body[]\n }': ALL_EXPERIENCES_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

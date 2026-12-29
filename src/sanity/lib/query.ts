@@ -97,3 +97,13 @@ export const ALL_BLOGS_QUERY_ASC = defineQuery(`*[_type == 'blog'
   "imageUrl": imageUrl.asset->url,
   "imageAlt": imageUrl.alt
  }`);
+
+export const ALL_EXPERIENCES_QUERY = defineQuery(`*[_type == 'experience'
+ && defined(slug.current)]
+  | order(startedAt asc){
+  name,
+  startedAt,
+  role,
+  "organization": coalesce(organization),
+  "detail": body[]
+ }`);

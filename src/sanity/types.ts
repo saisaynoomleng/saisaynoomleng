@@ -590,6 +590,34 @@ export type ALL_PROJECTS_QUERY_RESULT = Array<{
   imageAlt: string | null;
 }>;
 
+// Source: src/sanity/lib/query.ts
+// Variable: ALL_BLOGS_QUERY_DESC
+// Query: *[_type == 'blog' && defined(slug.current)]  | order(publishedAt desc){  name,  "slug": slug.current,  publishedAt,  excerpt,  "category": category->name,  "tag": tag->name,  "imageUrl": imageUrl.asset->url,  "imageAlt": imageUrl.alt }
+export type ALL_BLOGS_QUERY_DESC_RESULT = Array<{
+  name: string | null;
+  slug: string;
+  publishedAt: string | null;
+  excerpt: string | null;
+  category: string | null;
+  tag: string | null;
+  imageUrl: string | null;
+  imageAlt: string | null;
+}>;
+
+// Source: src/sanity/lib/query.ts
+// Variable: ALL_BLOGS_QUERY_ASC
+// Query: *[_type == 'blog' && defined(slug.current)]  | order(publishedAt asc){  name,  "slug": slug.current,  publishedAt,  excerpt,  "category": category->name,  "tag": tag->name,  "imageUrl": imageUrl.asset->url,  "imageAlt": imageUrl.alt }
+export type ALL_BLOGS_QUERY_ASC_RESULT = Array<{
+  name: string | null;
+  slug: string;
+  publishedAt: string | null;
+  excerpt: string | null;
+  category: string | null;
+  tag: string | null;
+  imageUrl: string | null;
+  imageAlt: string | null;
+}>;
+
 // Query TypeMap
 declare global {
   interface SanityQueries {
@@ -597,6 +625,8 @@ declare global {
     '*[_type == \'siteSettings\'][0]{\n  "text": footerText,\n  "email": metadata.email,\n  "city": metadata.city,\n  "state": metadata.state,\n  "logoURL": primaryLogo.asset->url,\n  "logoAlt": primaryLogo.alt\n}': FOOTER_QUERY_RESULT;
     '{\n  "hero": *[_type == \'about-me\'][0]{\n    "roles": currentRoles[],\n    "city": info.city,\n    "state": info.state\n  },\n  "techStacks": *[_type == \'techStack\'\n             && defined(slug.current)]\n              | order(prefix asc){\n              _id,\n              name,\n              stacks,\n              prefix\n             },\n  "projects": *[_type == \'project\'\n               && defined(slug.current)]\n                | order(_createdAt){\n                _id,\n                "slug": slug.current,\n                "imageUrl": imageUrl.asset->url,\n                "alt": imageUrl.alt,\n                isAI,\n                name,\n                excerpt,\n                stacks,\n                repoUrl,\n                siteUrl,\n               },\n  "experiences": *[_type == \'experience\'\n                  && defined(slug.current)]{\n                    _id,\n                    startedAt,\n                    role,\n                    "details": body[],\n                    name,\n                    "organization": coalesce(organization)\n                  },\n  "principles": *[_type == \'about-me\'].principles[]{title},\n}': HOME_PAGE_QUERY_RESULT;
     '*[_type == \'project\'\n && defined(slug.current)]\n  | order(startedAt desc){\n    name,\n    "slug": slug.current,\n    repoUrl,\n    siteUrl,\n    excerpt,\n    "category": category->name,\n    "tag": tag->name,\n    "imageUrl": imageUrl.asset->url,\n    "imageAlt": imageUrl.alt\n }': ALL_PROJECTS_QUERY_RESULT;
+    '*[_type == \'blog\'\n && defined(slug.current)]\n  | order(publishedAt desc){\n  name,\n  "slug": slug.current,\n  publishedAt,\n  excerpt,\n  "category": category->name,\n  "tag": tag->name,\n  "imageUrl": imageUrl.asset->url,\n  "imageAlt": imageUrl.alt\n }': ALL_BLOGS_QUERY_DESC_RESULT;
+    '*[_type == \'blog\'\n && defined(slug.current)]\n  | order(publishedAt asc){\n  name,\n  "slug": slug.current,\n  publishedAt,\n  excerpt,\n  "category": category->name,\n  "tag": tag->name,\n  "imageUrl": imageUrl.asset->url,\n  "imageAlt": imageUrl.alt\n }': ALL_BLOGS_QUERY_ASC_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

@@ -17,7 +17,7 @@ const meta: Meta<typeof ProjectCard> = {
   },
 
   args: {
-    className: 'min-w-200',
+    className: 'md:min-w-200',
     project: mockProject,
   },
   argTypes: {

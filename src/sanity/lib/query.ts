@@ -71,3 +71,29 @@ export const ALL_PROJECTS_QUERY = defineQuery(`*[_type == 'project'
     "imageUrl": imageUrl.asset->url,
     "imageAlt": imageUrl.alt
  }`);
+
+export const ALL_BLOGS_QUERY_DESC = defineQuery(`*[_type == 'blog'
+ && defined(slug.current)]
+  | order(publishedAt desc){
+  name,
+  "slug": slug.current,
+  publishedAt,
+  excerpt,
+  "category": category->name,
+  "tag": tag->name,
+  "imageUrl": imageUrl.asset->url,
+  "imageAlt": imageUrl.alt
+ }`);
+
+export const ALL_BLOGS_QUERY_ASC = defineQuery(`*[_type == 'blog'
+ && defined(slug.current)]
+  | order(publishedAt asc){
+  name,
+  "slug": slug.current,
+  publishedAt,
+  excerpt,
+  "category": category->name,
+  "tag": tag->name,
+  "imageUrl": imageUrl.asset->url,
+  "imageAlt": imageUrl.alt
+ }`);

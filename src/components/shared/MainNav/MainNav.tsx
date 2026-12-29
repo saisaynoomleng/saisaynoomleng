@@ -4,6 +4,7 @@ import { cn } from 'cn';
 import { notFound } from 'next/navigation';
 import React from 'react';
 import { DesktopNav } from './DesktopNav';
+import { MobileNav } from './MobileNav';
 
 export const MainNav = async (): Promise<React.JSX.Element> => {
   const { data: menu } = await sanityFetch({
@@ -16,7 +17,8 @@ export const MainNav = async (): Promise<React.JSX.Element> => {
 
   return (
     <header className={cn('font-header')}>
-      <DesktopNav menu={menu} />
+      <DesktopNav menu={menu} className="max-md:hidden" />
+      <MobileNav menu={menu} className="md:hidden" />
     </header>
   );
 };

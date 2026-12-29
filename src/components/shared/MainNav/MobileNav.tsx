@@ -24,7 +24,7 @@ export const MobileNav = ({ className, menu }: MobileNavProps) => {
   return (
     <div
       className={cn(
-        'font-header flex items-center justify-between px-6 py-6',
+        'font-header flex items-center justify-between px-4 py-6',
         className,
       )}
     >

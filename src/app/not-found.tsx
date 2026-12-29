@@ -1,5 +1,5 @@
 const NotFoundPage = () => {
-  return <>first</>;
+  return <>Not Found</>;
 };
 
 export default NotFoundPage;

@@ -120,7 +120,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
       lang="en"
       className={`${gugi.variable} ${space.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">
+      <body>
         <JsonLd data={personSchema} />
         <JsonLd data={websiteSchema} />
 

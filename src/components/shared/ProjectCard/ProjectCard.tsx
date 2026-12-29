@@ -8,7 +8,7 @@ import { useState } from 'react';
 import { TiMediaPlayOutline } from 'react-icons/ti';
 import { urlFor } from '@/sanity/lib/image';
 import type { ALL_PROJECTS_QUERY_RESULT } from '@/sanity/types';
-import { SocialLinks } from '../SocialLinks/SocialLinks';
+import { ProjectLinks } from '../ProjectLinks/ProjectLinks';
 
 type ProjectCardProps = {
   className?: string;
@@ -84,6 +84,7 @@ export const ProjectCard = ({
                 width={400}
                 height={400}
                 className="image-shadow w-75 object-contain md:w-full"
+                preload
               />
             </div>
           )}
@@ -99,7 +100,7 @@ export const ProjectCard = ({
                 Preview
               </Link>
 
-              <SocialLinks
+              <ProjectLinks
                 repoUrl={repoUrl as string}
                 siteUrl={siteUrl as string}
               />

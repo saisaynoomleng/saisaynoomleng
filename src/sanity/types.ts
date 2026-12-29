@@ -513,14 +513,17 @@ export type AllSanitySchemaTypes =
 
 // Source: src/sanity/lib/query.ts
 // Variable: NAVIGATION_QUERY
-// Query: *[_type == 'siteSettings'][0]{  navigations[]{    label,    href  },  "logoURL": primaryLogo.asset->url,  "logoAlt": primaryLogo.alt}
+// Query: *[_type == 'siteSettings'][0]{  navigations[]{    _key,    label,    href  },  "logoURL": primaryLogo.asset->url,  "logoAlt": primaryLogo.alt,  "mobileLogoUrl": secondaryLogo.asset->url,  "mobileLogoAlt": secondaryLogo.alt}
 export type NAVIGATION_QUERY_RESULT = {
   navigations: Array<{
+    _key: string;
     label: string | null;
     href: string | null;
   }> | null;
   logoURL: string | null;
   logoAlt: string | null;
+  mobileLogoUrl: string | null;
+  mobileLogoAlt: string | null;
 } | null;
 
 // Source: src/sanity/lib/query.ts
@@ -632,7 +635,7 @@ export type ALL_EXPERIENCES_QUERY_RESULT = Array<{
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '*[_type == \'siteSettings\'][0]{\n  navigations[]{\n    label,\n    href\n  },\n  "logoURL": primaryLogo.asset->url,\n  "logoAlt": primaryLogo.alt\n}': NAVIGATION_QUERY_RESULT;
+    '*[_type == \'siteSettings\'][0]{\n  navigations[]{\n    _key,\n    label,\n    href\n  },\n  "logoURL": primaryLogo.asset->url,\n  "logoAlt": primaryLogo.alt,\n  "mobileLogoUrl": secondaryLogo.asset->url,\n  "mobileLogoAlt": secondaryLogo.alt\n}': NAVIGATION_QUERY_RESULT;
     '*[_type == \'siteSettings\'][0]{\n  "text": footerText,\n  "email": metadata.email,\n  "city": metadata.city,\n  "state": metadata.state,\n  "logoURL": primaryLogo.asset->url,\n  "logoAlt": primaryLogo.alt\n}': FOOTER_QUERY_RESULT;
     '{\n  "hero": *[_type == \'about-me\'][0]{\n    "roles": currentRoles[],\n    "city": info.city,\n    "state": info.state\n  },\n  "techStacks": *[_type == \'techStack\'\n             && defined(slug.current)]\n              | order(prefix asc){\n              _id,\n              name,\n              stacks,\n              prefix\n             },\n  "projects": *[_type == \'project\'\n               && defined(slug.current)]\n                | order(_createdAt){\n                _id,\n                "slug": slug.current,\n                "imageUrl": imageUrl.asset->url,\n                "alt": imageUrl.alt,\n                isAI,\n                name,\n                excerpt,\n                stacks,\n                repoUrl,\n                siteUrl,\n               },\n  "experiences": *[_type == \'experience\'\n                  && defined(slug.current)]{\n                    _id,\n                    startedAt,\n                    role,\n                    "details": body[],\n                    name,\n                    "organization": coalesce(organization)\n                  },\n  "principles": *[_type == \'about-me\'].principles[]{title},\n}': HOME_PAGE_QUERY_RESULT;
     '*[_type == \'project\'\n && defined(slug.current)]\n  | order(startedAt desc){\n    name,\n    "slug": slug.current,\n    repoUrl,\n    siteUrl,\n    excerpt,\n    "category": category->name,\n    "tag": tag->name,\n    "imageUrl": imageUrl.asset->url,\n    "imageAlt": imageUrl.alt\n }': ALL_PROJECTS_QUERY_RESULT;

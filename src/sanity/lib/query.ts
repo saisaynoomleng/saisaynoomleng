@@ -2,11 +2,14 @@ import { defineQuery } from 'next-sanity';
 
 export const NAVIGATION_QUERY = defineQuery(`*[_type == 'siteSettings'][0]{
   navigations[]{
+    _key,
     label,
     href
   },
   "logoURL": primaryLogo.asset->url,
-  "logoAlt": primaryLogo.alt
+  "logoAlt": primaryLogo.alt,
+  "mobileLogoUrl": secondaryLogo.asset->url,
+  "mobileLogoAlt": secondaryLogo.alt
 }`);
 
 export const FOOTER_QUERY = defineQuery(`*[_type == 'siteSettings'][0]{

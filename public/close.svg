@@ -1,0 +1,15 @@
+<svg width="50" height="50" viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="12.416" y="8" width="40" height="3.41672" rx="1.70836" transform="rotate(45 12.416 8)" fill="#8CEEBF"/>
+<rect x="40.7003" y="10.416" width="40" height="3.41672" rx="1.70836" transform="rotate(135 40.7003 10.416)" fill="#8CEEBF"/>
+<g filter="url(#filter0_f_4_242)">
+<rect x="12.416" y="8" width="40" height="3.41672" rx="1.70836" transform="rotate(45 12.416 8)" fill="#8CEEBF"/>
+<rect x="40.7003" y="10.416" width="40" height="3.41672" rx="1.70836" transform="rotate(135 40.7003 10.416)" fill="#8CEEBF"/>
+</g>
+<defs>
+<filter id="filter0_f_4_242" x="6.70761" y="4.70761" width="37.285" height="37.285" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="2" result="effect1_foregroundBlur_4_242"/>
+</filter>
+</defs>
+</svg>

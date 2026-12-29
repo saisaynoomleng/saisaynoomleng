@@ -1,11 +1,11 @@
 import { betterAuth } from 'better-auth';
-import { env } from './env/server';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
+import { nextCookies } from 'better-auth/next-js';
 import { admin } from 'better-auth/plugins';
 import db from '@/db';
-import { nextCookies } from 'better-auth/next-js';
 import * as tables from '@/db/schema';
-import { ac, user, superadmin } from './access-control';
+import { ac, superadmin, user } from './access-control';
+import { env } from './env/server';
 
 export const auth = betterAuth({
   plugins: [

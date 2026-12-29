@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { mockExperience } from '@/lib/mockData';
 import { expect } from 'storybook/test';
+import { mockExperience } from '@/lib/mockData';
 import { ExperienceCard } from './ExperienceCard';
 
 const meta: Meta<typeof ExperienceCard> = {

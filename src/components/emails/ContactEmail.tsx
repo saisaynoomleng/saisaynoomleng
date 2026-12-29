@@ -1,18 +1,18 @@
-import React from 'react';
+import type React from 'react';
 import {
-  Head,
   Body,
-  Html,
-  Tailwind,
-  Section,
-  Preview,
-  Text,
   Container,
+  Head,
+  Html,
   Link,
+  Preview,
+  Section,
+  Tailwind,
+  Text,
 } from 'react-email';
-import tailwindConfig from './tailwind.config';
-import { LogoEmail } from './LogoEmail';
 import { toTitleCase } from '@/lib/utils';
+import { LogoEmail } from './LogoEmail';
+import tailwindConfig from './tailwind.config';
 
 type ContactEmailProps = {
   name: string;

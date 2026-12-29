@@ -1,0 +1,64 @@
+'use client';
+
+import { urlFor } from '@/sanity/lib/image';
+import { NAVIGATION_QUERY_RESULT } from '@/sanity/types';
+import { cn } from 'cn';
+import Image from 'next/image';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
+
+type DesktopNavProps = {
+  className?: string;
+  menu: Menu;
+};
+
+type Menu = Omit<
+  NonNullable<NAVIGATION_QUERY_RESULT>,
+  'mobileLogoUrl' | 'mobileLogoAlt'
+>;
+
+export const DesktopNav = ({ className, menu }: DesktopNavProps) => {
+  const { logoAlt, logoURL, navigations } = menu;
+  const pathname = usePathname();
+
+  return (
+    <div
+      className={cn(
+        'font-header flex items-center justify-between px-6 py-6',
+        className,
+      )}
+    >
+      {logoURL && (
+        <div className="overflow-hidden">
+          <Image
+            src={urlFor(logoURL).format('webp').url()}
+            alt={logoAlt ?? ''}
+            width={200}
+            height={30}
+            className="mx-auto"
+          />
+        </div>
+      )}
+
+      <nav aria-label="Main Menu" className={cn('')}>
+        <ul className="flex items-center justify-between gap-x-4">
+          {navigations?.map((nav) => (
+            <li key={nav._key}>
+              <Link
+                href={nav.href as string}
+                className={cn(
+                  'hover:text-primary block capitalize underline-offset-4 hover:underline',
+                  pathname === nav.href
+                    ? 'text-primary underline'
+                    : 'text-brand-neutral-50',
+                )}
+              >
+                {nav.label}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  );
+};

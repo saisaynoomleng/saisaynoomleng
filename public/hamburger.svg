@@ -1,0 +1,17 @@
+<svg width="52" height="50" viewBox="0 0 52 50" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="7" y="8" width="40" height="4" rx="2" fill="#8CEEBF"/>
+<rect x="7" y="23" width="40" height="4" rx="2" fill="#8CEEBF"/>
+<rect x="7" y="38" width="40" height="4" rx="2" fill="#8CEEBF"/>
+<g filter="url(#filter0_f_4_262)">
+<rect x="6" y="8" width="40" height="4" rx="2" fill="#8CEEBF"/>
+<rect x="6" y="23" width="40" height="4" rx="2" fill="#8CEEBF"/>
+<rect x="6" y="38" width="40" height="4" rx="2" fill="#8CEEBF"/>
+</g>
+<defs>
+<filter id="filter0_f_4_262" x="-5" y="-6" width="62" height="62" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="3" result="effect1_foregroundBlur_4_262"/>
+</filter>
+</defs>
+</svg>

@@ -1,8 +1,8 @@
 import type { Metadata } from 'next';
 import { Gugi, Space_Grotesk } from 'next/font/google';
 import './globals.css';
-import { SanityLive } from '@/sanity/lib/live';
 import { JsonLd } from '@/components/seo/json-ld';
+import { SanityLive } from '@/sanity/lib/live';
 
 const gugi = Gugi({
   weight: '400',

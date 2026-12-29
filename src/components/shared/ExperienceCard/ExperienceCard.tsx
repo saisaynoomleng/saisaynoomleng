@@ -1,7 +1,7 @@
-import { toTitleCase } from '@/lib/utils';
-import { ALL_EXPERIENCES_QUERY_RESULT } from '@/sanity/types';
 import { cn } from 'cn';
-import React from 'react';
+import type React from 'react';
+import { toTitleCase } from '@/lib/utils';
+import type { ALL_EXPERIENCES_QUERY_RESULT } from '@/sanity/types';
 
 type ExperienceCardProps = {
   className?: string;

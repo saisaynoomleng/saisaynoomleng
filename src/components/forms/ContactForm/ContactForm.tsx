@@ -1,17 +1,20 @@
 'use client';
 
-import { ActionResponse } from '@/lib/types';
-import { ContactFormInput, ContactFormSchema } from '@/lib/validations.schema';
-import React from 'react';
-import { SubmitHandler, useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
-import { toast } from 'sonner';
-import { Field } from '../../ui/field';
 import { cn } from 'cn';
-import { Button } from '../../ui/button';
+import type React from 'react';
+import { type SubmitHandler, useForm } from 'react-hook-form';
+import { toast } from 'sonner';
+import type { ActionResponse } from '@/lib/types';
+import {
+  type ContactFormInput,
+  ContactFormSchema,
+} from '@/lib/validations.schema';
 import { LoadingSpinner } from '../../shared/LoadingSpinner';
-import { FormTextField } from '../FormTextField';
+import { Button } from '../../ui/button';
+import { Field } from '../../ui/field';
 import { FormTextareaField } from '../FormTextareaField';
+import { FormTextField } from '../FormTextField';
 
 type ContactFormProps = {
   className?: string;

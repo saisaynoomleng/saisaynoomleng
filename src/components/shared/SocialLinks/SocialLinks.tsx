@@ -1,6 +1,6 @@
 import { cn } from 'cn';
 import Link from 'next/link';
-import React from 'react';
+import type React from 'react';
 import { RxExternalLink } from 'react-icons/rx';
 import { VscGithub } from 'react-icons/vsc';
 

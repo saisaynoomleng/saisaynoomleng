@@ -1,9 +1,10 @@
-import {
+import { fn } from 'storybook/test';
+import type {
   ALL_BLOGS_QUERY_DESC_RESULT,
   ALL_EXPERIENCES_QUERY_RESULT,
   ALL_PROJECTS_QUERY_RESULT,
+  NAVIGATION_QUERY_RESULT,
 } from '@/sanity/types';
-import { fn } from 'storybook/test';
 
 export const mockFormAction = fn(async () => ({
   success: true as const,
@@ -47,3 +48,44 @@ export const mockExperience = {
   role: 'Editorial Photographer',
   startedAt: '2016-12-25',
 } as ALL_EXPERIENCES_QUERY_RESULT[number];
+
+export const mockNavigation = {
+  logoAlt: 'primary logo',
+  logoURL:
+    'https://cdn.sanity.io/images/a9gf0xp7/production/0a3eaec4340b51e23e6df3f503ce4f2b276933f6-213x30.svg',
+  mobileLogoAlt: 'Secondary logo',
+  mobileLogoUrl:
+    'https://cdn.sanity.io/images/a9gf0xp7/production/0e9537c2c819ac9f0da14aad611c0487c365ac5f-36x45.svg',
+  navigations: [
+    {
+      _key: 'ab4a4e87514c',
+      href: '/identity',
+      label: 'Identity',
+    },
+    {
+      _key: '476ec2686cde',
+      href: '/deployments',
+      label: 'deployments',
+    },
+    {
+      _key: '3bfdd5e85ce2',
+      href: '/protocols',
+      label: 'Protocols',
+    },
+    {
+      _key: '5f2afe700d03',
+      href: '/logs',
+      label: 'Logs',
+    },
+    {
+      _key: '6141d34d6a1d',
+      href: '/credential',
+      label: 'Credential',
+    },
+    {
+      _key: '48176fb013c7',
+      href: '/uplink',
+      label: 'Uplink',
+    },
+  ],
+} as NonNullable<NAVIGATION_QUERY_RESULT>;

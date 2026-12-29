@@ -26,19 +26,12 @@ export const auth = betterAuth({
   database: drizzleAdapter(db, {
     provider: 'pg',
     schema: {
-      user: tables.UserTable,
-      session: tables.SessionTable,
-      account: tables.AccountTable,
-      verification: tables.VerificationTable,
+      users: tables.UserTable,
+      sessions: tables.SessionTable,
+      accounts: tables.AccountTable,
+      verifications: tables.VerificationTable,
     },
   }),
-
-  emailVerification: {
-    sendVerificationEmail: async ({ user, url, token }) => {},
-    sendOnSignUp: true,
-    autoSignInAfterVerification: true,
-    expiresIn: 15 * 60,
-  },
 
   emailAndPassword: {
     enabled: true,

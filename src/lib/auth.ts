@@ -5,9 +5,17 @@ import { admin } from 'better-auth/plugins';
 import db from '@/db';
 import { nextCookies } from 'better-auth/next-js';
 import * as tables from '@/db/schema';
+import { ac, user, superadmin } from './access-control';
 
 export const auth = betterAuth({
-  plugins: [admin(), nextCookies()],
+  plugins: [
+    admin({
+      ac,
+      superadmin,
+      user,
+    }),
+    nextCookies(),
+  ],
 
   appName: env.APP_NAME,
 

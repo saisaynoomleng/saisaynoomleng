@@ -1,0 +1,54 @@
+import { toTitleCase } from '@/lib/utils';
+import { ALL_EXPERIENCES_QUERY_RESULT } from '@/sanity/types';
+import { cn } from 'cn';
+import React from 'react';
+
+type ExperienceCardProps = {
+  className?: string;
+  experience: Experience;
+};
+
+type Experience = NonNullable<ALL_EXPERIENCES_QUERY_RESULT>[number];
+
+export const ExperienceCard = ({
+  className,
+  experience,
+}: ExperienceCardProps): React.JSX.Element | null => {
+  if (!experience) return null;
+
+  const { name, detail, organization, role, startedAt } = experience;
+
+  const hasOrganization = organization !== null;
+
+  return (
+    <div className={cn('relative pt-3 max-md:max-w-100', className)}>
+      <div className="bg-secondary absolute -top-1 aspect-square w-3 animate-pulse" />
+      <div className="absolute top-0.5 right-0 left-3 overflow-hidden">
+        <div className="bg-secondary h-px w-full" />
+      </div>
+
+      <div className="flex flex-col gap-y-2">
+        {startedAt && (
+          <p className="text-fs-300 text-primary">
+            {new Date(startedAt).getFullYear()}
+          </p>
+        )}
+
+        <p className="text-fs-500 font-header">{name}</p>
+
+        <div className="text-primary flex items-center justify-between">
+          {role && <p>{toTitleCase(role)}</p>}
+          {hasOrganization && <p>{toTitleCase(organization)}</p>}
+        </div>
+
+        <ul className="list-disc space-y-2">
+          {detail?.map((d) => (
+            <li key={d} className="marker:text-primary list-inside">
+              {d}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+};

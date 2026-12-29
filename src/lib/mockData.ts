@@ -1,5 +1,6 @@
 import {
   ALL_BLOGS_QUERY_DESC_RESULT,
+  ALL_EXPERIENCES_QUERY_RESULT,
   ALL_PROJECTS_QUERY_RESULT,
 } from '@/sanity/types';
 
@@ -29,3 +30,14 @@ export const mockBlog = {
   slug: 'algorithm-analysis',
   tag: 'Analysis',
 } as ALL_BLOGS_QUERY_DESC_RESULT[number];
+
+export const mockExperience = {
+  detail: [
+    'Spent nearly eight years working in editorial photography, documenting stories, people, and events. ',
+    'Developed a strong eye for detail, visual storytelling, creative thinking, and problem-solving in demanding environments.',
+  ],
+  name: 'VISUAL MEDIA',
+  organization: 'GreenMile Production',
+  role: 'Editorial Photographer',
+  startedAt: '2016-12-25',
+} as ALL_EXPERIENCES_QUERY_RESULT[number];

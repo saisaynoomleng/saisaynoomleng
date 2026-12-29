@@ -1,5 +1,6 @@
 import { cn } from 'cn';
-import React, { ComponentPropsWithoutRef } from 'react';
+import type React from 'react';
+import type { ComponentPropsWithoutRef } from 'react';
 
 type BoundedProps<T extends React.ElementType> = {
   as?: React.ElementType;

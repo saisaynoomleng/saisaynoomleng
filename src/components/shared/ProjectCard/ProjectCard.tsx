@@ -1,12 +1,13 @@
 'use client';
 
-import { urlFor } from '@/sanity/lib/image';
-import { ALL_PROJECTS_QUERY_RESULT } from '@/sanity/types';
 import { cn } from 'cn';
 import Image from 'next/image';
 import Link from 'next/link';
-import React, { useState } from 'react';
+import type React from 'react';
+import { useState } from 'react';
 import { TiMediaPlayOutline } from 'react-icons/ti';
+import { urlFor } from '@/sanity/lib/image';
+import type { ALL_PROJECTS_QUERY_RESULT } from '@/sanity/types';
 import { SocialLinks } from '../SocialLinks/SocialLinks';
 
 type ProjectCardProps = {

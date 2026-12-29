@@ -5,7 +5,7 @@ export const LogoEmail = (): React.JSX.Element => {
   return (
     <Section>
       <Img
-        src={`https://cdn.sanity.io/images/a9gf0xp7/production/cecbd415a9297bc2d254c72170bec23ee005c3c4-213x30.png`}
+        src={`https://cdn.sanity.io/images/a9gf0xp7/production/0a3eaec4340b51e23e6df3f503ce4f2b276933f6-213x30.svg`}
         alt="sai say noom leng logo"
         width={200}
         height={32}

@@ -1,5 +1,5 @@
-import { env } from '@/lib/env/server';
 import type { MetadataRoute } from 'next';
+import { env } from '@/lib/env/server';
 
 const statics = [
   '/',

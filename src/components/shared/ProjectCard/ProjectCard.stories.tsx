@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { ProjectCard } from './ProjectCard';
-import { mockProject } from '@/lib/mockData';
 import { expect, screen } from 'storybook/test';
+import { mockProject } from '@/lib/mockData';
+import { ProjectCard } from './ProjectCard';
 
 const meta: Meta<typeof ProjectCard> = {
   title: 'Components/Shared/ProjectCard',

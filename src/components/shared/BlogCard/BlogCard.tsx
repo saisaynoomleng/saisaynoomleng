@@ -1,12 +1,12 @@
-import { Button } from '@/components/ui/button';
-import { formatDateUS } from '@/lib/utils';
-import { urlFor } from '@/sanity/lib/image';
-import { ALL_BLOGS_QUERY_DESC_RESULT } from '@/sanity/types';
 import { cn } from 'cn';
 import Image from 'next/image';
 import Link from 'next/link';
-import React from 'react';
+import type React from 'react';
 import { FaArrowRight } from 'react-icons/fa';
+import { Button } from '@/components/ui/button';
+import { formatDateUS } from '@/lib/utils';
+import { urlFor } from '@/sanity/lib/image';
+import type { ALL_BLOGS_QUERY_DESC_RESULT } from '@/sanity/types';
 
 type BlogCardProps = {
   className?: string;

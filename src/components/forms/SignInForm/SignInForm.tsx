@@ -1,3 +1,8 @@
+import { zodResolver } from '@hookform/resolvers/zod';
+import { cn } from 'cn';
+import { type SubmitHandler, useForm } from 'react-hook-form';
+import { LoadingSpinner } from '@/components/shared/LoadingSpinner';
+import { Button } from '@/components/ui/button';
 import {
   Card,
   CardContent,
@@ -5,15 +10,13 @@ import {
   CardHeader,
   CardTitle,
 } from '@/components/ui/card';
-import { SignInFormInput, SignInFormSchema } from '@/lib/validations.schema';
-import { zodResolver } from '@hookform/resolvers/zod';
-import { cn } from 'cn';
-import { SubmitHandler, useForm } from 'react-hook-form';
-import { FormTextField } from '../FormTextField';
-import { Separator } from '@/components/ui/separator';
 import { Field } from '@/components/ui/field';
-import { Button } from '@/components/ui/button';
-import { LoadingSpinner } from '@/components/shared/LoadingSpinner';
+import { Separator } from '@/components/ui/separator';
+import {
+  type SignInFormInput,
+  SignInFormSchema,
+} from '@/lib/validations.schema';
+import { FormTextField } from '../FormTextField';
 
 type SignInFormProps = {
   className?: string;

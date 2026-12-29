@@ -1,6 +1,6 @@
 import * as t from 'drizzle-orm/pg-core';
-import { UserTable } from './user.schema';
 import { timestamps } from './schema-helper';
+import { UserTable } from './user.schema';
 
 export const AccountTable = t.pgTable(
   'accounts',

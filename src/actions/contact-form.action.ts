@@ -4,8 +4,11 @@ import ContactEmail from '@/components/emails/ContactEmail';
 import db from '@/db';
 import { ContactTable } from '@/db/schema';
 import resend from '@/lib/resend';
-import { ActionResponse } from '@/lib/types';
-import { ContactFormInput, ContactFormSchema } from '@/lib/validations.schema';
+import type { ActionResponse } from '@/lib/types';
+import {
+  type ContactFormInput,
+  ContactFormSchema,
+} from '@/lib/validations.schema';
 
 export const createContactForm = async (
   data: ContactFormInput,

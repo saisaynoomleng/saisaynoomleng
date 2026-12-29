@@ -1,6 +1,6 @@
 import { cn } from 'cn';
 import Image from 'next/image';
-import React from 'react';
+import type React from 'react';
 
 type LogoProps = {
   className?: string;

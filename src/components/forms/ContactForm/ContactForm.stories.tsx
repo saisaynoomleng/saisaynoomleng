@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
 import { expect } from 'storybook/test';
-import { ContactForm } from './ContactForm';
 import { mockFormAction } from '@/lib/mockData';
+import { ContactForm } from './ContactForm';
 
 const meta: Meta<typeof ContactForm> = {
   title: 'Forms/ContactForm',

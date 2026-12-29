@@ -1,5 +1,5 @@
 import { cn } from 'cn';
-import React from 'react';
+import type React from 'react';
 
 type ProjectMetricProps = {
   className?: string;

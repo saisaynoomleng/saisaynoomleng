@@ -1,9 +1,9 @@
-import { RiRobot2Line } from 'react-icons/ri';
-import { defineArrayMember, defineField, defineType } from 'sanity';
 import { BiSolidSchool } from 'react-icons/bi';
-import { toTitleCase } from '@/lib/utils';
 import { IoSchoolSharp } from 'react-icons/io5';
 import { MdOutlineRule } from 'react-icons/md';
+import { RiRobot2Line } from 'react-icons/ri';
+import { defineArrayMember, defineField, defineType } from 'sanity';
+import { toTitleCase } from '@/lib/utils';
 
 export const aboutMeType = defineType({
   name: 'about-me',

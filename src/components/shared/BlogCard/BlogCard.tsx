@@ -47,6 +47,7 @@ export const BlogCard = ({
             width={800}
             height={400}
             className="image-shadow mx-auto w-75 md:w-full"
+            preload
           />
         </div>
       ) : null}

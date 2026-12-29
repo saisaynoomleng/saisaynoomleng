@@ -4,17 +4,17 @@ import type React from 'react';
 import { RxExternalLink } from 'react-icons/rx';
 import { VscGithub } from 'react-icons/vsc';
 
-type SocialLinkProps = {
+type ProjectLinkProps = {
   className?: string;
   repoUrl: string;
   siteUrl: string;
 };
 
-export const SocialLinks = ({
+export const ProjectLinks = ({
   className,
   repoUrl,
   siteUrl,
-}: SocialLinkProps): React.JSX.Element => {
+}: ProjectLinkProps): React.JSX.Element => {
   return (
     <div className={cn('flex items-center gap-x-4', className)}>
       <Link

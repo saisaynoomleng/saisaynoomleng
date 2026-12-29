@@ -27,6 +27,8 @@ export const env = createEnv({
     BETTER_AUTH_URL: z
       .url({ error: 'Must be a valid URL' })
       .min(1, { error: 'BetterAuth URL is required.' }),
+
+    RESEND_API_KEY: z.string().min(1, { error: 'Resend API key is required.' }),
   },
   runtimeEnv: {
     APP_URL: process.env.APP_URL,
@@ -39,5 +41,7 @@ export const env = createEnv({
 
     BETTER_AUTH_SECRET: process.env.BETTER_AUTH_SECRET,
     BETTER_AUTH_URL: process.env.BETTER_AUTH_URL,
+
+    RESEND_API_KEY: process.env.RESEND_API_KEY,
   },
 });

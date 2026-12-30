@@ -58,6 +58,10 @@ export const blogType = defineType({
       type: 'imageWithAlt',
       validation: (r) => r.required(),
     }),
+    defineField({
+      name: 'seo',
+      type: 'seo',
+    }),
   ],
   orderings: [
     {

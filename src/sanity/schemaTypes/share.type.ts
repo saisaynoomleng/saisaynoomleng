@@ -70,7 +70,7 @@ export const seo = defineType({
       initialValue: false,
     }),
     defineField({
-      name: 'ogIimage',
+      name: 'ogImage',
       type: 'imageWithAlt',
     }),
   ],

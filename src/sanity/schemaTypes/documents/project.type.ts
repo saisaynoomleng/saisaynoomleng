@@ -164,6 +164,10 @@ export const projectType = defineType({
       type: 'blockContent',
       group: 'content',
     }),
+    defineField({
+      name: 'seo',
+      type: 'seo',
+    }),
   ],
   orderings: [
     {

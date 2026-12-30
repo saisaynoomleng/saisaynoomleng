@@ -6,7 +6,9 @@ export const projectType = defineType({
   name: 'project',
   icon: PiEngine,
   type: 'document',
-  fieldsets: [{ name: 'reference', title: 'References' }],
+  fieldsets: [
+    { name: 'reference', title: 'References', options: { columns: 2 } },
+  ],
   groups: [
     { title: 'Metrics', name: 'metric' },
     { title: 'Contents', name: 'content' },
@@ -176,7 +178,7 @@ export const projectType = defineType({
       name: 'name',
       isAI: 'isAI',
       tag: 'tag.name',
-      category: 'tag.category',
+      category: 'category.name',
       image: 'imageUrl',
     },
     prepare({ name, isAI, tag, category, image }) {

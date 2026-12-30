@@ -626,6 +626,35 @@ export type ALL_PROJECTS_QUERY_RESULT = Array<{
 }>;
 
 // Source: src/sanity/lib/query.ts
+// Variable: PROJECT_DETAIL_PAGE_QUERY
+// Query: *[_type == 'project' && defined(slug.current) && slug.current == $slug][0]{  name,  excerpt,  role,  "stacks": stacks,  "models": models[],  integratioins,  siteUrl,  repoUrl,  isAI,  isPrivate,  "commits": {    "total": totalCommit,    "mine": myCommit  },  testCases,  coverage,  performance,  problem,  solution,  architecture,  tradeOff,  walkthrough,  nextVersion }
+export type PROJECT_DETAIL_PAGE_QUERY_RESULT = {
+  name: string | null;
+  excerpt: string | null;
+  role: string | null;
+  stacks: Array<string> | null;
+  models: Array<string> | null;
+  integratioins: Array<string> | null;
+  siteUrl: string | null;
+  repoUrl: string | null;
+  isAI: boolean | null;
+  isPrivate: boolean | null;
+  commits: {
+    total: number | null;
+    mine: number | null;
+  };
+  testCases: number | null;
+  coverage: number | null;
+  performance: number | null;
+  problem: BlockContent | null;
+  solution: BlockContent | null;
+  architecture: BlockContent | null;
+  tradeOff: BlockContent | null;
+  walkthrough: BlockContent | null;
+  nextVersion: BlockContent | null;
+} | null;
+
+// Source: src/sanity/lib/query.ts
 // Variable: ALL_BLOGS_QUERY_DESC
 // Query: *[_type == 'blog' && defined(slug.current)]  | order(publishedAt desc){  name,  "slug": slug.current,  publishedAt,  excerpt,  "category": category->name,  "tag": tag->name,  "imageUrl": imageUrl.asset->url,  "imageAlt": imageUrl.alt }
 export type ALL_BLOGS_QUERY_DESC_RESULT = Array<{
@@ -672,6 +701,7 @@ declare global {
     '{\n  "hero": *[_type == \'about-me\'][0]{\n    "roles": currentRoles[],\n    "city": info.city,\n    "state": info.state\n  },\n  "techStacks": *[_type == \'techStack\'\n             && defined(slug.current)]\n              | order(prefix asc){\n              _id,\n              name,\n              stacks,\n              prefix\n             },\n  "projects": *[_type == \'project\'\n               && defined(slug.current)]\n                | order(_createdAt){\n                _id,\n                "slug": slug.current,\n                "imageUrl": imageUrl.asset->url,\n                "alt": imageUrl.alt,\n                isAI,\n                name,\n                excerpt,\n                stacks,\n                repoUrl,\n                siteUrl,\n               },\n  "experiences": *[_type == \'experience\'\n                  && defined(slug.current)]{\n                    _id,\n                    startedAt,\n                    role,\n                    "details": body[],\n                    name,\n                    "organization": coalesce(organization)\n                  },\n  "principles": *[_type == \'about-me\'].principles[]{title},\n}': HOME_PAGE_QUERY_RESULT;
     '{\n  "stacks": *[_type == \'techStack\'\n           && defined(slug.current)]{\n              name,\n              _id,\n              "languages": stacks[]\n           },\n  "body": *[_type == \'about-me\'][0].body,\n  "testimonials": *[_type == \'about-me\'][0].testimonials,\n  "roles": *[_type == \'about-me\'][0].currentRoles[]{\n    _key,\n    name,\n    desc\n  }\n}': IDENTITY_PAGE_QUERY_RESULT;
     '*[_type == \'project\'\n && defined(slug.current)]\n  | order(startedAt desc){\n    name,\n    "slug": slug.current,\n    repoUrl,\n    siteUrl,\n    excerpt,\n    "category": category->name,\n    "tag": tag->name,\n    "imageUrl": imageUrl.asset->url,\n    "imageAlt": imageUrl.alt\n }': ALL_PROJECTS_QUERY_RESULT;
+    '*[_type == \'project\'\n && defined(slug.current)\n && slug.current == $slug][0]{\n  name,\n  excerpt,\n  role,\n  "stacks": stacks,\n  "models": models[],\n  integratioins,\n  siteUrl,\n  repoUrl,\n  isAI,\n  isPrivate,\n  "commits": {\n    "total": totalCommit,\n    "mine": myCommit\n  },\n  testCases,\n  coverage,\n  performance,\n  problem,\n  solution,\n  architecture,\n  tradeOff,\n  walkthrough,\n  nextVersion\n }': PROJECT_DETAIL_PAGE_QUERY_RESULT;
     '*[_type == \'blog\'\n && defined(slug.current)]\n  | order(publishedAt desc){\n  name,\n  "slug": slug.current,\n  publishedAt,\n  excerpt,\n  "category": category->name,\n  "tag": tag->name,\n  "imageUrl": imageUrl.asset->url,\n  "imageAlt": imageUrl.alt\n }': ALL_BLOGS_QUERY_DESC_RESULT;
     '*[_type == \'blog\'\n && defined(slug.current)]\n  | order(publishedAt asc){\n  name,\n  "slug": slug.current,\n  publishedAt,\n  excerpt,\n  "category": category->name,\n  "tag": tag->name,\n  "imageUrl": imageUrl.asset->url,\n  "imageAlt": imageUrl.alt\n }': ALL_BLOGS_QUERY_ASC_RESULT;
     '*[_type == \'experience\'\n && defined(slug.current)]\n  | order(startedAt asc){\n  name,\n  startedAt,\n  role,\n  "organization": coalesce(organization),\n  "detail": body[]\n }': ALL_EXPERIENCES_QUERY_RESULT;

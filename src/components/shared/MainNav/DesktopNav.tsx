@@ -24,7 +24,7 @@ export const DesktopNav = ({ className, menu }: DesktopNavProps) => {
   return (
     <div
       className={cn(
-        'font-header flex items-center justify-between px-6 py-6',
+        'font-header shadow-primary flex items-center justify-between px-6 py-6 shadow-sm',
         className,
       )}
     >

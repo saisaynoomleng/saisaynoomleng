@@ -7,7 +7,7 @@ import { cn } from 'cn';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 
 type MobileNavProps = {
   className?: string;
@@ -21,10 +21,18 @@ export const MobileNav = ({ className, menu }: MobileNavProps) => {
   const pathname = usePathname();
   const [open, setOpen] = useState<boolean>(false);
 
+  useEffect(() => {
+    document.body.classList.toggle('overflow-hidden', open);
+
+    return () => {
+      document.body.classList.remove('overflow-hidden');
+    };
+  }, [open]);
+
   return (
     <div
       className={cn(
-        'font-header flex items-center justify-between px-4 py-6',
+        'font-header shadow-primary flex items-center justify-between px-4 py-6 shadow-sm',
         className,
       )}
     >
@@ -72,6 +80,7 @@ export const MobileNav = ({ className, menu }: MobileNavProps) => {
                     ? 'text-primary underline'
                     : 'text-brand-neutral-50',
                 )}
+                onClick={() => setOpen((prev) => !prev)}
               >
                 {nav.label}
               </Link>

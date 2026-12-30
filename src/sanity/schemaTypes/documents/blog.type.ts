@@ -6,7 +6,9 @@ export const blogType = defineType({
   name: 'blog',
   icon: GiNewspaper,
   type: 'document',
-  fieldsets: [{ title: 'References', name: 'reference' }],
+  fieldsets: [
+    { title: 'References', name: 'reference', options: { columns: 2 } },
+  ],
   fields: [
     defineField({
       name: 'name',

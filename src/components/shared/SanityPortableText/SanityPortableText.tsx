@@ -40,60 +40,33 @@ export const SanityPortableText: PortableTextComponents = {
       );
     },
 
-    strong: ({ children }) => <span className="font-semibold">{children}</span>,
+    strong: ({ children }) => (
+      <span className="text-primary font-semibold">{children}</span>
+    ),
     em: ({ children }) => <span className="italic">{children}</span>,
   },
 
   list: {
-    number: ({ children }) => <ol className="list-inside">{children}</ol>,
-    bullet: ({ children }) => <ul className="list-inside">{children}</ul>,
+    number: ({ children }) => <ol className="list-decimal">{children}</ol>,
+    bullet: ({ children }) => <ul className="list-disc">{children}</ul>,
   },
 
   listItem: {
     number: ({ children }) => (
-      <li className="marker:text-accent">{children}</li>
+      <li className="marker:text-primary">{children}</li>
     ),
     bullet: ({ children }) => (
-      <li className="marker:text-accent flex list-none items-center gap-x-1">
-        <span className="text-accent">
-          <TbFlowerFilled aria-hidden />
-        </span>
-        {children}
-      </li>
+      <li className="marker:text-primary">{children}</li>
     ),
   },
 
   block: {
     normal: ({ children }) => <p>{children}</p>,
-    h1: ({ children }) => (
-      <SectionTitle as="h1" size="sm">
-        {children}
-      </SectionTitle>
-    ),
-    h2: ({ children }) => (
-      <SectionTitle as="h2" size="sm">
-        {children}
-      </SectionTitle>
-    ),
-    h3: ({ children }) => (
-      <SectionTitle as="h3" size="sm">
-        {children}
-      </SectionTitle>
-    ),
-    h4: ({ children }) => (
-      <SectionTitle as="h4" size="sm">
-        {children}
-      </SectionTitle>
-    ),
-    h5: ({ children }) => (
-      <SectionTitle as="h5" size="sm">
-        {children}
-      </SectionTitle>
-    ),
-    h6: ({ children }) => (
-      <SectionTitle as="h6" size="sm">
-        {children}
-      </SectionTitle>
-    ),
+    h1: ({ children }) => <h1 className="text-primary">{children}</h1>,
+    h2: ({ children }) => <h2 className="text-primary">{children}</h2>,
+    h3: ({ children }) => <h1 className="text-primary">{children}</h1>,
+    h4: ({ children }) => <h4 className="text-primary">{children}</h4>,
+    h5: ({ children }) => <h5 className="text-primary">{children}</h5>,
+    h6: ({ children }) => <h6 className="text-primary">{children}</h6>,
   },
 };

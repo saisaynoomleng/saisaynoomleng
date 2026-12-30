@@ -52,7 +52,8 @@ export const HOME_PAGE_QUERY = defineQuery(`{
                 prefix,
                },
   "experiences": *[_type == 'experience'
-                  && defined(slug.current)]{
+                  && defined(slug.current)]
+                  | order(startedAt){
                     _id,
                     startedAt,
                     role,

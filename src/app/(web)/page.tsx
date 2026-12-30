@@ -6,6 +6,8 @@ import { HOME_PAGE_QUERY } from '@/sanity/lib/query';
 import { notFound } from 'next/navigation';
 import { Arsenal } from './_sections/Arsenal';
 import { Deployment } from './_sections/Deployment';
+import { Experience } from './_sections/Experience';
+import { Uplink } from './_sections/Uplink';
 
 export default async function Home() {
   const { data } = await sanityFetch({
@@ -21,6 +23,8 @@ export default async function Home() {
       <Hero hero={data.hero} />
       <Arsenal stacks={data.techStacks} />
       <Deployment projects={data.projects} />
+      <Experience experiences={data.experiences} />
+      <Uplink />
     </Bounded>
   );
 }

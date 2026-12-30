@@ -1,14 +1,19 @@
 import { cn } from 'cn';
 import type React from 'react';
 import { toTitleCase } from '@/lib/utils';
-import type { ALL_EXPERIENCES_QUERY_RESULT } from '@/sanity/types';
+import type {
+  ALL_EXPERIENCES_QUERY_RESULT,
+  HOME_PAGE_QUERY_RESULT,
+} from '@/sanity/types';
 
 type ExperienceCardProps = {
   className?: string;
   experience: Experience;
 };
 
-type Experience = NonNullable<ALL_EXPERIENCES_QUERY_RESULT>[number];
+type Experience = NonNullable<
+  NonNullable<HOME_PAGE_QUERY_RESULT>['experiences']
+>[number];
 
 export const ExperienceCard = ({
   className,
@@ -16,18 +21,18 @@ export const ExperienceCard = ({
 }: ExperienceCardProps): React.JSX.Element | null => {
   if (!experience) return null;
 
-  const { name, detail, organization, role, startedAt } = experience;
+  const { name, details, organization, role, startedAt } = experience;
 
   const hasOrganization = organization !== null;
 
   return (
-    <div className={cn('relative pt-3 max-md:max-w-100', className)}>
+    <div className={cn('relative pt-3 max-md:max-w-100 md:w-200', className)}>
       <div className="bg-secondary absolute -top-1 aspect-square w-3 animate-pulse" />
       <div className="absolute top-0.5 right-0 left-3 overflow-hidden">
         <div className="bg-secondary h-px w-full" />
       </div>
 
-      <div className="flex flex-col gap-y-2">
+      <div className="flex flex-col gap-y-2 pl-6">
         {startedAt && (
           <p className="text-fs-300 text-primary">
             {new Date(startedAt).getFullYear()}
@@ -42,7 +47,7 @@ export const ExperienceCard = ({
         </div>
 
         <ul className="list-disc space-y-2">
-          {detail?.map((d) => (
+          {details?.map((d) => (
             <li key={d} className="marker:text-primary list-inside">
               {d}
             </li>

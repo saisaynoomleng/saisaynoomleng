@@ -242,7 +242,11 @@ export type AboutMe = {
     city?: string;
     state?: string;
   };
-  currentRoles?: Array<string>;
+  currentRoles?: Array<{
+    name?: string;
+    desc?: string;
+    _key: string;
+  }>;
 };
 
 export type SiteSettings = {
@@ -543,7 +547,11 @@ export type FOOTER_QUERY_RESULT = {
 // Query: {  "hero": *[_type == 'about-me'][0]{    "roles": currentRoles[],    "city": info.city,    "state": info.state  },  "techStacks": *[_type == 'techStack'             && defined(slug.current)]              | order(prefix asc){              _id,              name,              stacks,              prefix             },  "projects": *[_type == 'project'               && defined(slug.current)]                | order(_createdAt){                _id,                "slug": slug.current,                "imageUrl": imageUrl.asset->url,                "alt": imageUrl.alt,                isAI,                name,                excerpt,                stacks,                repoUrl,                siteUrl,               },  "experiences": *[_type == 'experience'                  && defined(slug.current)]{                    _id,                    startedAt,                    role,                    "details": body[],                    name,                    "organization": coalesce(organization)                  },  "principles": *[_type == 'about-me'].principles[]{title},}
 export type HOME_PAGE_QUERY_RESULT = {
   hero: {
-    roles: Array<string> | null;
+    roles: Array<{
+      name?: string;
+      desc?: string;
+      _key: string;
+    }> | null;
     city: string | null;
     state: string | null;
   } | null;
@@ -576,6 +584,30 @@ export type HOME_PAGE_QUERY_RESULT = {
   principles: Array<{
     title: string | null;
   } | null>;
+};
+
+// Source: src/sanity/lib/query.ts
+// Variable: IDENTITY_PAGE_QUERY
+// Query: {  "stacks": *[_type == 'techStack'           && defined(slug.current)]{              name,              _id,              "languages": stacks[]           },  "body": *[_type == 'about-me'][0].body,  "testimonials": *[_type == 'about-me'][0].testimonials,  "roles": *[_type == 'about-me'][0].currentRoles[]{    _key,    name,    desc  }}
+export type IDENTITY_PAGE_QUERY_RESULT = {
+  stacks: Array<{
+    name: string | null;
+    _id: string;
+    languages: Array<string> | null;
+  }>;
+  body: BlockContent | null;
+  testimonials: Array<{
+    name?: string;
+    role?: string;
+    organization?: string;
+    body?: string;
+    _key: string;
+  }> | null;
+  roles: Array<{
+    _key: string;
+    name: string | null;
+    desc: string | null;
+  }> | null;
 };
 
 // Source: src/sanity/lib/query.ts
@@ -638,6 +670,7 @@ declare global {
     '*[_type == \'siteSettings\'][0]{\n  navigations[]{\n    _key,\n    label,\n    href\n  },\n  "logoURL": primaryLogo.asset->url,\n  "logoAlt": primaryLogo.alt,\n  "mobileLogoUrl": secondaryLogo.asset->url,\n  "mobileLogoAlt": secondaryLogo.alt\n}': NAVIGATION_QUERY_RESULT;
     '*[_type == \'siteSettings\'][0]{\n  "text": footerText,\n  "email": metadata.email,\n  "city": metadata.city,\n  "state": metadata.state,\n  "logoURL": primaryLogo.asset->url,\n  "logoAlt": primaryLogo.alt\n}': FOOTER_QUERY_RESULT;
     '{\n  "hero": *[_type == \'about-me\'][0]{\n    "roles": currentRoles[],\n    "city": info.city,\n    "state": info.state\n  },\n  "techStacks": *[_type == \'techStack\'\n             && defined(slug.current)]\n              | order(prefix asc){\n              _id,\n              name,\n              stacks,\n              prefix\n             },\n  "projects": *[_type == \'project\'\n               && defined(slug.current)]\n                | order(_createdAt){\n                _id,\n                "slug": slug.current,\n                "imageUrl": imageUrl.asset->url,\n                "alt": imageUrl.alt,\n                isAI,\n                name,\n                excerpt,\n                stacks,\n                repoUrl,\n                siteUrl,\n               },\n  "experiences": *[_type == \'experience\'\n                  && defined(slug.current)]{\n                    _id,\n                    startedAt,\n                    role,\n                    "details": body[],\n                    name,\n                    "organization": coalesce(organization)\n                  },\n  "principles": *[_type == \'about-me\'].principles[]{title},\n}': HOME_PAGE_QUERY_RESULT;
+    '{\n  "stacks": *[_type == \'techStack\'\n           && defined(slug.current)]{\n              name,\n              _id,\n              "languages": stacks[]\n           },\n  "body": *[_type == \'about-me\'][0].body,\n  "testimonials": *[_type == \'about-me\'][0].testimonials,\n  "roles": *[_type == \'about-me\'][0].currentRoles[]{\n    _key,\n    name,\n    desc\n  }\n}': IDENTITY_PAGE_QUERY_RESULT;
     '*[_type == \'project\'\n && defined(slug.current)]\n  | order(startedAt desc){\n    name,\n    "slug": slug.current,\n    repoUrl,\n    siteUrl,\n    excerpt,\n    "category": category->name,\n    "tag": tag->name,\n    "imageUrl": imageUrl.asset->url,\n    "imageAlt": imageUrl.alt\n }': ALL_PROJECTS_QUERY_RESULT;
     '*[_type == \'blog\'\n && defined(slug.current)]\n  | order(publishedAt desc){\n  name,\n  "slug": slug.current,\n  publishedAt,\n  excerpt,\n  "category": category->name,\n  "tag": tag->name,\n  "imageUrl": imageUrl.asset->url,\n  "imageAlt": imageUrl.alt\n }': ALL_BLOGS_QUERY_DESC_RESULT;
     '*[_type == \'blog\'\n && defined(slug.current)]\n  | order(publishedAt asc){\n  name,\n  "slug": slug.current,\n  publishedAt,\n  excerpt,\n  "category": category->name,\n  "tag": tag->name,\n  "imageUrl": imageUrl.asset->url,\n  "imageAlt": imageUrl.alt\n }': ALL_BLOGS_QUERY_ASC_RESULT;

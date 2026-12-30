@@ -6,12 +6,12 @@ import { Form } from './_section/Form';
 export const metadata: Metadata = {
   title: 'Uplink',
   description:
-    'Get in touch with Sai Say Noom Leng for job opportunities, collaborations, or project inquiries.',
+    'Establish contact with Sai Say Noom Leng. For professional inquiries, collaborations, and project communications.',
 };
 
 const UplinkPage = () => {
   return (
-    <Bounded as={'main'}>
+    <Bounded as={'main'} size="md" isCentered>
       <Hero />
       <Form />
     </Bounded>

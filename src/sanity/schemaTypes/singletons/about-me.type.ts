@@ -4,6 +4,7 @@ import { MdOutlineRule } from 'react-icons/md';
 import { RiRobot2Line } from 'react-icons/ri';
 import { defineArrayMember, defineField, defineType } from 'sanity';
 import { toTitleCase } from '@/lib/utils';
+import { PiSuitcase } from 'react-icons/pi';
 
 export const aboutMeType = defineType({
   name: 'about-me',
@@ -143,7 +144,7 @@ export const aboutMeType = defineType({
               const formatPrefix = prefix && String(prefix).padStart(3, '00');
 
               return {
-                title: `${prefix}. ${formatName}`,
+                title: `${formatPrefix}. ${formatName}`,
                 media: MdOutlineRule,
               };
             },
@@ -185,7 +186,36 @@ export const aboutMeType = defineType({
     defineField({
       name: 'currentRoles',
       type: 'array',
-      of: [{ type: 'string' }],
+      of: [
+        defineArrayMember({
+          type: 'object',
+          fields: [
+            defineField({
+              name: 'name',
+              type: 'string',
+            }),
+            defineField({
+              name: 'desc',
+              type: 'text',
+            }),
+          ],
+          preview: {
+            select: {
+              name: 'name',
+            },
+            prepare({ name }) {
+              const formatName = name
+                ? toTitleCase(name)
+                : 'Role name not provided';
+
+              return {
+                title: formatName,
+                media: PiSuitcase,
+              };
+            },
+          },
+        }),
+      ],
     }),
   ],
 

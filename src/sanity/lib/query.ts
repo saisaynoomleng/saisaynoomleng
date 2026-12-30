@@ -61,6 +61,22 @@ export const HOME_PAGE_QUERY = defineQuery(`{
   "principles": *[_type == 'about-me'].principles[]{title},
 }`);
 
+export const IDENTITY_PAGE_QUERY = defineQuery(`{
+  "stacks": *[_type == 'techStack'
+           && defined(slug.current)]{
+              name,
+              _id,
+              "languages": stacks[]
+           },
+  "body": *[_type == 'about-me'][0].body,
+  "testimonials": *[_type == 'about-me'][0].testimonials,
+  "roles": *[_type == 'about-me'][0].currentRoles[]{
+    _key,
+    name,
+    desc
+  }
+}`);
+
 export const ALL_PROJECTS_QUERY = defineQuery(`*[_type == 'project'
  && defined(slug.current)]
   | order(startedAt desc){

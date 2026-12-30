@@ -72,6 +72,7 @@
     "@storybook/nextjs-vite": "11.1.0",
     "@t3-oss/env-nextjs": "0.13.11",
     "@tailwindcss/turbopack": "4.3.3",
+    "@tailwindcss/typography": "0.5.20",
     "@tailwindcss/vite": "4.3.3",
     "@types/node": "20.19.43",
     "@types/react": "19.3.4",

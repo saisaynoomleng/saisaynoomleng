@@ -51,3 +51,14 @@ export const sanitySlugifier = (input: string): string => {
     .replace(/^-|-$/g, '')
     .slice(0, 200);
 };
+
+/**
+ * Prefix double zeros at the start of the number
+ * @param input number
+ * @param pad number
+ * @returns string
+ * @example prefixNumber(1); // '001';
+ */
+export const prefixNumber = (input: number, pad: number = 3): string => {
+  return String(input).padStart(pad, '00');
+};

@@ -77,14 +77,31 @@ export const IDENTITY_PAGE_QUERY = defineQuery(`{
   }
 }`);
 
+export const PROTOCOLS_PAGE_QUERY = defineQuery(`*[_type == 'about-me'][0]{
+  "flows": developmentFlow[]{
+    title,
+    prefix,
+    _key,
+    desc
+  },
+  "principles": principles[]{
+    _key,
+    prefix,
+    title,
+    body
+  },
+  philosophy
+}`);
+
 export const ALL_PROJECTS_QUERY = defineQuery(`*[_type == 'project'
  && defined(slug.current)]
-  | order(startedAt desc){
+  | order(prefix desc){
     name,
     "slug": slug.current,
     repoUrl,
     siteUrl,
     excerpt,
+    prefix,
     "category": category->name,
     "tag": tag->name,
     "imageUrl": imageUrl.asset->url,

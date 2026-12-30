@@ -27,7 +27,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${env.APP_URL}/deployments`,
-      lastModified: new Date('12/27/2026'),
+      lastModified: new Date('12/29/2026'),
       changeFrequency: 'yearly',
       priority: 0.7,
     },

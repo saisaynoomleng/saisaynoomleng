@@ -9,6 +9,7 @@ import { TiMediaPlayOutline } from 'react-icons/ti';
 import { urlFor } from '@/sanity/lib/image';
 import type { ALL_PROJECTS_QUERY_RESULT } from '@/sanity/types';
 import { ProjectLinks } from '../ProjectLinks/ProjectLinks';
+import { prefixNumber } from '@/lib/utils';
 
 type ProjectCardProps = {
   className?: string;
@@ -31,6 +32,7 @@ export const ProjectCard = ({
     imageAlt,
     imageUrl,
     excerpt,
+    prefix,
   } = project;
   const [expand, setExpand] = useState<boolean>(false);
 
@@ -45,7 +47,10 @@ export const ProjectCard = ({
     >
       <div className="flex flex-col md:flex-row md:items-center md:justify-between">
         <p className="text-fs-500 font-header" data-testid="project-name">
-          {name}
+          {prefix && (
+            <span className="text-fs-300">{prefixNumber(prefix)}. </span>
+          )}
+          <span className="text-primary">{name}</span>
         </p>
 
         <div className="flex items-center gap-x-2">

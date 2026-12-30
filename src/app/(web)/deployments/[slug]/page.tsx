@@ -31,19 +31,37 @@ export async function generateMetadata({
   const data = await getData({ params });
 
   return {
-    title: data?.name ?? 'Project Detail',
-    description: data?.excerpt ?? undefined,
+    title: data?.seo?.metaTitle ?? 'Project Detail',
+    description: data?.seo?.metaDescription ?? undefined,
+
+    robots: {
+      index: !data?.seo?.noIndex,
+      follow: !data?.seo?.noIndex,
+    },
+
+    openGraph: {
+      title: data?.seo?.metaTitle ?? 'Project Detail',
+      description: data?.seo?.metaDescription ?? undefined,
+      images: data?.seo?.ogImage
+        ? [
+            {
+              url: data.seo.ogImage,
+              alt: data.seo.ogAlt ?? '',
+            },
+          ]
+        : undefined,
+    },
   };
 }
 
 export async function generateStaticParams() {
-  const { data } = await sanityFetch({
+  const { data: pages } = await sanityFetch({
     query: ALL_PROJECTS_QUERY,
     stega: false,
     perspective: 'published',
   });
 
-  return data.map((d) => ({
+  return pages.map((d) => ({
     slug: d.slug,
   }));
 }

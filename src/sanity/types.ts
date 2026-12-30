@@ -44,6 +44,15 @@ export type Blog = {
   category?: BlogCategoryReference;
   body?: BlockContent;
   imageUrl?: ImageWithAlt;
+  seo?: Seo;
+};
+
+export type Seo = {
+  _type: 'seo';
+  metaTitle?: string;
+  metaDescription?: string;
+  noIndex?: boolean;
+  ogImage?: ImageWithAlt;
 };
 
 export type SanityImageAssetReference = {
@@ -160,6 +169,7 @@ export type Project = {
   tradeOff?: BlockContent;
   nextVersion?: BlockContent;
   walkthrough?: BlockContent;
+  seo?: Seo;
 };
 
 export type ProjectTag = {
@@ -283,14 +293,6 @@ export type SiteSettings = {
       _key: string;
     } & SocialLink
   >;
-};
-
-export type Seo = {
-  _type: 'seo';
-  metaTitle?: string;
-  metaDescription?: string;
-  noIndex?: boolean;
-  ogIimage?: ImageWithAlt;
 };
 
 export type NavLink = {
@@ -488,6 +490,7 @@ export type AllSanitySchemaTypes =
   | BlogTagReference
   | BlogCategoryReference
   | Blog
+  | Seo
   | SanityImageAssetReference
   | ImageWithAlt
   | BlockContent
@@ -503,7 +506,6 @@ export type AllSanitySchemaTypes =
   | TechStack
   | AboutMe
   | SiteSettings
-  | Seo
   | NavLink
   | SocialLink
   | SanityImageCrop
@@ -654,7 +656,7 @@ export type ALL_PROJECTS_QUERY_RESULT = Array<{
 
 // Source: src/sanity/lib/query.ts
 // Variable: PROJECT_DETAIL_PAGE_QUERY
-// Query: *[_type == 'project' && defined(slug.current) && slug.current == $slug][0]{  name,  excerpt,  role,  "stacks": stacks,  "models": models[],  integratioins,  siteUrl,  repoUrl,  isAI,  isPrivate,  "commits": {    "total": totalCommit,    "mine": myCommit  },  testCases,  coverage,  performance,  problem,  solution,  architecture,  tradeOff,  walkthrough,  nextVersion }
+// Query: *[_type == 'project' && defined(slug.current) && slug.current == $slug][0]{  name,  excerpt,  role,  "stacks": stacks,  "models": models[],  integratioins,  siteUrl,  repoUrl,  "seo": seo{    metaTitle,    metaDescription,    noIndex,    "ogImage": ogImage.asset->url,    "ogAlt": ogImage.alt  },  isAI,  isPrivate,  "commits": {    "total": totalCommit,    "mine": myCommit  },  testCases,  coverage,  performance,  problem,  solution,  architecture,  tradeOff,  walkthrough,  nextVersion }
 export type PROJECT_DETAIL_PAGE_QUERY_RESULT = {
   name: string | null;
   excerpt: string | null;
@@ -664,6 +666,13 @@ export type PROJECT_DETAIL_PAGE_QUERY_RESULT = {
   integratioins: Array<string> | null;
   siteUrl: string | null;
   repoUrl: string | null;
+  seo: {
+    metaTitle: string | null;
+    metaDescription: string | null;
+    noIndex: boolean | null;
+    ogImage: string | null;
+    ogAlt: string | null;
+  } | null;
   isAI: boolean | null;
   isPrivate: boolean | null;
   commits: {
@@ -710,6 +719,29 @@ export type ALL_BLOGS_QUERY_ASC_RESULT = Array<{
 }>;
 
 // Source: src/sanity/lib/query.ts
+// Variable: BLOG_DETAIL_QUERY
+// Query: *[_type == 'blog' && defined(slug.current) && slug.current == $slug][0]{  name,  "slug": slug.current,  excerpt,  minRead,  publishedAt,  "tag": tag->name,  "category": category->name,  body,  "imageUrl": imageUrl.asset->url,  "imageAlt": imageUrl.alt,  "seo": seo{    metaTitle,    metaDescription,    "ogImage": ogImage.asset->url,    "ogAlt": ogImage.alt,    noIndex  } }
+export type BLOG_DETAIL_QUERY_RESULT = {
+  name: string | null;
+  slug: string;
+  excerpt: string | null;
+  minRead: number | null;
+  publishedAt: string | null;
+  tag: string | null;
+  category: string | null;
+  body: BlockContent | null;
+  imageUrl: string | null;
+  imageAlt: string | null;
+  seo: {
+    metaTitle: string | null;
+    metaDescription: string | null;
+    ogImage: string | null;
+    ogAlt: string | null;
+    noIndex: boolean | null;
+  } | null;
+} | null;
+
+// Source: src/sanity/lib/query.ts
 // Variable: ALL_EXPERIENCES_QUERY
 // Query: *[_type == 'experience' && defined(slug.current)]  | order(startedAt asc){  name,  startedAt,  role,  "organization": coalesce(organization),  "detail": body[] }
 export type ALL_EXPERIENCES_QUERY_RESULT = Array<{
@@ -729,9 +761,10 @@ declare global {
     '{\n  "stacks": *[_type == \'techStack\'\n           && defined(slug.current)]{\n              name,\n              _id,\n              "languages": stacks[]\n           },\n  "body": *[_type == \'about-me\'][0].body,\n  "testimonials": *[_type == \'about-me\'][0].testimonials,\n  "roles": *[_type == \'about-me\'][0].currentRoles[]{\n    _key,\n    name,\n    desc\n  }\n}': IDENTITY_PAGE_QUERY_RESULT;
     '*[_type == \'about-me\'][0]{\n  "flows": developmentFlow[]{\n    title,\n    prefix,\n    _key,\n    desc\n  },\n  "principles": principles[]{\n    _key,\n    prefix,\n    title,\n    body\n  },\n  philosophy\n}': PROTOCOLS_PAGE_QUERY_RESULT;
     '*[_type == \'project\'\n && defined(slug.current)]\n  | order(prefix desc){\n    name,\n    "slug": slug.current,\n    repoUrl,\n    siteUrl,\n    excerpt,\n    prefix,\n    "category": category->name,\n    "tag": tag->name,\n    "imageUrl": imageUrl.asset->url,\n    "imageAlt": imageUrl.alt\n }': ALL_PROJECTS_QUERY_RESULT;
-    '*[_type == \'project\'\n && defined(slug.current)\n && slug.current == $slug][0]{\n  name,\n  excerpt,\n  role,\n  "stacks": stacks,\n  "models": models[],\n  integratioins,\n  siteUrl,\n  repoUrl,\n  isAI,\n  isPrivate,\n  "commits": {\n    "total": totalCommit,\n    "mine": myCommit\n  },\n  testCases,\n  coverage,\n  performance,\n  problem,\n  solution,\n  architecture,\n  tradeOff,\n  walkthrough,\n  nextVersion\n }': PROJECT_DETAIL_PAGE_QUERY_RESULT;
+    '*[_type == \'project\'\n && defined(slug.current)\n && slug.current == $slug][0]{\n  name,\n  excerpt,\n  role,\n  "stacks": stacks,\n  "models": models[],\n  integratioins,\n  siteUrl,\n  repoUrl,\n  "seo": seo{\n    metaTitle,\n    metaDescription,\n    noIndex,\n    "ogImage": ogImage.asset->url,\n    "ogAlt": ogImage.alt\n  },\n  isAI,\n  isPrivate,\n  "commits": {\n    "total": totalCommit,\n    "mine": myCommit\n  },\n  testCases,\n  coverage,\n  performance,\n  problem,\n  solution,\n  architecture,\n  tradeOff,\n  walkthrough,\n  nextVersion\n }': PROJECT_DETAIL_PAGE_QUERY_RESULT;
     '*[_type == \'blog\'\n && defined(slug.current)]\n  | order(publishedAt desc){\n  name,\n  "slug": slug.current,\n  publishedAt,\n  excerpt,\n  "category": category->name,\n  "tag": tag->name,\n  "imageUrl": imageUrl.asset->url,\n  "imageAlt": imageUrl.alt\n }': ALL_BLOGS_QUERY_DESC_RESULT;
     '*[_type == \'blog\'\n && defined(slug.current)]\n  | order(publishedAt asc){\n  name,\n  "slug": slug.current,\n  publishedAt,\n  excerpt,\n  "category": category->name,\n  "tag": tag->name,\n  "imageUrl": imageUrl.asset->url,\n  "imageAlt": imageUrl.alt\n }': ALL_BLOGS_QUERY_ASC_RESULT;
+    '*[_type == \'blog\'\n && defined(slug.current)\n && slug.current == $slug][0]{\n  name,\n  "slug": slug.current,\n  excerpt,\n  minRead,\n  publishedAt,\n  "tag": tag->name,\n  "category": category->name,\n  body,\n  "imageUrl": imageUrl.asset->url,\n  "imageAlt": imageUrl.alt,\n  "seo": seo{\n    metaTitle,\n    metaDescription,\n    "ogImage": ogImage.asset->url,\n    "ogAlt": ogImage.alt,\n    noIndex\n  }\n }': BLOG_DETAIL_QUERY_RESULT;
     '*[_type == \'experience\'\n && defined(slug.current)]\n  | order(startedAt asc){\n  name,\n  startedAt,\n  role,\n  "organization": coalesce(organization),\n  "detail": body[]\n }': ALL_EXPERIENCES_QUERY_RESULT;
   }
 }

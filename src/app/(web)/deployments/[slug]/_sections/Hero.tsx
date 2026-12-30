@@ -2,7 +2,13 @@ import { Bounded } from '@/components/shared/Bounded/Bounded';
 import { ProjectLinks } from '@/components/shared/ProjectLinks/ProjectLinks';
 import { SectionEyebrow } from '@/components/shared/SectionEyebrow/SectionEyebrow';
 import { SectionTitle } from '@/components/shared/SectionTitle/SectionTitle';
-import { Table, TableBody, TableCell, TableRow } from '@/components/ui/table';
+import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableRow,
+} from '@/components/ui/table';
 import { cn } from 'cn';
 import React from 'react';
 
@@ -51,7 +57,11 @@ export const Hero = ({
 
       <p>{excerpt}</p>
 
-      <Table className="md:max-w-200">
+      <Table className="caption-top md:max-w-200">
+        <TableCaption className="text-primary">
+          Project Specification
+        </TableCaption>
+
         <TableBody>
           <TableRow>
             <TableCell className="text-primary">Role</TableCell>

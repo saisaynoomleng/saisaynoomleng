@@ -119,6 +119,13 @@ export const PROJECT_DETAIL_PAGE_QUERY = defineQuery(`*[_type == 'project'
   integratioins,
   siteUrl,
   repoUrl,
+  "seo": seo{
+    metaTitle,
+    metaDescription,
+    noIndex,
+    "ogImage": ogImage.asset->url,
+    "ogAlt": ogImage.alt
+  },
   isAI,
   isPrivate,
   "commits": {
@@ -160,6 +167,28 @@ export const ALL_BLOGS_QUERY_ASC = defineQuery(`*[_type == 'blog'
   "tag": tag->name,
   "imageUrl": imageUrl.asset->url,
   "imageAlt": imageUrl.alt
+ }`);
+
+export const BLOG_DETAIL_QUERY = defineQuery(`*[_type == 'blog'
+ && defined(slug.current)
+ && slug.current == $slug][0]{
+  name,
+  "slug": slug.current,
+  excerpt,
+  minRead,
+  publishedAt,
+  "tag": tag->name,
+  "category": category->name,
+  body,
+  "imageUrl": imageUrl.asset->url,
+  "imageAlt": imageUrl.alt,
+  "seo": seo{
+    metaTitle,
+    metaDescription,
+    "ogImage": ogImage.asset->url,
+    "ogAlt": ogImage.alt,
+    noIndex
+  }
  }`);
 
 export const ALL_EXPERIENCES_QUERY = defineQuery(`*[_type == 'experience'

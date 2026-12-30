@@ -4,7 +4,8 @@ import { MdOutlineRule } from 'react-icons/md';
 import { RiRobot2Line } from 'react-icons/ri';
 import { defineArrayMember, defineField, defineType } from 'sanity';
 import { toTitleCase } from '@/lib/utils';
-import { PiSuitcase } from 'react-icons/pi';
+import { PiSteps, PiSuitcase } from 'react-icons/pi';
+import { number } from 'zod';
 
 export const aboutMeType = defineType({
   name: 'about-me',
@@ -211,6 +212,47 @@ export const aboutMeType = defineType({
               return {
                 title: formatName,
                 media: PiSuitcase,
+              };
+            },
+          },
+        }),
+      ],
+    }),
+
+    defineField({
+      name: 'developmentFlow',
+      type: 'array',
+      of: [
+        defineArrayMember({
+          type: 'object',
+          fields: [
+            defineField({
+              name: 'title',
+              type: 'string',
+            }),
+            defineField({
+              name: 'desc',
+              type: 'text',
+            }),
+            defineField({
+              name: 'prefix',
+              type: 'number',
+            }),
+          ],
+          preview: {
+            select: {
+              title: 'title',
+              prefix: 'prefix',
+            },
+            prepare({ title, prefix }) {
+              const formatTitle = title
+                ? toTitleCase(title)
+                : 'No development flow title provided';
+
+              return {
+                title: formatTitle,
+                subtitle: `${String(prefix).padStart(3, '00')}`,
+                media: PiSteps,
               };
             },
           },

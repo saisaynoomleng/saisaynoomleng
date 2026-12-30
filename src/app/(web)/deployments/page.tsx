@@ -39,6 +39,7 @@ const DeploymentPage = async () => {
               imageUrl: p.imageUrl,
               excerpt: p.excerpt,
               repoUrl: p.repoUrl,
+              prefix: p.prefix,
             }}
           />
         ))}

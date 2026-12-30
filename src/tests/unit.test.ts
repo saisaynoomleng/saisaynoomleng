@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { formatDateUS, sanitySlugifier, toTitleCase } from '@/lib/utils';
+import {
+  formatDateUS,
+  prefixNumber,
+  sanitySlugifier,
+  toTitleCase,
+} from '@/lib/utils';
 
 describe('toTitleCase', () => {
   it('should capitalize every word in a string', () => {
@@ -23,5 +28,11 @@ describe('sanitySlugifier', () => {
     expect(sanitySlugifier('Hello$World')).toBe('helloworld');
     expect(sanitySlugifier('Hello$W0rld')).toBe('hellow0rld');
     expect(sanitySlugifier('Hello------W0rld')).toBe('hello-w0rld');
+  });
+});
+
+describe('prefixNumber', () => {
+  it('should prefix a number with 00', () => {
+    expect(prefixNumber(1)).toBe('001');
   });
 });

@@ -4,6 +4,7 @@ import type {
   ALL_EXPERIENCES_QUERY_RESULT,
   ALL_PROJECTS_QUERY_RESULT,
   NAVIGATION_QUERY_RESULT,
+  PROTOCOLS_PAGE_QUERY_RESULT,
 } from '@/sanity/types';
 
 export const mockFormAction = fn(async () => ({
@@ -89,3 +90,10 @@ export const mockNavigation = {
     },
   ],
 } as NonNullable<NAVIGATION_QUERY_RESULT>;
+
+export const mockFlow = {
+  _key: '9cddc586e779',
+  desc: 'Use Playwright for end-to-end testing.',
+  prefix: 7,
+  title: 'Test real user journeys',
+} as NonNullable<NonNullable<PROTOCOLS_PAGE_QUERY_RESULT>['flows']>[number];

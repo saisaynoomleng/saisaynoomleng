@@ -1,9 +1,26 @@
+import { Bounded } from '@/components/shared/Bounded/Bounded';
 import { Button } from '@/components/ui/button';
+import { Hero } from './_sections/Hero';
+import { sanityFetch } from '@/sanity/lib/live';
+import { HOME_PAGE_QUERY } from '@/sanity/lib/query';
+import { notFound } from 'next/navigation';
+import { Arsenal } from './_sections/Arsenal';
+import { Deployment } from './_sections/Deployment';
 
-export default function Home() {
+export default async function Home() {
+  const { data } = await sanityFetch({
+    query: HOME_PAGE_QUERY,
+    stega: false,
+    perspective: 'published',
+  });
+
+  if (!data) return notFound();
+
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center">
-      <Button className="clip-button">Hello World</Button>
-    </div>
+    <Bounded as={'main'} isCentered size="md">
+      <Hero hero={data.hero} />
+      <Arsenal stacks={data.techStacks} />
+      <Deployment projects={data.projects} />
+    </Bounded>
   );
 }

@@ -33,11 +33,12 @@ export const HOME_PAGE_QUERY = defineQuery(`{
               _id,
               name,
               stacks,
-              prefix
+              prefix,
+              "total": count(stacks)
              },
   "projects": *[_type == 'project'
                && defined(slug.current)]
-                | order(_createdAt){
+                | order(prefix desc){
                 _id,
                 "slug": slug.current,
                 "imageUrl": imageUrl.asset->url,
@@ -48,6 +49,7 @@ export const HOME_PAGE_QUERY = defineQuery(`{
                 stacks,
                 repoUrl,
                 siteUrl,
+                prefix,
                },
   "experiences": *[_type == 'experience'
                   && defined(slug.current)]{

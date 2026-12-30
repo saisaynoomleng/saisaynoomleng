@@ -4,13 +4,13 @@ import { Toaster } from 'sonner';
 
 const WebLayout = ({ children }: LayoutProps<'/'>) => {
   return (
-    <div className="min-h-screen">
+    <>
       <MainNav />
       {children}
       <Footer />
 
       <Toaster richColors closeButton position="bottom-center" />
-    </div>
+    </>
   );
 };
 

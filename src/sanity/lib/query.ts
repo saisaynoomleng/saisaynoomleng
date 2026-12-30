@@ -91,6 +91,34 @@ export const ALL_PROJECTS_QUERY = defineQuery(`*[_type == 'project'
     "imageAlt": imageUrl.alt
  }`);
 
+export const PROJECT_DETAIL_PAGE_QUERY = defineQuery(`*[_type == 'project'
+ && defined(slug.current)
+ && slug.current == $slug][0]{
+  name,
+  excerpt,
+  role,
+  "stacks": stacks,
+  "models": models[],
+  integratioins,
+  siteUrl,
+  repoUrl,
+  isAI,
+  isPrivate,
+  "commits": {
+    "total": totalCommit,
+    "mine": myCommit
+  },
+  testCases,
+  coverage,
+  performance,
+  problem,
+  solution,
+  architecture,
+  tradeOff,
+  walkthrough,
+  nextVersion
+ }`);
+
 export const ALL_BLOGS_QUERY_DESC = defineQuery(`*[_type == 'blog'
  && defined(slug.current)]
   | order(publishedAt desc){

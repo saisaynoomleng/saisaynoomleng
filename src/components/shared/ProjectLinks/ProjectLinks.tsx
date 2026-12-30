@@ -24,13 +24,18 @@ export const ProjectLinks = ({
         className="decoration-primary flex items-center gap-x-1 underline underline-offset-4"
         data-testid="site-url"
       >
-        <span>Live Site</span>
+        <span className="hover:text-primary">Live Site</span>
         <span>
           <RxExternalLink aria-hidden className="text-primary" />
         </span>
       </Link>
 
-      <Link href={repoUrl} data-testid="repo">
+      <Link
+        href={repoUrl}
+        data-testid="repo"
+        target="_blank"
+        rel="nofollow noreferrer"
+      >
         <span>
           <VscGithub aria-hidden className="text-primary size-6" />
         </span>

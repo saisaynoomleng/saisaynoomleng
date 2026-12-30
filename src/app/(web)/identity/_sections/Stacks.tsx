@@ -20,7 +20,7 @@ export const Stacks = ({
         Skills
       </SectionTitle>
 
-      <div className="grid grid-cols-3 gap-4">
+      <div className="grid gap-6 md:grid-cols-3">
         {stacks.map((s) => (
           <div key={s._id} className="space-y-4">
             <p className="text-primary text-fs-500">{s.name}</p>

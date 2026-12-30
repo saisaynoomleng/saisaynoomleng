@@ -63,14 +63,13 @@ export const ProjectCard = ({
         <button
           onClick={() => setExpand((prev) => !prev)}
           className={cn(
-            'transition-transform duration-200 ease-in-out max-md:self-end',
-            expand ? 'rotate-90' : 'rotate-0',
+            'text-primary flex items-center gap-x-0 transition-transform duration-200 ease-in-out max-md:self-end',
           )}
         >
-          <span>
+          <span>Expand</span>
+          <span className={cn(expand ? 'rotate-90' : 'rotate-0')}>
             <TiMediaPlayOutline aria-hidden className="text-primary size-8" />
           </span>
-          <span className="sr-only">expand detail</span>
         </button>
       </div>
 
@@ -95,7 +94,7 @@ export const ProjectCard = ({
             <div className="flex items-center gap-x-4">
               <Link
                 href={`/deployments/${slug}`}
-                className="decoration-primary underline underline-offset-4"
+                className="decoration-primary hover:text-primary underline underline-offset-4"
               >
                 Preview
               </Link>

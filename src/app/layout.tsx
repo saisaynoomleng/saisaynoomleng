@@ -118,7 +118,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html
       lang="en"
-      className={`${gugi.variable} ${space.variable} h-full antialiased`}
+      className={`${gugi.variable} ${space.variable} antialiased`}
     >
       <body>
         <JsonLd data={personSchema} />

@@ -32,7 +32,7 @@ export const MobileNav = ({ className, menu }: MobileNavProps) => {
   return (
     <div
       className={cn(
-        'font-header shadow-primary flex items-center justify-between px-4 py-6 shadow-sm',
+        'font-header flex items-center justify-between px-4 py-6',
         className,
       )}
     >
@@ -41,9 +41,9 @@ export const MobileNav = ({ className, menu }: MobileNavProps) => {
           <Image
             src={urlFor(mobileLogoUrl).format('webp').url()}
             alt={mobileLogoAlt ?? ''}
-            width={40}
+            width={45}
             height={45}
-            className="mx-auto"
+            className="mx-auto aspect-square"
             preload
           />
         </Link>

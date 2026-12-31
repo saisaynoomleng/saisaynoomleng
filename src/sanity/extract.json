@@ -1096,6 +1096,13 @@
         },
         "optional": true
       },
+      "techRelated": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "boolean"
+        },
+        "optional": true
+      },
       "slug": {
         "type": "objectAttribute",
         "value": {
@@ -1284,6 +1291,13 @@
                 "optional": true
               },
               "endedAt": {
+                "type": "objectAttribute",
+                "value": {
+                  "type": "string"
+                },
+                "optional": true
+              },
+              "location": {
                 "type": "objectAttribute",
                 "value": {
                   "type": "string"

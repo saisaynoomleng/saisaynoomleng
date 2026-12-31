@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Gugi, Space_Grotesk } from 'next/font/google';
+import { Gugi, Space_Grotesk, Roboto } from 'next/font/google';
 import './globals.css';
 import { JsonLd } from '@/components/seo/json-ld';
 import { SanityLive } from '@/sanity/lib/live';
@@ -8,6 +8,12 @@ const gugi = Gugi({
   weight: '400',
   style: 'normal',
   variable: '--font-header',
+});
+
+const roboto = Roboto({
+  style: 'normal',
+  weight: ['100', '200', '300', '400', '500', '600', '700', '800', '900'],
+  variable: '--font-roboto',
 });
 
 const space = Space_Grotesk({
@@ -118,7 +124,7 @@ export default function RootLayout({ children }: LayoutProps<'/'>) {
   return (
     <html
       lang="en"
-      className={`${gugi.variable} ${space.variable} antialiased`}
+      className={`${gugi.variable} ${space.variable} ${roboto.variable} antialiased`}
     >
       <body>
         <JsonLd data={personSchema} />

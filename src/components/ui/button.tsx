@@ -13,6 +13,8 @@ const buttonVariants = cva(
           'bg-background! border-brand-secondary! hover:bg-brand-secondary/50! hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:border-input dark:bg-input/30 dark:hover:bg-input/50',
         secondary:
           'bg-secondary text-background hover:bg-secondary/80 aria-expanded:bg-secondary aria-expanded:text-secondary-foreground',
+        accent:
+          'bg-accent text-background hover:bg-accent/80 aria-expanded:bg-accent aria-expanded:text-accent-foreground',
         ghost:
           'hover:bg-muted hover:text-foreground aria-expanded:bg-muted aria-expanded:text-foreground dark:hover:bg-muted/50',
         destructive:

@@ -64,6 +64,7 @@ export const FormTextareaField = <T extends FieldValues>({
               minLength={minLength}
               maxLength={maxLength}
               aria-invalid={fieldState.invalid}
+              className="h-20 max-h-20"
             />
 
             <InputGroupAddon align={'block-end'}>

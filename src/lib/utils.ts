@@ -36,6 +36,25 @@ export const formatDateUS = (date: Date | string) => {
 };
 
 /**
+ * Format a Date into readable US Date string
+ * @param date Date | striing
+ * @returns string
+ * @example formatDateUS('2026-12-27'); // 27 Dec, 2026
+ */
+export const formatDateUSMonth = (date: Date | string) => {
+  const parsedDate = new Date(date);
+
+  if (!parsedDate.getTime()) {
+    return 'Not a valid date';
+  }
+
+  return new Intl.DateTimeFormat('en-US', {
+    month: 'short',
+    year: 'numeric',
+  }).format(parsedDate);
+};
+
+/**
  * Convert a string into URL friendly slug
  * @param input string
  * @returns string

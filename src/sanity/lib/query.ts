@@ -80,6 +80,64 @@ export const IDENTITY_PAGE_QUERY = defineQuery(`{
   }
 }`);
 
+export const CREDENTIAL_PAGE_QUERY = defineQuery(`{
+  "name": "sai say noom leng",
+  "aboutMe": *[_type == 'about-me'][0]{
+    "summary": resumeBio,
+    "roles": currentRoles[]{
+    _key,
+    desc,
+    name
+    },
+    "metadata": info{
+    city,
+    state
+    },
+    "educations": educations[]
+                  |order(startedAt desc){
+                    _key,
+                    name,
+                    startedAt,
+                    endedAt,
+                    degree,
+                    isBreak,
+                    location
+                  }
+  },
+  "socialLinks": {
+    "gitHub": "github.com/saisaynoomleng",
+    "linkedIn": "linkedin.com/in/sai-say-noom-leng-72a94031a"
+  },
+  "technicalSkills": *[_type == 'techStack'
+                      && defined(slug.current)]
+                      | order(prefix){
+                        name,
+                        _id,
+                        stacks,
+                      },
+  "experience": *[_type == 'experience']
+                | order(startedAt desc){
+                  name,
+                  role,
+                  startedAt,
+                  endedAt,
+                  body,
+                  organization,
+                  techRelated
+                 },
+  "projects": *[_type == 'project'
+              && defined(slug.current)]
+                | order(prefix desc){
+                  name,
+                  "slug": slug.current,
+                  repoUrl,
+                  siteUrl,
+                  excerpt,
+                  "tag": tag->name,
+                  solution
+              }
+}`);
+
 export const PROTOCOLS_PAGE_QUERY = defineQuery(`*[_type == 'about-me'][0]{
   "flows": developmentFlow[]{
     title,

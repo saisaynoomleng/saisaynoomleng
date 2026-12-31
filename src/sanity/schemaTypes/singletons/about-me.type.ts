@@ -5,7 +5,6 @@ import { RiRobot2Line } from 'react-icons/ri';
 import { defineArrayMember, defineField, defineType } from 'sanity';
 import { toTitleCase } from '@/lib/utils';
 import { PiSteps, PiSuitcase } from 'react-icons/pi';
-import { number } from 'zod';
 
 export const aboutMeType = defineType({
   name: 'about-me',
@@ -41,6 +40,10 @@ export const aboutMeType = defineType({
             defineField({
               name: 'endedAt',
               type: 'date',
+            }),
+            defineField({
+              name: 'location',
+              type: 'string',
             }),
           ],
           preview: {

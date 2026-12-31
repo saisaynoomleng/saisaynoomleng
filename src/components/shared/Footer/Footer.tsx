@@ -25,7 +25,7 @@ export const Footer = async ({ className }: FooterProps) => {
   return (
     <footer
       className={cn(
-        'bg-brand-neutral-800 flex flex-col gap-y-4 px-4 py-10 md:gap-y-6 md:px-6',
+        'bg-brand-neutral-800 flex flex-col gap-y-4 px-4 py-10 md:gap-y-6 md:px-6 print:hidden',
         className,
       )}
     >

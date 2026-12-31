@@ -16,7 +16,7 @@ export const MainNav = async (): Promise<React.JSX.Element> => {
   if (!menu) return notFound();
 
   return (
-    <header className={cn('font-header')}>
+    <header className={cn('font-header shadow-primary shadow-sm print:hidden')}>
       <DesktopNav menu={menu} className="max-md:hidden" />
       <MobileNav menu={menu} className="md:hidden" />
     </header>

@@ -39,12 +39,16 @@ export const Hero = ({
         </p>
 
         <div className="flex items-center gap-x-4 md:gap-x-6">
-          <Button asChild>
-            <Link href={'/'}>Download Resume</Link>
+          <Button asChild size={'lg'} className="md:w-50">
+            <Link href={'/credential'}>Credentials</Link>
           </Button>
 
-          <Button asChild variant={'secondary'}>
+          <Button asChild variant={'secondary'} size={'lg'} className="md:w-50">
             <Link href={'/deployments'}>Deployments</Link>
+          </Button>
+
+          <Button asChild variant={'accent'} size={'lg'} className="md:w-50">
+            <Link href={'/recruiters'}>Recruiter Fast Lane</Link>
           </Button>
         </div>
 
@@ -52,16 +56,7 @@ export const Hero = ({
           <div className="space-y-2 p-2">
             <p className="text-primary uppercase">Role</p>
             <div className="flex gap-x-2">
-              {roles?.map((r) => {
-                const isLast = r.name === roles[roles.length - 1].name;
-
-                return (
-                  <p key={r._key}>
-                    {r.name}
-                    {isLast ? '' : ','}
-                  </p>
-                );
-              })}
+              <p>{roles?.map((r) => r.name).join(', ')}</p>
             </div>
           </div>
 

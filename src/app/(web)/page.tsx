@@ -1,5 +1,4 @@
 import { Bounded } from '@/components/shared/Bounded/Bounded';
-import { Button } from '@/components/ui/button';
 import { Hero } from './_sections/Hero';
 import { sanityFetch } from '@/sanity/lib/live';
 import { HOME_PAGE_QUERY } from '@/sanity/lib/query';

@@ -1,11 +1,11 @@
+import { notFound } from 'next/navigation';
 import { Bounded } from '@/components/shared/Bounded/Bounded';
-import { Hero } from './_sections/Hero';
 import { sanityFetch } from '@/sanity/lib/live';
 import { HOME_PAGE_QUERY } from '@/sanity/lib/query';
-import { notFound } from 'next/navigation';
 import { Arsenal } from './_sections/Arsenal';
 import { Deployment } from './_sections/Deployment';
 import { Experience } from './_sections/Experience';
+import { Hero } from './_sections/Hero';
 import { Uplink } from './_sections/Uplink';
 
 export default async function Home() {

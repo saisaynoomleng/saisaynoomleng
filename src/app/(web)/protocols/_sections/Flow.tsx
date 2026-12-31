@@ -1,8 +1,8 @@
+import { cn } from 'cn';
+import type React from 'react';
 import { Bounded } from '@/components/shared/Bounded/Bounded';
 import { FlowCard } from '@/components/shared/FlowCard/FlowCard';
-import { PROTOCOLS_PAGE_QUERY_RESULT } from '@/sanity/types';
-import { cn } from 'cn';
-import React from 'react';
+import type { PROTOCOLS_PAGE_QUERY_RESULT } from '@/sanity/types';
 
 type FlowProps = {
   className?: string;

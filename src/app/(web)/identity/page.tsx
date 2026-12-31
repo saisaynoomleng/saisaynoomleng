@@ -1,10 +1,10 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import type React from 'react';
 import { Bounded } from '@/components/shared/Bounded/Bounded';
-import { Metadata } from 'next';
-import { Hero } from './_sections/Hero';
 import { sanityFetch } from '@/sanity/lib/live';
 import { IDENTITY_PAGE_QUERY } from '@/sanity/lib/query';
-import { notFound } from 'next/navigation';
-import React from 'react';
+import { Hero } from './_sections/Hero';
 import { Roles } from './_sections/Roles';
 import { Stacks } from './_sections/Stacks';
 

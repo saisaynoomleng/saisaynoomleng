@@ -2,8 +2,8 @@ import { cn } from 'cn';
 import Link from 'next/link';
 import type React from 'react';
 import { PiLinkedinLogo } from 'react-icons/pi';
-import { VscGithub } from 'react-icons/vsc';
 import { TfiEmail } from 'react-icons/tfi';
+import { VscGithub } from 'react-icons/vsc';
 import { env } from '@/lib/env/server';
 
 type SocialLinksProps = {

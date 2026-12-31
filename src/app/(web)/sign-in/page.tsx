@@ -1,11 +1,11 @@
 'use client';
 
+import { useRouter } from 'next/navigation';
+import { toast } from 'sonner';
 import { SignInForm } from '@/components/forms/SignInForm/SignInForm';
 import { Bounded } from '@/components/shared/Bounded/Bounded';
 import { authClient } from '@/lib/auth-client';
-import { SignInFormInput } from '@/lib/validations.schema';
-import { useRouter } from 'next/navigation';
-import { toast } from 'sonner';
+import type { SignInFormInput } from '@/lib/validations.schema';
 
 const SignInPage = () => {
   const router = useRouter();

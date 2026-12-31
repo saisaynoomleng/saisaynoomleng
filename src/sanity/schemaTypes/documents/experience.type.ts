@@ -12,16 +12,16 @@ export const experienceType = defineType({
       type: 'string',
     }),
     defineField({
-      name: 'techRelated',
-      type: 'boolean',
-    }),
-    defineField({
       name: 'slug',
       type: 'slug',
       validation: (r) => r.required(),
       options: {
         source: (doc) => `${doc.name}-experience`,
       },
+    }),
+    defineField({
+      name: 'techRelated',
+      type: 'boolean',
     }),
     defineField({
       name: 'role',

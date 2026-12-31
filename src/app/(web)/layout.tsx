@@ -1,6 +1,6 @@
+import { Toaster } from 'sonner';
 import { Footer } from '@/components/shared/Footer/Footer';
 import { MainNav } from '@/components/shared/MainNav/MainNav';
-import { Toaster } from 'sonner';
 
 const WebLayout = ({ children }: LayoutProps<'/'>) => {
   return (

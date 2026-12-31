@@ -1,12 +1,12 @@
 'use client';
 
+import { useState } from 'react';
 import { Bounded } from '@/components/shared/Bounded/Bounded';
 import { SectionEyebrow } from '@/components/shared/SectionEyebrow/SectionEyebrow';
 import { SectionTitle } from '@/components/shared/SectionTitle/SectionTitle';
 import { Separator } from '@/components/ui/separator';
 import { cn, prefixNumber } from '@/lib/utils';
-import { HOME_PAGE_QUERY_RESULT } from '@/sanity/types';
-import { useState } from 'react';
+import type { HOME_PAGE_QUERY_RESULT } from '@/sanity/types';
 
 type ArsenalProps = {
   className?: string;
@@ -46,16 +46,19 @@ export const Arsenal = ({
               s.prefix && (
                 <div
                   className={cn(
-                    'hover:text-primary flex cursor-pointer items-center justify-between',
+                    'flex items-center justify-between',
                     current === s.prefix ? 'text-primary' : '',
                   )}
                   key={s._id}
-                  onClick={() => setCurrent(s.prefix as number)}
                 >
-                  <p>
+                  <button
+                    type="button"
+                    onClick={() => setCurrent(s.prefix as number)}
+                    className="hover:text-primary cursor-pointer"
+                  >
                     {s.prefix && <span>{prefixNumber(s.prefix, 2)} — </span>}
                     <span>{s.name}</span>
-                  </p>
+                  </button>
                   {s.total && <p>{prefixNumber(s.total)}</p>}
                 </div>
               ),

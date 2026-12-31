@@ -28,6 +28,7 @@ export const techStackType = defineType({
     defineField({
       name: 'prefix',
       type: 'number',
+      validation: (r) => r.required(),
     }),
   ],
   orderings: [

@@ -1,15 +1,15 @@
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import type React from 'react';
 import { Bounded } from '@/components/shared/Bounded/Bounded';
-import { Hero } from './_sections/Hero';
-import React from 'react';
+import { SectionTitle } from '@/components/shared/SectionTitle/SectionTitle';
+import { env } from '@/lib/env/server';
 import { sanityFetch } from '@/sanity/lib/live';
 import { RECRUITER_PAGE_QUERY } from '@/sanity/lib/query';
-import { notFound } from 'next/navigation';
-import { Specification } from './_sections/Specification';
-import { SectionTitle } from '@/components/shared/SectionTitle/SectionTitle';
-import Link from 'next/link';
-import { env } from '@/lib/env/server';
+import { Hero } from './_sections/Hero';
 import { Referral } from './_sections/Referral';
-import { Metadata } from 'next';
+import { Specification } from './_sections/Specification';
 
 export const metadata: Metadata = {
   title: 'Recruiters',

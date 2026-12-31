@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { expect, screen } from 'storybook/test';
+import { expect } from 'storybook/test';
 import { mockFlow } from '@/lib/mockData';
 import { FlowCard } from './FlowCard';
 

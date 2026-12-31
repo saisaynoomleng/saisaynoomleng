@@ -1,8 +1,8 @@
+import { cn } from 'cn';
 import { Bounded } from '@/components/shared/Bounded/Bounded';
 import { SectionTitle } from '@/components/shared/SectionTitle/SectionTitle';
 import { prefixNumber } from '@/lib/utils';
-import { PROTOCOLS_PAGE_QUERY_RESULT } from '@/sanity/types';
-import { cn } from 'cn';
+import type { PROTOCOLS_PAGE_QUERY_RESULT } from '@/sanity/types';
 
 type PrincipleProps = {
   className?: string;

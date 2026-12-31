@@ -1,7 +1,7 @@
-@import 'tailwindcss';
-@import 'tw-animate-css';
-@import 'shadcn/tailwind.css';
-@plugin '@tailwindcss/typography';
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+@plugin "@tailwindcss/typography";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -92,7 +92,7 @@
   --primary: var(--color-brand-primary);
   --primary-foreground: var(--color-brand-neutral-900);
   --secondary: var(--color-brand-secondary);
-  --secondary-foreground: ar(--color-brand-neutral-900);
+  --secondary-foreground: var(--color-brand-neutral-900);
   --muted: var(--color-brand-neutral-700);
   --muted-foreground: var(--color-brand-neutral-200);
   --accent: var(--color-brand-accent);
@@ -157,7 +157,6 @@
     rgba(75, 130, 104, 0.77) 10%,
     rgba(217, 98, 119, 0.59) 95%
   );
-  filter: progid:DXImageTransform.Microsoft.gradient(startColorstr="#4B8268", endColorstr="#D96277", GradientType=0);
 }
 
 @utility clip-button {
@@ -195,16 +194,16 @@
 @media print {
   /* Hide unnecessary elements */
   .no-print {
-    display: none !important;
+    display: none;
   }
 
   /* Reset page layout */
   html,
   body {
-    background: white !important;
-    color: black !important;
-    margin: 0 !important;
-    padding: 0 !important;
+    background: white;
+    color: black;
+    margin: 0;
+    padding: 0;
   }
 
   /* Printable content */

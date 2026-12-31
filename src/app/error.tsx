@@ -1,11 +1,11 @@
 'use client';
 
+import { useEffect } from 'react';
 import { Bounded } from '@/components/shared/Bounded/Bounded';
 import { SectionTitle } from '@/components/shared/SectionTitle/SectionTitle';
 import { Button } from '@/components/ui/button';
-import { useEffect } from 'react';
 
-export default function Error({
+export default function GlobalError({
   error,
   retry,
 }: {

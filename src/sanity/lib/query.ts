@@ -12,13 +12,19 @@ export const NAVIGATION_QUERY = defineQuery(`*[_type == 'siteSettings'][0]{
   "mobileLogoAlt": secondaryLogo.alt
 }`);
 
-export const FOOTER_QUERY = defineQuery(`*[_type == 'siteSettings'][0]{
-  "text": footerText,
-  "email": metadata.email,
-  "city": metadata.city,
-  "state": metadata.state,
-  "logoURL": primaryLogo.asset->url,
-  "logoAlt": primaryLogo.alt
+export const FOOTER_QUERY = defineQuery(`
+{
+  "footer": *[_type == 'siteSettings'][0]{
+    "text": footerText,
+    "logoURL": primaryLogo.asset->url,
+    "logoAlt": primaryLogo.alt
+  },
+  "info": *[_type == 'about-me'][0]{
+    "city": info.city,
+    "state": info.state,
+    "country": info.country,
+    "email": info.email,
+  }
 }`);
 
 export const HOME_PAGE_QUERY = defineQuery(`{

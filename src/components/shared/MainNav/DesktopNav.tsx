@@ -1,11 +1,11 @@
 'use client';
 
-import { urlFor } from '@/sanity/lib/image';
-import { NAVIGATION_QUERY_RESULT } from '@/sanity/types';
 import { cn } from 'cn';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
+import { urlFor } from '@/sanity/lib/image';
+import type { NAVIGATION_QUERY_RESULT } from '@/sanity/types';
 
 type DesktopNavProps = {
   className?: string;

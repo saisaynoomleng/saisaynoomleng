@@ -1,8 +1,8 @@
 import { fn } from 'storybook/test';
 import type {
   ALL_BLOGS_QUERY_DESC_RESULT,
-  ALL_EXPERIENCES_QUERY_RESULT,
   ALL_PROJECTS_QUERY_RESULT,
+  HOME_PAGE_QUERY_RESULT,
   NAVIGATION_QUERY_RESULT,
   PROTOCOLS_PAGE_QUERY_RESULT,
 } from '@/sanity/types';
@@ -40,7 +40,8 @@ export const mockBlog = {
 } as ALL_BLOGS_QUERY_DESC_RESULT[number];
 
 export const mockExperience = {
-  detail: [
+  _id: '332979d4-21a5-403a-a15c-d3874b1a1e5e',
+  details: [
     'Spent nearly eight years working in editorial photography, documenting stories, people, and events. ',
     'Developed a strong eye for detail, visual storytelling, creative thinking, and problem-solving in demanding environments.',
   ],
@@ -48,7 +49,7 @@ export const mockExperience = {
   organization: 'GreenMile Production',
   role: 'Editorial Photographer',
   startedAt: '2016-12-25',
-} as ALL_EXPERIENCES_QUERY_RESULT[number];
+} as NonNullable<NonNullable<HOME_PAGE_QUERY_RESULT>['experiences']>[number];
 
 export const mockNavigation = {
   logoAlt: 'primary logo',

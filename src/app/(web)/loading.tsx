@@ -1,5 +1,5 @@
-import { Bounded } from '@/components/shared/Bounded/Bounded';
 import Image from 'next/image';
+import { Bounded } from '@/components/shared/Bounded/Bounded';
 
 const Loading = () => {
   return (

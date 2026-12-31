@@ -15,6 +15,199 @@
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
 // Source: src/sanity/extract.json
+export type Experience = {
+  _id: string;
+  _type: 'experience';
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: string;
+  slug?: Slug;
+  techRelated?: boolean;
+  role?: string;
+  organization?: string;
+  startedAt?: string;
+  endedAt?: string;
+  body?: Array<string>;
+};
+
+export type Slug = {
+  _type: 'slug';
+  current?: string;
+  source?: string;
+};
+
+export type TechStack = {
+  _id: string;
+  _type: 'techStack';
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  name?: string;
+  slug?: Slug;
+  stacks?: Array<string>;
+  prefix?: number;
+};
+
+export type AboutMe = {
+  _id: string;
+  _type: 'about-me';
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  educations?: Array<{
+    name?: string;
+    degree?: string;
+    isBreak?: boolean;
+    startedAt?: string;
+    endedAt?: string;
+    location?: string;
+    _key: string;
+  }>;
+  testimonials?: Array<{
+    name?: string;
+    role?: string;
+    organization?: string;
+    body?: string;
+    _key: string;
+  }>;
+  principles?: Array<{
+    prefix?: number;
+    title?: string;
+    body?: string;
+    _key: string;
+  }>;
+  body?: BlockContent;
+  resumeBio?: BlockContent;
+  philosophy?: BlockContent;
+  info?: {
+    email?: string;
+    githubUrl?: string;
+    linkedInUrl?: string;
+    city?: string;
+    state?: string;
+    country?: string;
+    availability?: 'open_to_opportunities' | 'open_to_conversations';
+    setup?: Array<string>;
+  };
+  currentRoles?: Array<{
+    name?: string;
+    desc?: string;
+    _key: string;
+  }>;
+  developmentFlow?: Array<{
+    title?: string;
+    desc?: string;
+    prefix?: number;
+    _key: string;
+  }>;
+};
+
+export type BlogReference = {
+  _ref: string;
+  _type: 'reference';
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: 'blog';
+};
+
+export type ProjectReference = {
+  _ref: string;
+  _type: 'reference';
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: 'project';
+};
+
+export type BlockContent = Array<
+  | ({
+      _key: string;
+    } & ImageWithAlt)
+  | ({
+      _key: string;
+    } & Code)
+  | {
+      children?: Array<{
+        marks?: Array<string>;
+        text?: string;
+        _type: 'span';
+        _key: string;
+      }>;
+      style?: 'normal' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6' | 'blockquote';
+      listItem?: 'number' | 'bullet';
+      markDefs?: Array<
+        | {
+            reference?: BlogReference | ProjectReference;
+            _type: 'internalLink';
+            _key: string;
+          }
+        | {
+            href?: string;
+            blank?: boolean;
+            _type: 'externalLink';
+            _key: string;
+          }
+      >;
+      level?: number;
+      _type: 'block';
+      _key: string;
+    }
+>;
+
+export type SiteSettings = {
+  _id: string;
+  _type: 'siteSettings';
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  siteName?: string;
+  primaryLogo?: ImageWithAlt;
+  secondaryLogo?: ImageWithAlt;
+  seo?: Seo;
+  navigations?: Array<
+    {
+      _key: string;
+    } & NavLink
+  >;
+  footerText?: string;
+};
+
+export type Seo = {
+  _type: 'seo';
+  metaTitle?: string;
+  metaDescription?: string;
+  noIndex?: boolean;
+  ogImage?: ImageWithAlt;
+};
+
+export type SanityImageAssetReference = {
+  _ref: string;
+  _type: 'reference';
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: 'sanity.imageAsset';
+};
+
+export type ImageWithAlt = {
+  _type: 'imageWithAlt';
+  asset?: SanityImageAssetReference;
+  media?: unknown;
+  hotspot?: SanityImageHotspot;
+  crop?: SanityImageCrop;
+  alt?: string;
+};
+
+export type NavLink = {
+  _type: 'navLink';
+  label?: string;
+  href?: string;
+  isButton?: boolean;
+  isExternal?: boolean;
+};
+
+export type SocialLink = {
+  _type: 'socialLink';
+  platform?: 'git_hub' | 'linked_in' | 'leet_code';
+  url?: string;
+};
+
 export type BlogTagReference = {
   _ref: string;
   _type: 'reference';
@@ -45,80 +238,6 @@ export type Blog = {
   body?: BlockContent;
   imageUrl?: ImageWithAlt;
   seo?: Seo;
-};
-
-export type Seo = {
-  _type: 'seo';
-  metaTitle?: string;
-  metaDescription?: string;
-  noIndex?: boolean;
-  ogImage?: ImageWithAlt;
-};
-
-export type SanityImageAssetReference = {
-  _ref: string;
-  _type: 'reference';
-  _weak?: boolean;
-  [internalGroqTypeReferenceTo]?: 'sanity.imageAsset';
-};
-
-export type ImageWithAlt = {
-  _type: 'imageWithAlt';
-  asset?: SanityImageAssetReference;
-  media?: unknown;
-  hotspot?: SanityImageHotspot;
-  crop?: SanityImageCrop;
-  alt?: string;
-};
-
-export type BlockContent = Array<
-  | ({
-      _key: string;
-    } & ImageWithAlt)
-  | {
-      children?: Array<{
-        marks?: Array<string>;
-        text?: string;
-        _type: 'span';
-        _key: string;
-      }>;
-      style?: 'normal' | 'h1' | 'h2' | 'h3' | 'h4' | 'h5' | 'h6';
-      listItem?: 'number' | 'bullet';
-      markDefs?: Array<{
-        href?: string;
-        _type: 'link';
-        _key: string;
-      }>;
-      level?: number;
-      _type: 'block';
-      _key: string;
-    }
->;
-
-export type Slug = {
-  _type: 'slug';
-  current?: string;
-  source?: string;
-};
-
-export type BlogTag = {
-  _id: string;
-  _type: 'blogTag';
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  name?: string;
-  slug?: Slug;
-};
-
-export type BlogCategory = {
-  _id: string;
-  _type: 'blogCategory';
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  name?: string;
-  slug?: Slug;
 };
 
 export type ProjectTagReference = {
@@ -173,16 +292,6 @@ export type Project = {
   seo?: Seo;
 };
 
-export type ProjectTag = {
-  _id: string;
-  _type: 'projectTag';
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  name?: string;
-  slug?: Slug;
-};
-
 export type ProjectCategory = {
   _id: string;
   _type: 'projectCategory';
@@ -193,126 +302,34 @@ export type ProjectCategory = {
   slug?: Slug;
 };
 
-export type Experience = {
+export type ProjectTag = {
   _id: string;
-  _type: 'experience';
-  _createdAt: string;
-  _updatedAt: string;
-  _rev: string;
-  name?: string;
-  techRelated?: boolean;
-  slug?: Slug;
-  role?: string;
-  organization?: string;
-  startedAt?: string;
-  endedAt?: string;
-  body?: Array<string>;
-};
-
-export type TechStack = {
-  _id: string;
-  _type: 'techStack';
+  _type: 'projectTag';
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
   name?: string;
   slug?: Slug;
-  stacks?: Array<string>;
-  prefix?: number;
 };
 
-export type AboutMe = {
+export type BlogCategory = {
   _id: string;
-  _type: 'about-me';
+  _type: 'blogCategory';
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
-  educations?: Array<{
-    name?: string;
-    degree?: string;
-    isBreak?: boolean;
-    startedAt?: string;
-    endedAt?: string;
-    location?: string;
-    _key: string;
-  }>;
-  testimonials?: Array<{
-    name?: string;
-    role?: string;
-    organization?: string;
-    body?: string;
-    _key: string;
-  }>;
-  principles?: Array<{
-    prefix?: number;
-    title?: string;
-    body?: string;
-    _key: string;
-  }>;
-  body?: BlockContent;
-  resumeBio?: BlockContent;
-  philosophy?: BlockContent;
-  info?: {
-    city?: string;
-    state?: string;
-    country?: string;
-    availability?: 'open_to_opportunities' | 'open_to_conversations';
-    setup?: Array<string>;
-  };
-  currentRoles?: Array<{
-    name?: string;
-    desc?: string;
-    _key: string;
-  }>;
-  developmentFlow?: Array<{
-    title?: string;
-    desc?: string;
-    prefix?: number;
-    _key: string;
-  }>;
+  name?: string;
+  slug?: Slug;
 };
 
-export type SiteSettings = {
+export type BlogTag = {
   _id: string;
-  _type: 'siteSettings';
+  _type: 'blogTag';
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
-  siteName?: string;
-  primaryLogo?: ImageWithAlt;
-  secondaryLogo?: ImageWithAlt;
-  seo?: Seo;
-  metadata?: {
-    city?: string;
-    state?: string;
-    excerpt?: string;
-    email?: string;
-  };
-  navigations?: Array<
-    {
-      _key: string;
-    } & NavLink
-  >;
-  footerText?: string;
-  socialLinks?: Array<
-    {
-      _key: string;
-    } & SocialLink
-  >;
-};
-
-export type NavLink = {
-  _type: 'navLink';
-  label?: string;
-  href?: string;
-  isButton?: boolean;
-  isExternal?: boolean;
-};
-
-export type SocialLink = {
-  _type: 'socialLink';
-  platform?: 'git_hub' | 'linked_in' | 'leet_code';
-  url?: string;
+  name?: string;
+  slug?: Slug;
 };
 
 export type SanityImageCrop = {
@@ -367,6 +384,14 @@ export type SystemRelease = {
     _key: string;
   }>;
   userId?: string;
+};
+
+export type Code = {
+  _type: 'code';
+  language?: string;
+  filename?: string;
+  code?: string;
+  highlightedLines?: Array<number>;
 };
 
 export type MediaFolderReference = {
@@ -493,31 +518,34 @@ export type Geopoint = {
 };
 
 export type AllSanitySchemaTypes =
-  | BlogTagReference
-  | BlogCategoryReference
-  | Blog
+  | Experience
+  | Slug
+  | TechStack
+  | AboutMe
+  | BlogReference
+  | ProjectReference
+  | BlockContent
+  | SiteSettings
   | Seo
   | SanityImageAssetReference
   | ImageWithAlt
-  | BlockContent
-  | Slug
-  | BlogTag
-  | BlogCategory
+  | NavLink
+  | SocialLink
+  | BlogTagReference
+  | BlogCategoryReference
+  | Blog
   | ProjectTagReference
   | ProjectCategoryReference
   | Project
-  | ProjectTag
   | ProjectCategory
-  | Experience
-  | TechStack
-  | AboutMe
-  | SiteSettings
-  | NavLink
-  | SocialLink
+  | ProjectTag
+  | BlogCategory
+  | BlogTag
   | SanityImageCrop
   | SanityImageHotspot
   | SanityReleaseMetadata
   | SystemRelease
+  | Code
   | MediaFolderReference
   | MediaFolder
   | MediaTag
@@ -547,15 +575,20 @@ export type NAVIGATION_QUERY_RESULT = {
 
 // Source: src/sanity/lib/query.ts
 // Variable: FOOTER_QUERY
-// Query: *[_type == 'siteSettings'][0]{  "text": footerText,  "email": metadata.email,  "city": metadata.city,  "state": metadata.state,  "logoURL": primaryLogo.asset->url,  "logoAlt": primaryLogo.alt}
+// Query: {  "footer": *[_type == 'siteSettings'][0]{    "text": footerText,    "logoURL": primaryLogo.asset->url,    "logoAlt": primaryLogo.alt  },  "info": *[_type == 'about-me'][0]{    "city": info.city,    "state": info.state,    "country": info.country,    "email": info.email,  }}
 export type FOOTER_QUERY_RESULT = {
-  text: string | null;
-  email: string | null;
-  city: string | null;
-  state: string | null;
-  logoURL: string | null;
-  logoAlt: string | null;
-} | null;
+  footer: {
+    text: string | null;
+    logoURL: string | null;
+    logoAlt: string | null;
+  } | null;
+  info: {
+    city: string | null;
+    state: string | null;
+    country: string | null;
+    email: string | null;
+  } | null;
+};
 
 // Source: src/sanity/lib/query.ts
 // Variable: HOME_PAGE_QUERY
@@ -845,7 +878,7 @@ export type ALL_EXPERIENCES_QUERY_RESULT = Array<{
 declare global {
   interface SanityQueries {
     '*[_type == \'siteSettings\'][0]{\n  navigations[]{\n    _key,\n    label,\n    href\n  },\n  "logoURL": primaryLogo.asset->url,\n  "logoAlt": primaryLogo.alt,\n  "mobileLogoUrl": secondaryLogo.asset->url,\n  "mobileLogoAlt": secondaryLogo.alt\n}': NAVIGATION_QUERY_RESULT;
-    '*[_type == \'siteSettings\'][0]{\n  "text": footerText,\n  "email": metadata.email,\n  "city": metadata.city,\n  "state": metadata.state,\n  "logoURL": primaryLogo.asset->url,\n  "logoAlt": primaryLogo.alt\n}': FOOTER_QUERY_RESULT;
+    '\n{\n  "footer": *[_type == \'siteSettings\'][0]{\n    "text": footerText,\n    "logoURL": primaryLogo.asset->url,\n    "logoAlt": primaryLogo.alt\n  },\n  "info": *[_type == \'about-me\'][0]{\n    "city": info.city,\n    "state": info.state,\n    "country": info.country,\n    "email": info.email,\n  }\n}': FOOTER_QUERY_RESULT;
     '{\n  "hero": *[_type == \'about-me\'][0]{\n    "roles": currentRoles[],\n    "city": info.city,\n    "state": info.state\n  },\n  "techStacks": *[_type == \'techStack\'\n             && defined(slug.current)]\n              | order(prefix asc){\n              _id,\n              name,\n              stacks,\n              prefix,\n              "total": count(stacks)\n             },\n  "projects": *[_type == \'project\'\n               && defined(slug.current)]\n                | order(prefix desc){\n                _id,\n                "slug": slug.current,\n                "imageUrl": imageUrl.asset->url,\n                "alt": imageUrl.alt,\n                isAI,\n                name,\n                excerpt,\n                stacks,\n                repoUrl,\n                siteUrl,\n                prefix,\n               },\n  "experiences": *[_type == \'experience\'\n                  && defined(slug.current)]\n                  | order(startedAt){\n                    _id,\n                    startedAt,\n                    role,\n                    "details": body[],\n                    name,\n                    "organization": coalesce(organization)\n                  },\n  "principles": *[_type == \'about-me\'].principles[]{title},\n}': HOME_PAGE_QUERY_RESULT;
     '{\n  "stacks": *[_type == \'techStack\'\n           && defined(slug.current)]{\n              name,\n              _id,\n              "languages": stacks[]\n           },\n  "body": *[_type == \'about-me\'][0].body,\n  "testimonials": *[_type == \'about-me\'][0].testimonials,\n  "roles": *[_type == \'about-me\'][0].currentRoles[]{\n    _key,\n    name,\n    desc\n  }\n}': IDENTITY_PAGE_QUERY_RESULT;
     '{\n  "name": "sai say noom leng",\n  "aboutMe": *[_type == \'about-me\'][0]{\n    "summary": resumeBio,\n    "roles": currentRoles[]{\n    _key,\n    desc,\n    name\n    },\n    "metadata": info{\n    city,\n    state\n    },\n    "educations": educations[]\n                  |order(startedAt desc){\n                    _key,\n                    name,\n                    startedAt,\n                    endedAt,\n                    degree,\n                    isBreak,\n                    location\n                  }\n  },\n  "socialLinks": {\n    "gitHub": "github.com/saisaynoomleng",\n    "linkedIn": "linkedin.com/in/sai-say-noom-leng-72a94031a"\n  },\n  "technicalSkills": *[_type == \'techStack\'\n                      && defined(slug.current)]\n                      | order(prefix){\n                        name,\n                        _id,\n                        stacks,\n                      },\n  "experience": *[_type == \'experience\']\n                | order(startedAt desc){\n                  name,\n                  role,\n                  startedAt,\n                  endedAt,\n                  body,\n                  organization,\n                  techRelated\n                 },\n  "projects": *[_type == \'project\'\n              && defined(slug.current)]\n                | order(prefix desc){\n                  name,\n                  "slug": slug.current,\n                  repoUrl,\n                  siteUrl,\n                  excerpt,\n                  "tag": tag->name,\n                  solution\n              }\n}': CREDENTIAL_PAGE_QUERY_RESULT;

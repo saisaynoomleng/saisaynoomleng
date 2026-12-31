@@ -1,10 +1,10 @@
 'use client';
 
-import { Bounded } from '@/components/shared/Bounded/Bounded';
-import { Button } from '@/components/ui/button';
 import { cn } from 'cn';
 import Link from 'next/link';
-import React from 'react';
+import type React from 'react';
+import { Bounded } from '@/components/shared/Bounded/Bounded';
+import { Button } from '@/components/ui/button';
 
 type SavePDFProps = {
   className?: string;

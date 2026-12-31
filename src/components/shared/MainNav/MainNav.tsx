@@ -1,8 +1,8 @@
-import { sanityFetch } from '@/sanity/lib/live';
-import { NAVIGATION_QUERY } from '@/sanity/lib/query';
 import { cn } from 'cn';
 import { notFound } from 'next/navigation';
-import React from 'react';
+import type React from 'react';
+import { sanityFetch } from '@/sanity/lib/live';
+import { NAVIGATION_QUERY } from '@/sanity/lib/query';
 import { DesktopNav } from './DesktopNav';
 import { MobileNav } from './MobileNav';
 

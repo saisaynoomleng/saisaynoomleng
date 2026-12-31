@@ -13,6 +13,7 @@ export const blogType = defineType({
     defineField({
       name: 'name',
       type: 'string',
+      validation: (r) => r.required(),
     }),
     defineField({
       name: 'slug',
@@ -26,6 +27,7 @@ export const blogType = defineType({
     defineField({
       name: 'excerpt',
       type: 'text',
+      validation: (r) => r.required(),
     }),
     defineField({
       name: 'publishedAt',
@@ -35,18 +37,21 @@ export const blogType = defineType({
     defineField({
       name: 'minRead',
       type: 'number',
+      validation: (r) => r.required(),
     }),
     defineField({
       name: 'tag',
       type: 'reference',
       to: [{ type: 'blogTag' }],
       fieldset: 'reference',
+      validation: (r) => r.required(),
     }),
     defineField({
       name: 'category',
       type: 'reference',
       to: [{ type: 'blogCategory' }],
       fieldset: 'reference',
+      validation: (r) => r.required(),
     }),
     defineField({
       name: 'body',
@@ -61,6 +66,7 @@ export const blogType = defineType({
     defineField({
       name: 'seo',
       type: 'seo',
+      validation: (r) => r.required(),
     }),
   ],
   orderings: [

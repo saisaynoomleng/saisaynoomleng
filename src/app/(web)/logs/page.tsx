@@ -1,11 +1,11 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import type React from 'react';
+import { BlogCard } from '@/components/shared/BlogCard/BlogCard';
 import { Bounded } from '@/components/shared/Bounded/Bounded';
-import { Hero } from './_section/Hero';
-import React from 'react';
-import { Metadata } from 'next';
 import { sanityFetch } from '@/sanity/lib/live';
 import { ALL_BLOGS_QUERY_ASC, ALL_BLOGS_QUERY_DESC } from '@/sanity/lib/query';
-import { notFound } from 'next/navigation';
-import { BlogCard } from '@/components/shared/BlogCard/BlogCard';
+import { Hero } from './_section/Hero';
 import { Sort } from './_section/Sort';
 
 export const metadata: Metadata = {

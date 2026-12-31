@@ -7,6 +7,7 @@ export function LoadingSpinner(props: SVGProps<SVGSVGElement>) {
       width="1em"
       height="1em"
       viewBox="0 0 24 24"
+      aria-label="loading spinner"
       {...props}
     >
       {/* Icon from SVG Spinners by Utkarsh Verma - https://github.com/n3r4zzurr0/svg-spinners/blob/main/LICENSE */}

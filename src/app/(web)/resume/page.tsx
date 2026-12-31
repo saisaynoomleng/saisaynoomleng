@@ -85,7 +85,7 @@ const CredentialPage = async (): Promise<React.JSX.Element> => {
           })}
         </div>
 
-        <div className="print:text-fs-300 flex gap-x-2 divide-x-2">
+        <div className="print:text-fs-300 flex flex-wrap gap-x-2 divide-x-2">
           <p className="pr-2">
             {aboutMe?.metadata?.city}, {aboutMe?.metadata?.state}
           </p>
@@ -143,7 +143,7 @@ const CredentialPage = async (): Promise<React.JSX.Element> => {
                   <span> [{p.tag}]</span>
                 </p>
 
-                <div className="flex items-center gap-x-2">
+                <div className="flex flex-wrap items-center gap-x-2">
                   <Link
                     rel="nofollow noreferrer"
                     href={p.siteUrl as string}
@@ -190,7 +190,7 @@ const CredentialPage = async (): Promise<React.JSX.Element> => {
         <div className="flex flex-col gap-y-2">
           {technicalSkills.map((t) => (
             <div key={t._id} className="flex gap-x-2">
-              <p className="font-semibold">{t.name}:</p>
+              <p className="text-primary font-semibold">{t.name}:</p>
               <p>{t.stacks?.join(', ')}</p>
             </div>
           ))}

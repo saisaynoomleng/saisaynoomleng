@@ -55,9 +55,13 @@ export const MobileNav = ({ className, menu }: MobileNavProps) => {
         onClick={() => setOpen((prev) => !prev)}
       >
         {open ? (
-          <img src={'/close.svg'} alt="close icon" />
+          <img src={'/close.svg'} alt="close icon" className="max-w-fit" />
         ) : (
-          <img src={'/hamburger.svg'} alt="hamburger icon" />
+          <img
+            src={'/hamburger.svg'}
+            alt="hamburger icon"
+            className="max-w-fit"
+          />
         )}
       </button>
 

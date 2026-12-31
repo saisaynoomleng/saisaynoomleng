@@ -47,32 +47,34 @@ export const createContactForm = async (
       };
     }
 
-    try {
-      const html = ContactEmail({ name: contact.name });
+    if (process.env.CONTACT_EMAIL_ENABLED !== 'false') {
+      try {
+        const html = ContactEmail({ name: contact.name });
 
-      const { error } = await resend.emails.send({
-        from: 'saisaynoomleng <noreply@snoomleng.com>',
-        to: [contact.email],
-        subject: `I've received your message.`,
-        react: html,
-      });
+        const { error } = await resend.emails.send({
+          from: 'saisaynoomleng <noreply@snoomleng.com>',
+          to: [contact.email],
+          subject: `I've received your message.`,
+          react: html,
+        });
 
-      if (error) {
-        console.error('Contact email error:', error);
+        if (error) {
+          console.error('Contact email error:', error);
+
+          return {
+            success: false,
+            errorMessage:
+              "We couldn't send the confirmation email. Your message may still have been received.",
+          };
+        }
+      } catch (error) {
+        console.error('Contact form email error', error);
 
         return {
           success: false,
-          errorMessage:
-            "We couldn't send the confirmation email. Your message may still have been received.",
+          errorMessage: 'Something went wrong, try again later.',
         };
       }
-    } catch (error) {
-      console.error('Contact form email error', error);
-
-      return {
-        success: false,
-        errorMessage: 'Something went wrong, try again later.',
-      };
     }
 
     return { success: true, message: 'Your message has reached me!' };

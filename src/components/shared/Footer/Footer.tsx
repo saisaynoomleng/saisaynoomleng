@@ -44,7 +44,7 @@ export const Footer = async ({ className }: FooterProps) => {
           </div>
 
           <div>
-            <p className="text-right">
+            <p className="md:text-right">
               <span>{city}, </span>
               <span>{state}</span>
             </p>

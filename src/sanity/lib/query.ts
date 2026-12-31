@@ -154,6 +154,29 @@ export const PROTOCOLS_PAGE_QUERY = defineQuery(`*[_type == 'about-me'][0]{
   philosophy
 }`);
 
+export const RECRUITER_PAGE_QUERY = defineQuery(`*[_type == 'about-me'][0]{
+  "spec": {
+    "roles" : currentRoles[].name,
+    "location": info {
+                  city,
+                  state,
+                  country
+                },
+    "setup": info.setup,
+    "availablity": info.availability,
+  },
+  "featuredProjects": *[_type == 'project' 
+                      && isFeatured == true]{
+                        _id,
+                        name,
+                        "slug": slug.current,
+                        totalCommit,
+                        myCommit
+                      },
+  "totalFeaturedProjects": count(*[_type == 'project' 
+                                && isFeatured == true])
+}`);
+
 export const ALL_PROJECTS_QUERY = defineQuery(`*[_type == 'project'
  && defined(slug.current)]
   | order(prefix desc){
@@ -166,7 +189,8 @@ export const ALL_PROJECTS_QUERY = defineQuery(`*[_type == 'project'
     "category": category->name,
     "tag": tag->name,
     "imageUrl": imageUrl.asset->url,
-    "imageAlt": imageUrl.alt
+    "imageAlt": imageUrl.alt,
+    _updatedAt,
  }`);
 
 export const PROJECT_DETAIL_PAGE_QUERY = defineQuery(`*[_type == 'project'
@@ -227,7 +251,8 @@ export const ALL_BLOGS_QUERY_ASC = defineQuery(`*[_type == 'blog'
   "category": category->name,
   "tag": tag->name,
   "imageUrl": imageUrl.asset->url,
-  "imageAlt": imageUrl.alt
+  "imageAlt": imageUrl.alt,
+  _updatedAt
  }`);
 
 export const BLOG_DETAIL_QUERY = defineQuery(`*[_type == 'blog'

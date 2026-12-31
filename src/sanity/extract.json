@@ -747,6 +747,13 @@
         },
         "optional": true
       },
+      "isFeatured": {
+        "type": "objectAttribute",
+        "value": {
+          "type": "boolean"
+        },
+        "optional": true
+      },
       "startedAt": {
         "type": "objectAttribute",
         "value": {
@@ -1455,6 +1462,40 @@
               "type": "objectAttribute",
               "value": {
                 "type": "string"
+              },
+              "optional": true
+            },
+            "country": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "string"
+              },
+              "optional": true
+            },
+            "availability": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "union",
+                "of": [
+                  {
+                    "type": "string",
+                    "value": "open_to_opportunities"
+                  },
+                  {
+                    "type": "string",
+                    "value": "open_to_conversations"
+                  }
+                ]
+              },
+              "optional": true
+            },
+            "setup": {
+              "type": "objectAttribute",
+              "value": {
+                "type": "array",
+                "of": {
+                  "type": "string"
+                }
               },
               "optional": true
             }

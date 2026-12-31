@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   formatDateUS,
   prefixNumber,
+  replaceUnderscore,
   sanitySlugifier,
   toTitleCase,
 } from '@/lib/utils';
@@ -34,5 +35,14 @@ describe('sanitySlugifier', () => {
 describe('prefixNumber', () => {
   it('should prefix a number with 00', () => {
     expect(prefixNumber(1)).toBe('001');
+  });
+});
+
+describe('replaceUnderscore', () => {
+  it('should replace underscore with space', () => {
+    expect(replaceUnderscore({ input: 'hello_world' })).toBe('hello world');
+    expect(replaceUnderscore({ input: 'nice_to_meet-You' })).toBe(
+      'nice to meet-You',
+    );
   });
 });

@@ -8,7 +8,7 @@ const Loading = () => {
       className="flex min-h-screen flex-col items-center justify-center"
     >
       <Image
-        className="animate-travel"
+        className="animate-travel max-md:w-50 md:w-100"
         src={'/loading.svg'}
         width={350}
         height={450}

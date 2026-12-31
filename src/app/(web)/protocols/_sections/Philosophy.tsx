@@ -22,7 +22,7 @@ export const Philosophy = ({
       </SectionTitle>
 
       {philosophy && (
-        <div className="prose prose-sm text-foreground w-full">
+        <div className="prose prose-md text-foreground w-full">
           <PortableText value={philosophy} components={SanityPortableText} />
         </div>
       )}

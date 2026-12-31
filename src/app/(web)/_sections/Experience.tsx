@@ -19,7 +19,7 @@ export const Experience = ({
   if (!experiences) return null;
 
   return (
-    <Bounded padding="none" className={cn(className)}>
+    <Bounded padding="none" className={cn('overflow-hidden', className)}>
       <div className="space-y-2">
         <SectionEyebrow>Operational History</SectionEyebrow>
         <SectionTitle as="h2" size="md">

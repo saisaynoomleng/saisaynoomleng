@@ -20,7 +20,7 @@ export const ProjectMetric = ({
       )}
     >
       <p className="text-primary text-fs-500 font-header">{metric}</p>
-      <p>{text}</p>
+      <p className="text-center">{text}</p>
     </div>
   );
 };

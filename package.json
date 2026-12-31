@@ -16,6 +16,7 @@
     "db:generate": "drizzle-kit generate",
     "test:unit": "vitest --project unit",
     "test:coverage": "vitest run --coverage",
+    "test:e2e": "playwright test",
     "sanity:schema": "sanity schema extract --path=./src/sanity/extract.json",
     "sanity:typegen": "sanity typegen generate",
     "sanity:deploy": "sanity deploy"
@@ -64,6 +65,7 @@
   "devDependencies": {
     "@biomejs/biome": "2.4.2",
     "@chromatic-com/storybook": "5.6.2",
+    "@playwright/test": "^1.66.1",
     "@react-email/ui": "6.11.23",
     "@storybook/addon-a11y": "11.1.0",
     "@storybook/addon-docs": "11.1.0",

@@ -43,12 +43,12 @@ export const Hero = ({
             <Link href={'/resume'}>Resume</Link>
           </Button>
 
-          <Button asChild variant={'secondary'} size={'lg'} className="md:w-50">
-            <Link href={'/deployments'}>Deployments</Link>
+          <Button asChild variant={'accent'} size={'lg'} className="md:w-50">
+            <Link href={'/recruiters'}>Recruiter</Link>
           </Button>
 
-          <Button asChild variant={'accent'} size={'lg'} className="md:w-50">
-            <Link href={'/recruiters'}>Recruiter Fast Lane</Link>
+          <Button asChild variant={'secondary'} size={'lg'} className="md:w-50">
+            <Link href={'/deployments'}>Deployments</Link>
           </Button>
         </div>
 

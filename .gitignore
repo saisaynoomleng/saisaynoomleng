@@ -74,3 +74,10 @@ sanity/build
 # GOOGLE
 # =========================
 google-wif-credentials.json
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/
+/playwright/.cache/
+/playwright/.auth/

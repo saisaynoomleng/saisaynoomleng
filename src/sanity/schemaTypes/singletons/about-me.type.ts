@@ -184,6 +184,39 @@ export const aboutMeType = defineType({
           name: 'state',
           type: 'string',
         }),
+        defineField({
+          name: 'country',
+          type: 'string',
+        }),
+        defineField({
+          name: 'availability',
+          type: 'string',
+          options: {
+            list: [
+              {
+                title: 'Open to opportunities',
+                value: 'open_to_opportunities',
+              },
+              {
+                title: 'Open to conversations',
+                value: 'open_to_conversations',
+              },
+            ],
+          },
+        }),
+        defineField({
+          name: 'setup',
+          type: 'array',
+          of: [{ type: 'string' }],
+          options: {
+            list: [
+              { title: 'On Locaton', value: 'on_location' },
+              { title: 'Remote', value: 'remote' },
+              { title: 'Hybrid', value: 'hybrid' },
+            ],
+            layout: 'list',
+          },
+        }),
       ],
     }),
 

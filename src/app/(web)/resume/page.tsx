@@ -11,6 +11,23 @@ import Link from 'next/link';
 import { PortableText } from 'next-sanity';
 import { SanityPortableText } from '@/components/shared/SanityPortableText/SanityPortableText';
 import { formatDateUSMonth } from '@/lib/utils';
+import { Metadata } from 'next';
+
+export const metadata: Metadata = {
+  title: 'Resume',
+  description:
+    'The technologies, tools, and skills I work with as a full-stack developer.',
+  openGraph: {
+    title: 'Resume | Sai Say Noom Leng',
+    description:
+      'The technologies, tools, and skills I work with as a full-stack developer.',
+    url: 'https://snoomleng.com/resume',
+    type: 'profile',
+  },
+  alternates: {
+    canonical: 'https://snoomleng.com/resume',
+  },
+};
 
 const PRINT_TITLE =
   'print:font-roboto print:text-fs-500 print:font-semibold print:text-background';

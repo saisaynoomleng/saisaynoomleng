@@ -32,6 +32,11 @@ export const projectType = defineType({
       type: 'number',
     }),
     defineField({
+      name: 'isFeatured',
+      type: 'boolean',
+      initialValue: false,
+    }),
+    defineField({
       name: 'startedAt',
       type: 'date',
     }),

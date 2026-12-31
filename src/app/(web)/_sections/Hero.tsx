@@ -40,7 +40,7 @@ export const Hero = ({
 
         <div className="flex items-center gap-x-4 md:gap-x-6">
           <Button asChild size={'lg'} className="md:w-50">
-            <Link href={'/credential'}>Credentials</Link>
+            <Link href={'/resume'}>Resume</Link>
           </Button>
 
           <Button asChild variant={'secondary'} size={'lg'} className="md:w-50">

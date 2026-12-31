@@ -81,3 +81,20 @@ export const sanitySlugifier = (input: string): string => {
 export const prefixNumber = (input: number, pad: number = 3): string => {
   return String(input).padStart(pad, '00');
 };
+
+/**
+ * Replace underscore in a string with replacement, default to whitespace(' ')
+ * @param input string
+ * @param replacement string
+ * @returns string
+ * @example repalceUnderscore('hello_world').toBe('hello world')
+ */
+export const replaceUnderscore = ({
+  input,
+  replacement = ' ',
+}: {
+  input: string;
+  replacement?: string;
+}) => {
+  return input.replace(/_+/g, replacement);
+};

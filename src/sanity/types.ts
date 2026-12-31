@@ -199,6 +199,7 @@ export type Experience = {
   _updatedAt: string;
   _rev: string;
   name?: string;
+  techRelated?: boolean;
   slug?: Slug;
   role?: string;
   organization?: string;
@@ -231,6 +232,7 @@ export type AboutMe = {
     isBreak?: boolean;
     startedAt?: string;
     endedAt?: string;
+    location?: string;
     _key: string;
   }>;
   testimonials?: Array<{
@@ -622,6 +624,61 @@ export type IDENTITY_PAGE_QUERY_RESULT = {
 };
 
 // Source: src/sanity/lib/query.ts
+// Variable: CREDENTIAL_PAGE_QUERY
+// Query: {  "name": "sai say noom leng",  "aboutMe": *[_type == 'about-me'][0]{    "summary": resumeBio,    "roles": currentRoles[]{    _key,    desc,    name    },    "metadata": info{    city,    state    },    "educations": educations[]                  |order(startedAt desc){                    _key,                    name,                    startedAt,                    endedAt,                    degree,                    isBreak,                    location                  }  },  "socialLinks": {    "gitHub": "github.com/saisaynoomleng",    "linkedIn": "linkedin.com/in/sai-say-noom-leng-72a94031a"  },  "technicalSkills": *[_type == 'techStack'                      && defined(slug.current)]                      | order(prefix){                        name,                        _id,                        stacks,                      },  "experience": *[_type == 'experience']                | order(startedAt desc){                  name,                  role,                  startedAt,                  endedAt,                  body,                  organization,                  techRelated                 },  "projects": *[_type == 'project'              && defined(slug.current)]                | order(prefix desc){                  name,                  "slug": slug.current,                  repoUrl,                  siteUrl,                  excerpt,                  "tag": tag->name,                  solution              }}
+export type CREDENTIAL_PAGE_QUERY_RESULT = {
+  name: 'sai say noom leng';
+  aboutMe: {
+    summary: BlockContent | null;
+    roles: Array<{
+      _key: string;
+      desc: string | null;
+      name: string | null;
+    }> | null;
+    metadata: {
+      city: string | null;
+      state: string | null;
+    } | null;
+    educations: Array<{
+      _key: string;
+      name: string | null;
+      startedAt: string | null;
+      endedAt: string | null;
+      degree: string | null;
+      isBreak: boolean | null;
+      location: string | null;
+    }> | null;
+  } | null;
+  socialLinks: {
+    gitHub: 'github.com/saisaynoomleng';
+    linkedIn: 'linkedin.com/in/sai-say-noom-leng-72a94031a';
+  };
+  technicalSkills: Array<{
+    name: string | null;
+    _id: string;
+    stacks: Array<string> | null;
+  }>;
+  experience: Array<{
+    name: string | null;
+    role: string | null;
+    startedAt: string | null;
+    endedAt: string | null;
+    body: Array<string> | null;
+    organization: string | null;
+    techRelated: boolean | null;
+  }>;
+  projects: Array<{
+    name: string | null;
+    slug: string;
+    repoUrl: string | null;
+    siteUrl: string | null;
+    excerpt: string | null;
+    tag: string | null;
+    solution: BlockContent | null;
+  }>;
+};
+
+// Source: src/sanity/lib/query.ts
 // Variable: PROTOCOLS_PAGE_QUERY
 // Query: *[_type == 'about-me'][0]{  "flows": developmentFlow[]{    title,    prefix,    _key,    desc  },  "principles": principles[]{    _key,    prefix,    title,    body  },  philosophy}
 export type PROTOCOLS_PAGE_QUERY_RESULT = {
@@ -761,6 +818,7 @@ declare global {
     '*[_type == \'siteSettings\'][0]{\n  "text": footerText,\n  "email": metadata.email,\n  "city": metadata.city,\n  "state": metadata.state,\n  "logoURL": primaryLogo.asset->url,\n  "logoAlt": primaryLogo.alt\n}': FOOTER_QUERY_RESULT;
     '{\n  "hero": *[_type == \'about-me\'][0]{\n    "roles": currentRoles[],\n    "city": info.city,\n    "state": info.state\n  },\n  "techStacks": *[_type == \'techStack\'\n             && defined(slug.current)]\n              | order(prefix asc){\n              _id,\n              name,\n              stacks,\n              prefix,\n              "total": count(stacks)\n             },\n  "projects": *[_type == \'project\'\n               && defined(slug.current)]\n                | order(prefix desc){\n                _id,\n                "slug": slug.current,\n                "imageUrl": imageUrl.asset->url,\n                "alt": imageUrl.alt,\n                isAI,\n                name,\n                excerpt,\n                stacks,\n                repoUrl,\n                siteUrl,\n                prefix,\n               },\n  "experiences": *[_type == \'experience\'\n                  && defined(slug.current)]\n                  | order(startedAt){\n                    _id,\n                    startedAt,\n                    role,\n                    "details": body[],\n                    name,\n                    "organization": coalesce(organization)\n                  },\n  "principles": *[_type == \'about-me\'].principles[]{title},\n}': HOME_PAGE_QUERY_RESULT;
     '{\n  "stacks": *[_type == \'techStack\'\n           && defined(slug.current)]{\n              name,\n              _id,\n              "languages": stacks[]\n           },\n  "body": *[_type == \'about-me\'][0].body,\n  "testimonials": *[_type == \'about-me\'][0].testimonials,\n  "roles": *[_type == \'about-me\'][0].currentRoles[]{\n    _key,\n    name,\n    desc\n  }\n}': IDENTITY_PAGE_QUERY_RESULT;
+    '{\n  "name": "sai say noom leng",\n  "aboutMe": *[_type == \'about-me\'][0]{\n    "summary": resumeBio,\n    "roles": currentRoles[]{\n    _key,\n    desc,\n    name\n    },\n    "metadata": info{\n    city,\n    state\n    },\n    "educations": educations[]\n                  |order(startedAt desc){\n                    _key,\n                    name,\n                    startedAt,\n                    endedAt,\n                    degree,\n                    isBreak,\n                    location\n                  }\n  },\n  "socialLinks": {\n    "gitHub": "github.com/saisaynoomleng",\n    "linkedIn": "linkedin.com/in/sai-say-noom-leng-72a94031a"\n  },\n  "technicalSkills": *[_type == \'techStack\'\n                      && defined(slug.current)]\n                      | order(prefix){\n                        name,\n                        _id,\n                        stacks,\n                      },\n  "experience": *[_type == \'experience\']\n                | order(startedAt desc){\n                  name,\n                  role,\n                  startedAt,\n                  endedAt,\n                  body,\n                  organization,\n                  techRelated\n                 },\n  "projects": *[_type == \'project\'\n              && defined(slug.current)]\n                | order(prefix desc){\n                  name,\n                  "slug": slug.current,\n                  repoUrl,\n                  siteUrl,\n                  excerpt,\n                  "tag": tag->name,\n                  solution\n              }\n}': CREDENTIAL_PAGE_QUERY_RESULT;
     '*[_type == \'about-me\'][0]{\n  "flows": developmentFlow[]{\n    title,\n    prefix,\n    _key,\n    desc\n  },\n  "principles": principles[]{\n    _key,\n    prefix,\n    title,\n    body\n  },\n  philosophy\n}': PROTOCOLS_PAGE_QUERY_RESULT;
     '*[_type == \'project\'\n && defined(slug.current)]\n  | order(prefix desc){\n    name,\n    "slug": slug.current,\n    repoUrl,\n    siteUrl,\n    excerpt,\n    prefix,\n    "category": category->name,\n    "tag": tag->name,\n    "imageUrl": imageUrl.asset->url,\n    "imageAlt": imageUrl.alt\n }': ALL_PROJECTS_QUERY_RESULT;
     '*[_type == \'project\'\n && defined(slug.current)\n && slug.current == $slug][0]{\n  name,\n  excerpt,\n  role,\n  "stacks": stacks,\n  "models": models[],\n  integratioins,\n  siteUrl,\n  repoUrl,\n  "seo": seo{\n    metaTitle,\n    metaDescription,\n    noIndex,\n    "ogImage": ogImage.asset->url,\n    "ogAlt": ogImage.alt\n  },\n  isAI,\n  isPrivate,\n  "commits": {\n    "total": totalCommit,\n    "mine": myCommit\n  },\n  testCases,\n  coverage,\n  performance,\n  problem,\n  solution,\n  architecture,\n  tradeOff,\n  walkthrough,\n  nextVersion\n }': PROJECT_DETAIL_PAGE_QUERY_RESULT;

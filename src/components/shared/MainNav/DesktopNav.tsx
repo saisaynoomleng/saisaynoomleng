@@ -24,7 +24,7 @@ export const DesktopNav = ({ className, menu }: DesktopNavProps) => {
   return (
     <div
       className={cn(
-        'font-header shadow-primary flex items-center justify-between px-6 py-6 shadow-sm',
+        'font-header flex items-center justify-between px-6 py-6 md:mx-auto md:max-w-7xl',
         className,
       )}
     >
@@ -36,6 +36,7 @@ export const DesktopNav = ({ className, menu }: DesktopNavProps) => {
             width={200}
             height={30}
             className="mx-auto"
+            preload
           />
         </Link>
       )}

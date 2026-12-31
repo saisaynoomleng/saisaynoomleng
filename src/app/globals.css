@@ -79,6 +79,7 @@
   /* font family */
   --font-header: var(--font-header);
   --font-body: var(--font-body);
+  --font-roboto: var(--font-roboto);
 }
 
 :root {
@@ -188,5 +189,42 @@
     50% {
       transform: translateY(-20px);
     }
+  }
+}
+
+@media print {
+  /* Hide unnecessary elements */
+  .no-print {
+    display: none !important;
+  }
+
+  /* Reset page layout */
+  html,
+  body {
+    background: white !important;
+    color: black !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Printable content */
+  .print-content {
+    display: block;
+    width: 100%;
+    max-width: none;
+    padding: 0;
+    margin: 0;
+  }
+
+  /* Avoid breaking credential cards */
+  .credential-card {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Configure paper */
+  @page {
+    size: A4;
+    margin: 15mm;
   }
 }

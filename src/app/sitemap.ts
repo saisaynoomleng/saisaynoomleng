@@ -15,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const staticSites: MetadataRoute.Sitemap = [
     {
       url: `${env.APP_URL}`,
-      lastModified: new Date('12/27/2026'),
+      lastModified: new Date('12/30/2026'),
       changeFrequency: 'yearly',
       priority: 1,
     },
@@ -33,19 +33,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
     {
       url: `${env.APP_URL}/protocols`,
-      lastModified: new Date('12/27/2026'),
+      lastModified: new Date('12/30/2026'),
       changeFrequency: 'yearly',
       priority: 0.7,
     },
     {
       url: `${env.APP_URL}/logs`,
-      lastModified: new Date('12/27/2026'),
+      lastModified: new Date('12/28/2026'),
       changeFrequency: 'yearly',
       priority: 0.7,
     },
     {
       url: `${env.APP_URL}/credential`,
-      lastModified: new Date('12/27/2026'),
+      lastModified: new Date('12/30/2026'),
       changeFrequency: 'yearly',
       priority: 1,
     },
@@ -56,6 +56,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 0.7,
     },
   ];
+
+  // const blogs: MetadataRoute.Sitemap =
 
   return [...staticSites];
 }

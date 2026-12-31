@@ -1,10 +1,11 @@
 'use client';
 
+import { cn } from 'cn';
+import type React from 'react';
+import { useState } from 'react';
+import { LuClipboard, LuClipboardCheck } from 'react-icons/lu';
 import { Bounded } from '@/components/shared/Bounded/Bounded';
 import { SectionTitle } from '@/components/shared/SectionTitle/SectionTitle';
-import { cn } from 'cn';
-import React, { useState } from 'react';
-import { LuClipboard, LuClipboardCheck } from 'react-icons/lu';
 
 const REFERRAL_TEXT =
   ` I'd like to recommend Sai for a full-stack developer opportunity. He works primarily with TypeScript, React, Next.js, and Node.js, and has experience building and shipping projects independently. He's someone who enjoys learning, solving problems, and working through the details of building software. You can check out his portfolio and projects here: https://snoomleng.com`.trim();
@@ -32,7 +33,11 @@ export const Referral = ({
       </p>
 
       <div className="border-primary/50 flex flex-col gap-y-2 border p-4">
-        <button className="cursor-pointer self-end" onClick={handleCopy}>
+        <button
+          type="button"
+          className="cursor-pointer self-end"
+          onClick={handleCopy}
+        >
           {isCopy ? (
             <LuClipboardCheck aria-hidden className="text-primary" />
           ) : (

@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { DesktopNav } from './DesktopNav';
-import { mockNavigation } from '@/lib/mockData';
 import { expect } from 'storybook/test';
+import { mockNavigation } from '@/lib/mockData';
+import { DesktopNav } from './DesktopNav';
 
 const meta: Meta<typeof DesktopNav> = {
   title: 'Components/Shared/DesktopNav',

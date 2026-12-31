@@ -1,17 +1,17 @@
+import { cn } from 'cn';
+import type { Metadata } from 'next';
+import Link from 'next/link';
+import { notFound } from 'next/navigation';
+import { PortableText } from 'next-sanity';
+import type React from 'react';
+import { GoSquareFill } from 'react-icons/go';
 import { Bounded } from '@/components/shared/Bounded/Bounded';
-import { CredentialActionButtons } from './_sections/CredentialActionButtons';
-import React from 'react';
+import { SanityPortableText } from '@/components/shared/SanityPortableText/SanityPortableText';
+import { SectionTitle } from '@/components/shared/SectionTitle/SectionTitle';
+import { formatDateUSMonth } from '@/lib/utils';
 import { sanityFetch } from '@/sanity/lib/live';
 import { CREDENTIAL_PAGE_QUERY } from '@/sanity/lib/query';
-import { notFound } from 'next/navigation';
-import { SectionTitle } from '@/components/shared/SectionTitle/SectionTitle';
-import { cn } from 'cn';
-import { GoSquareFill } from 'react-icons/go';
-import Link from 'next/link';
-import { PortableText } from 'next-sanity';
-import { SanityPortableText } from '@/components/shared/SanityPortableText/SanityPortableText';
-import { formatDateUSMonth } from '@/lib/utils';
-import { Metadata } from 'next';
+import { CredentialActionButtons } from './_sections/CredentialActionButtons';
 
 export const metadata: Metadata = {
   title: 'Resume',

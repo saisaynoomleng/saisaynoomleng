@@ -35,29 +35,6 @@ export const siteSettingsType = defineType({
       validation: (r) => r.required(),
       group: 'branding',
     }),
-    defineField({
-      name: 'metadata',
-      type: 'object',
-      fields: [
-        defineField({
-          name: 'city',
-          type: 'string',
-        }),
-        defineField({
-          name: 'state',
-          type: 'string',
-        }),
-        defineField({
-          name: 'excerpt',
-          type: 'text',
-        }),
-        defineField({
-          name: 'email',
-          type: 'email',
-        }),
-      ],
-      group: 'branding',
-    }),
 
     // navigation
     defineField({
@@ -73,11 +50,6 @@ export const siteSettingsType = defineType({
       name: 'footerText',
       type: 'text',
       group: 'footer',
-    }),
-    defineField({
-      name: 'socialLinks',
-      type: 'array',
-      of: [{ type: 'socialLink' }],
       validation: (r) => r.required(),
     }),
   ],

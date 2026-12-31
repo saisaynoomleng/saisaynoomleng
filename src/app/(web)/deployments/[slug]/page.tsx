@@ -1,18 +1,18 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import { PortableText } from 'next-sanity';
+import type React from 'react';
 import { Bounded } from '@/components/shared/Bounded/Bounded';
-import { PageParams } from '@/lib/types';
+import { ProjectMetric } from '@/components/shared/ProjectMetric/ProjectMetric';
+import { SanityPortableText } from '@/components/shared/SanityPortableText/SanityPortableText';
+import { SectionTitle } from '@/components/shared/SectionTitle/SectionTitle';
+import type { PageParams } from '@/lib/types';
 import { sanityFetch } from '@/sanity/lib/live';
 import {
   ALL_PROJECTS_QUERY,
   PROJECT_DETAIL_PAGE_QUERY,
 } from '@/sanity/lib/query';
-import { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import React from 'react';
 import { Hero } from './_sections/Hero';
-import { ProjectMetric } from '@/components/shared/ProjectMetric/ProjectMetric';
-import { PortableText } from 'next-sanity';
-import { SanityPortableText } from '@/components/shared/SanityPortableText/SanityPortableText';
-import { SectionTitle } from '@/components/shared/SectionTitle/SectionTitle';
 
 const getData = async ({ params }: PageParams) => {
   const { data } = await sanityFetch({

@@ -1,13 +1,12 @@
 'use client';
 
-import { Button } from '@/components/ui/button';
-import { urlFor } from '@/sanity/lib/image';
-import { NAVIGATION_QUERY_RESULT } from '@/sanity/types';
 import { cn } from 'cn';
 import Image from 'next/image';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
+import { urlFor } from '@/sanity/lib/image';
+import type { NAVIGATION_QUERY_RESULT } from '@/sanity/types';
 
 type MobileNavProps = {
   className?: string;
@@ -50,14 +49,25 @@ export const MobileNav = ({ className, menu }: MobileNavProps) => {
       )}
 
       <button
+        type="button"
         aria-controls="mobile-nav"
         className="relative z-20 cursor-pointer"
         onClick={() => setOpen((prev) => !prev)}
       >
         {open ? (
-          <img src={'/close.svg'} alt="close icon" className="max-w-fit" />
+          <Image
+            width={50}
+            height={50}
+            preload
+            src={'/close.svg'}
+            alt="close icon"
+            className="max-w-fit"
+          />
         ) : (
-          <img
+          <Image
+            width={50}
+            height={50}
+            preload
             src={'/hamburger.svg'}
             alt="hamburger icon"
             className="max-w-fit"

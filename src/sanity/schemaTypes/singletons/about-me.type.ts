@@ -1,10 +1,10 @@
 import { BiSolidSchool } from 'react-icons/bi';
 import { IoSchoolSharp } from 'react-icons/io5';
 import { MdOutlineRule } from 'react-icons/md';
+import { PiSteps, PiSuitcase } from 'react-icons/pi';
 import { RiRobot2Line } from 'react-icons/ri';
 import { defineArrayMember, defineField, defineType } from 'sanity';
 import { toTitleCase } from '@/lib/utils';
-import { PiSteps, PiSuitcase } from 'react-icons/pi';
 
 export const aboutMeType = defineType({
   name: 'about-me',
@@ -23,19 +23,23 @@ export const aboutMeType = defineType({
               name: 'name',
               type: 'string',
               description: 'School name',
+              validation: (r) => r.required(),
             }),
             defineField({
               name: 'degree',
               type: 'string',
+              validation: (r) => r.required(),
             }),
             defineField({
               name: 'isBreak',
               type: 'boolean',
               initialValue: false,
+              validation: (r) => r.required(),
             }),
             defineField({
               name: 'startedAt',
               type: 'date',
+              validation: (r) => r.required(),
             }),
             defineField({
               name: 'endedAt',
@@ -44,6 +48,7 @@ export const aboutMeType = defineType({
             defineField({
               name: 'location',
               type: 'string',
+              validation: (r) => r.required(),
             }),
           ],
           preview: {
@@ -78,18 +83,22 @@ export const aboutMeType = defineType({
             defineField({
               name: 'name',
               type: 'string',
+              validation: (r) => r.required(),
             }),
             defineField({
               name: 'role',
               type: 'string',
+              validation: (r) => r.required(),
             }),
             defineField({
               name: 'organization',
               type: 'string',
+              validation: (r) => r.required(),
             }),
             defineField({
               name: 'body',
               type: 'text',
+              validation: (r) => r.required(),
             }),
           ],
           preview: {
@@ -107,7 +116,7 @@ export const aboutMeType = defineType({
 
               return {
                 title: `${formatName}(${formatRole})`,
-                subtitle: `Organization: ${organization}`,
+                subtitle: `Organization: ${formatOrg}`,
                 media: BiSolidSchool,
               };
             },
@@ -126,14 +135,17 @@ export const aboutMeType = defineType({
             defineField({
               name: 'prefix',
               type: 'number',
+              validation: (r) => r.required(),
             }),
             defineField({
               name: 'title',
               type: 'text',
+              validation: (r) => r.required(),
             }),
             defineField({
               name: 'body',
               type: 'text',
+              validation: (r) => r.required(),
             }),
           ],
           preview: {
@@ -177,16 +189,36 @@ export const aboutMeType = defineType({
       type: 'object',
       fields: [
         defineField({
+          name: 'email',
+          type: 'email',
+          validation: (r) => r.required(),
+        }),
+        defineField({
+          name: 'githubUrl',
+          title: 'GitHub URL',
+          type: 'url',
+          validation: (r) => r.required(),
+        }),
+        defineField({
+          name: 'linkedInUrl',
+          title: 'LinkedIn URL',
+          type: 'url',
+          validation: (r) => r.required(),
+        }),
+        defineField({
           name: 'city',
           type: 'string',
+          validation: (r) => r.required(),
         }),
         defineField({
           name: 'state',
           type: 'string',
+          validation: (r) => r.required(),
         }),
         defineField({
           name: 'country',
           type: 'string',
+          validation: (r) => r.required(),
         }),
         defineField({
           name: 'availability',
@@ -203,6 +235,7 @@ export const aboutMeType = defineType({
               },
             ],
           },
+          validation: (r) => r.required(),
         }),
         defineField({
           name: 'setup',
@@ -216,6 +249,7 @@ export const aboutMeType = defineType({
             ],
             layout: 'list',
           },
+          validation: (r) => r.required(),
         }),
       ],
     }),
@@ -230,10 +264,12 @@ export const aboutMeType = defineType({
             defineField({
               name: 'name',
               type: 'string',
+              validation: (r) => r.required(),
             }),
             defineField({
               name: 'desc',
               type: 'text',
+              validation: (r) => r.required(),
             }),
           ],
           preview: {
@@ -265,14 +301,17 @@ export const aboutMeType = defineType({
             defineField({
               name: 'title',
               type: 'string',
+              validation: (r) => r.required(),
             }),
             defineField({
               name: 'desc',
               type: 'text',
+              validation: (r) => r.required(),
             }),
             defineField({
               name: 'prefix',
               type: 'number',
+              validation: (r) => r.required(),
             }),
           ],
           preview: {

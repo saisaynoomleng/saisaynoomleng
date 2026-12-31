@@ -1,10 +1,10 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
 import { Bounded } from '@/components/shared/Bounded/Bounded';
-import { Hero } from './_sections/Hero';
+import { ProjectCard } from '@/components/shared/ProjectCard/ProjectCard';
 import { sanityFetch } from '@/sanity/lib/live';
 import { ALL_PROJECTS_QUERY } from '@/sanity/lib/query';
-import { Metadata } from 'next';
-import { notFound } from 'next/navigation';
-import { ProjectCard } from '@/components/shared/ProjectCard/ProjectCard';
+import { Hero } from './_sections/Hero';
 
 export const metadata: Metadata = {
   title: 'Deployments',
@@ -40,6 +40,7 @@ const DeploymentPage = async () => {
               excerpt: p.excerpt,
               repoUrl: p.repoUrl,
               prefix: p.prefix,
+              _updatedAt: p._updatedAt,
             }}
           />
         ))}

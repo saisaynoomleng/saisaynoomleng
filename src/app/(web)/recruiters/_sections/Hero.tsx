@@ -1,9 +1,9 @@
+import { cn } from 'cn';
+import Link from 'next/link';
 import { Bounded } from '@/components/shared/Bounded/Bounded';
 import { SectionEyebrow } from '@/components/shared/SectionEyebrow/SectionEyebrow';
 import { SectionTitle } from '@/components/shared/SectionTitle/SectionTitle';
 import { Button } from '@/components/ui/button';
-import { cn } from 'cn';
-import Link from 'next/link';
 
 export const Hero = ({ className }: { className?: string }) => {
   return (

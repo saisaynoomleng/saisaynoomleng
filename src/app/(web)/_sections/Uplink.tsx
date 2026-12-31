@@ -1,18 +1,19 @@
+import { cn } from 'cn';
 import { createContactForm } from '@/actions/contact-form.action';
 import { ContactForm } from '@/components/forms/ContactForm/ContactForm';
+import { SocialLinks } from '@/components/SocialLinks/SocialLinks';
 import { Bounded } from '@/components/shared/Bounded/Bounded';
 import { SectionEyebrow } from '@/components/shared/SectionEyebrow/SectionEyebrow';
 import { SectionTitle } from '@/components/shared/SectionTitle/SectionTitle';
-import { SocialLinks } from '@/components/SocialLinks/SocialLinks';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 
 type UplinkProps = {
   className?: string;
 };
 
-export const Uplink = () => {
+export const Uplink = ({ className }: UplinkProps) => {
   return (
-    <Bounded padding="none">
+    <Bounded padding="none" className={cn(className)}>
       <div className="space-y-2">
         <SectionEyebrow>Uplink</SectionEyebrow>
         <SectionTitle as="h2" size="md">

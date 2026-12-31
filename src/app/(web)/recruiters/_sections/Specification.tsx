@@ -1,3 +1,4 @@
+import { cn } from 'cn';
 import { Bounded } from '@/components/shared/Bounded/Bounded';
 import {
   Table,
@@ -7,8 +8,7 @@ import {
   TableRow,
 } from '@/components/ui/table';
 import { replaceUnderscore, toTitleCase } from '@/lib/utils';
-import { RECRUITER_PAGE_QUERY_RESULT } from '@/sanity/types';
-import { cn } from 'cn';
+import type { RECRUITER_PAGE_QUERY_RESULT } from '@/sanity/types';
 
 export type SpecificationProps = {
   className?: string;

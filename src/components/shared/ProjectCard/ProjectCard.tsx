@@ -6,10 +6,10 @@ import Link from 'next/link';
 import type React from 'react';
 import { useState } from 'react';
 import { TiMediaPlayOutline } from 'react-icons/ti';
+import { prefixNumber } from '@/lib/utils';
 import { urlFor } from '@/sanity/lib/image';
 import type { ALL_PROJECTS_QUERY_RESULT } from '@/sanity/types';
 import { ProjectLinks } from '../ProjectLinks/ProjectLinks';
-import { prefixNumber } from '@/lib/utils';
 
 type ProjectCardProps = {
   className?: string;
@@ -66,6 +66,7 @@ export const ProjectCard = ({
         </div>
 
         <button
+          type="button"
           onClick={() => setExpand((prev) => !prev)}
           className={cn(
             'text-primary flex items-center gap-x-0 transition-transform duration-200 ease-in-out max-md:self-end',

@@ -1,12 +1,12 @@
-import { Bounded } from '@/components/shared/Bounded/Bounded';
-import { SectionEyebrow } from '@/components/shared/SectionEyebrow/SectionEyebrow';
-import { SectionTitle } from '@/components/shared/SectionTitle/SectionTitle';
-import { SocialLinks } from '@/components/SocialLinks/SocialLinks';
-import { Button } from '@/components/ui/button';
-import { HOME_PAGE_QUERY_RESULT } from '@/sanity/types';
 import { cn } from 'cn';
 import Image from 'next/image';
 import Link from 'next/link';
+import { SocialLinks } from '@/components/SocialLinks/SocialLinks';
+import { Bounded } from '@/components/shared/Bounded/Bounded';
+import { SectionEyebrow } from '@/components/shared/SectionEyebrow/SectionEyebrow';
+import { SectionTitle } from '@/components/shared/SectionTitle/SectionTitle';
+import { Button } from '@/components/ui/button';
+import type { HOME_PAGE_QUERY_RESULT } from '@/sanity/types';
 
 type HeroProps = {
   className?: string;

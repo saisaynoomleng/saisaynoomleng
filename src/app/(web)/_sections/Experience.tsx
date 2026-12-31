@@ -1,11 +1,11 @@
+import { cn } from 'cn';
+import type React from 'react';
 import { Bounded } from '@/components/shared/Bounded/Bounded';
 import { ExperienceCard } from '@/components/shared/ExperienceCard/ExperienceCard';
 import { SectionEyebrow } from '@/components/shared/SectionEyebrow/SectionEyebrow';
 import { SectionTitle } from '@/components/shared/SectionTitle/SectionTitle';
 import { ScrollArea, ScrollBar } from '@/components/ui/scroll-area';
-import { HOME_PAGE_QUERY_RESULT } from '@/sanity/types';
-import { cn } from 'cn';
-import React from 'react';
+import type { HOME_PAGE_QUERY_RESULT } from '@/sanity/types';
 
 type ExperienceProps = {
   className?: string;

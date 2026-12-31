@@ -1,14 +1,14 @@
+import { cn } from 'cn';
+import Image from 'next/image';
+import Link from 'next/link';
+import type React from 'react';
 import { Bounded } from '@/components/shared/Bounded/Bounded';
 import { ProjectLinks } from '@/components/shared/ProjectLinks/ProjectLinks';
 import { SectionEyebrow } from '@/components/shared/SectionEyebrow/SectionEyebrow';
 import { SectionTitle } from '@/components/shared/SectionTitle/SectionTitle';
 import { prefixNumber } from '@/lib/utils';
 import { urlFor } from '@/sanity/lib/image';
-import { HOME_PAGE_QUERY_RESULT } from '@/sanity/types';
-import { cn } from 'cn';
-import Image from 'next/image';
-import Link from 'next/link';
-import React from 'react';
+import type { HOME_PAGE_QUERY_RESULT } from '@/sanity/types';
 
 type DeploymentProps = {
   className?: string;

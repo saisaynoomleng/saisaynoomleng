@@ -1,12 +1,12 @@
+import { cn } from 'cn';
+import { PortableText } from 'next-sanity';
+import type React from 'react';
 import { Bounded } from '@/components/shared/Bounded/Bounded';
 import { ProjectMetric } from '@/components/shared/ProjectMetric/ProjectMetric';
 import { SanityPortableText } from '@/components/shared/SanityPortableText/SanityPortableText';
 import { SectionEyebrow } from '@/components/shared/SectionEyebrow/SectionEyebrow';
 import { SectionTitle } from '@/components/shared/SectionTitle/SectionTitle';
-import { IDENTITY_PAGE_QUERY_RESULT } from '@/sanity/types';
-import { cn } from 'cn';
-import { PortableText } from 'next-sanity';
-import React from 'react';
+import type { IDENTITY_PAGE_QUERY_RESULT } from '@/sanity/types';
 
 const Badges = [
   { title: 'Designation', text: 'Full Stack Developer' },

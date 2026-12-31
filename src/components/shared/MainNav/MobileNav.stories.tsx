@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/nextjs-vite';
-import { mockNavigation } from '@/lib/mockData';
 import { expect } from 'storybook/test';
+import { mockNavigation } from '@/lib/mockData';
 import { MobileNav } from './MobileNav';
 
 const meta: Meta<typeof MobileNav> = {

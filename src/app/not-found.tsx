@@ -1,7 +1,7 @@
+import Link from 'next/link';
 import { Bounded } from '@/components/shared/Bounded/Bounded';
 import { SectionTitle } from '@/components/shared/SectionTitle/SectionTitle';
 import { Button } from '@/components/ui/button';
-import Link from 'next/link';
 
 const NotFoundPage = () => {
   return (

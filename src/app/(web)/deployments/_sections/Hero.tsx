@@ -1,7 +1,8 @@
+import { cn } from 'cn';
+import type React from 'react';
 import { Bounded } from '@/components/shared/Bounded/Bounded';
 import { SectionEyebrow } from '@/components/shared/SectionEyebrow/SectionEyebrow';
 import { SectionTitle } from '@/components/shared/SectionTitle/SectionTitle';
-import React from 'react';
 
 export const Hero = ({
   className,
@@ -9,7 +10,7 @@ export const Hero = ({
   className?: string;
 }): React.JSX.Element => {
   return (
-    <Bounded padding="none" spacing="sm">
+    <Bounded padding="none" spacing="sm" className={cn(className)}>
       <SectionEyebrow>Deployments</SectionEyebrow>
       <SectionTitle as="h1" size="md">
         From local development to production.

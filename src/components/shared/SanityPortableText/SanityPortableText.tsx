@@ -1,9 +1,9 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { PortableTextComponents } from 'next-sanity';
-import { TbFlowerFilled } from 'react-icons/tb';
 import { urlFor } from '@/sanity/lib/image';
-import { SectionTitle } from '../SectionTitle/SectionTitle';
+import SyntaxHighlighter from 'react-syntax-highlighter';
+import { nightOwl } from 'react-syntax-highlighter/dist/esm/styles/hljs';
 
 export const SanityPortableText: PortableTextComponents = {
   types: {
@@ -14,25 +14,46 @@ export const SanityPortableText: PortableTextComponents = {
             src={urlFor(props.value).format('webp').url()}
             alt={props.value?.alt ?? ''}
             fill
-            loading="lazy"
             sizes="(max-width: 300px) 66vw"
             className="mx-auto object-cover"
             preload
           />
         </div>
       ) : null,
+
+    code: ({ value }) =>
+      value?.code ? (
+        <SyntaxHighlighter language={value.language || 'text'} style={nightOwl}>
+          {value.code}
+        </SyntaxHighlighter>
+      ) : null,
   },
 
   marks: {
-    link: ({ value, children }) => {
-      const rel = !value.href.startsWith('/')
-        ? 'noreferrer noopener'
-        : undefined;
+    externalLink: ({ value, children }) => {
+      const rel = value?.href?.startsWith('/')
+        ? undefined
+        : 'noreferrer noopener';
 
       return (
         <Link
           href={value.href}
           rel={rel}
+          target={value?.blank ? '_blank' : '_self'}
+          className="text-accent underline underline-offset-2"
+        >
+          {children}
+        </Link>
+      );
+    },
+
+    internalLink: ({ value, children }) => {
+      const t = value?.target;
+      if (!t?.slug) return <>{children}</>;
+      const base = t._type === 'blog' ? '/blog' : '/projects';
+      return (
+        <Link
+          href={`${base}/${t.slug}`}
           className="text-accent underline underline-offset-2"
         >
           {children}
@@ -44,6 +65,20 @@ export const SanityPortableText: PortableTextComponents = {
       <span className="text-primary font-semibold">{children}</span>
     ),
     em: ({ children }) => <span className="italic">{children}</span>,
+    code: ({ children }) => (
+      <code className="text-primary border-primary border px-2 py-px">
+        {children}
+      </code>
+    ),
+    underline: ({ children }) => (
+      <span className="underline underline-offset-4">{children}</span>
+    ),
+    'strike-through': ({ children }) => (
+      <span className="line-through">{children}</span>
+    ),
+    highlight: ({ children }) => (
+      <span className="bg-primary text-background">{children}</span>
+    ),
   },
 
   list: {
@@ -64,9 +99,10 @@ export const SanityPortableText: PortableTextComponents = {
     normal: ({ children }) => <p>{children}</p>,
     h1: ({ children }) => <h1 className="text-primary">{children}</h1>,
     h2: ({ children }) => <h2 className="text-primary">{children}</h2>,
-    h3: ({ children }) => <h1 className="text-primary">{children}</h1>,
+    h3: ({ children }) => <h3 className="text-primary">{children}</h3>,
     h4: ({ children }) => <h4 className="text-primary">{children}</h4>,
     h5: ({ children }) => <h5 className="text-primary">{children}</h5>,
     h6: ({ children }) => <h6 className="text-primary">{children}</h6>,
+    blockquote: ({ children }) => <blockquote>{children}</blockquote>,
   },
 };

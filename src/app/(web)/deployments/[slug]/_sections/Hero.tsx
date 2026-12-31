@@ -1,3 +1,5 @@
+import { cn } from 'cn';
+import type React from 'react';
 import { Bounded } from '@/components/shared/Bounded/Bounded';
 import { ProjectLinks } from '@/components/shared/ProjectLinks/ProjectLinks';
 import { SectionEyebrow } from '@/components/shared/SectionEyebrow/SectionEyebrow';
@@ -9,8 +11,6 @@ import {
   TableCell,
   TableRow,
 } from '@/components/ui/table';
-import { cn } from 'cn';
-import React from 'react';
 
 type HeroProps = {
   className?: string;

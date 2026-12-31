@@ -1,8 +1,8 @@
+import type React from 'react';
+import { SocialLinks } from '@/components/SocialLinks/SocialLinks';
 import { Bounded } from '@/components/shared/Bounded/Bounded';
 import { SectionEyebrow } from '@/components/shared/SectionEyebrow/SectionEyebrow';
 import { SectionTitle } from '@/components/shared/SectionTitle/SectionTitle';
-import { SocialLinks } from '@/components/SocialLinks/SocialLinks';
-import React from 'react';
 
 export const Hero = (): React.JSX.Element => {
   return (

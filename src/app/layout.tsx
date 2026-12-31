@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import { Gugi, Space_Grotesk, Roboto } from 'next/font/google';
+import { Gugi, Roboto, Space_Grotesk } from 'next/font/google';
 import './globals.css';
 import { JsonLd } from '@/components/seo/json-ld';
 import { SanityLive } from '@/sanity/lib/live';

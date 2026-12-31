@@ -1,7 +1,7 @@
+import { cn } from 'cn';
 import { Bounded } from '@/components/shared/Bounded/Bounded';
 import { SectionTitle } from '@/components/shared/SectionTitle/SectionTitle';
-import { IDENTITY_PAGE_QUERY_RESULT } from '@/sanity/types';
-import { cn } from 'cn';
+import type { IDENTITY_PAGE_QUERY_RESULT } from '@/sanity/types';
 
 type StacksProps = {
   className?: string;

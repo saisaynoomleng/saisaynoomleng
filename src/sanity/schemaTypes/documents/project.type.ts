@@ -30,15 +30,18 @@ export const projectType = defineType({
     defineField({
       name: 'prefix',
       type: 'number',
+      validation: (r) => r.required(),
     }),
     defineField({
       name: 'isFeatured',
       type: 'boolean',
       initialValue: false,
+      validation: (r) => r.required(),
     }),
     defineField({
       name: 'startedAt',
       type: 'date',
+      validation: (r) => r.required(),
     }),
     defineField({
       name: 'endedAt',
@@ -52,7 +55,7 @@ export const projectType = defineType({
     defineField({
       name: 'stacks',
       type: 'array',
-      of: [{ type: 'string' }],
+      of: [{ type: 'string', validation: (r) => r.required() }],
     }),
     defineField({
       name: 'imageUrl',
@@ -143,35 +146,42 @@ export const projectType = defineType({
       name: 'problem',
       type: 'blockContent',
       group: 'content',
+      validation: (r) => r.required(),
     }),
     defineField({
       name: 'solution',
       type: 'blockContent',
       group: 'content',
+      validation: (r) => r.required(),
     }),
     defineField({
       name: 'architecture',
       type: 'blockContent',
       group: 'content',
+      validation: (r) => r.required(),
     }),
     defineField({
       name: 'tradeOff',
       type: 'blockContent',
       group: 'content',
+      validation: (r) => r.required(),
     }),
     defineField({
       name: 'nextVersion',
       type: 'blockContent',
       group: 'content',
+      validation: (r) => r.required(),
     }),
     defineField({
       name: 'walkthrough',
       type: 'blockContent',
       group: 'content',
+      validation: (r) => r.required(),
     }),
     defineField({
       name: 'seo',
       type: 'seo',
+      validation: (r) => r.required(),
     }),
   ],
   orderings: [

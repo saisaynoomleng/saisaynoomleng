@@ -1,3 +1,7 @@
+import type { Metadata } from 'next';
+import Image from 'next/image';
+import { notFound } from 'next/navigation';
+import { PortableText } from 'next-sanity';
 import { Bounded } from '@/components/shared/Bounded/Bounded';
 import { SanityPortableText } from '@/components/shared/SanityPortableText/SanityPortableText';
 import { SectionTitle } from '@/components/shared/SectionTitle/SectionTitle';
@@ -8,15 +12,11 @@ import {
   TableCell,
   TableRow,
 } from '@/components/ui/table';
-import { PageParams } from '@/lib/types';
+import type { PageParams } from '@/lib/types';
 import { formatDateUS } from '@/lib/utils';
 import { urlFor } from '@/sanity/lib/image';
 import { sanityFetch } from '@/sanity/lib/live';
 import { ALL_BLOGS_QUERY_ASC, BLOG_DETAIL_QUERY } from '@/sanity/lib/query';
-import { Metadata } from 'next';
-import { PortableText } from 'next-sanity';
-import Image from 'next/image';
-import { notFound } from 'next/navigation';
 
 const getData = async ({ params }: PageParams) => {
   const { data } = await sanityFetch({

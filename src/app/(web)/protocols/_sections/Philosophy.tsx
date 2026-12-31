@@ -1,10 +1,10 @@
+import { cn } from 'cn';
+import { PortableText } from 'next-sanity';
+import type React from 'react';
 import { Bounded } from '@/components/shared/Bounded/Bounded';
 import { SanityPortableText } from '@/components/shared/SanityPortableText/SanityPortableText';
 import { SectionTitle } from '@/components/shared/SectionTitle/SectionTitle';
-import { PROTOCOLS_PAGE_QUERY_RESULT } from '@/sanity/types';
-import { cn } from 'cn';
-import { PortableText } from 'next-sanity';
-import React from 'react';
+import type { PROTOCOLS_PAGE_QUERY_RESULT } from '@/sanity/types';
 
 type PhilosophyProps = {
   className?: string;

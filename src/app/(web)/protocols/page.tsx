@@ -1,13 +1,13 @@
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import type React from 'react';
 import { Bounded } from '@/components/shared/Bounded/Bounded';
-import { Metadata } from 'next';
-import { Hero } from './_sections/Hero';
-import { Flow } from './_sections/Flow';
-import React from 'react';
 import { sanityFetch } from '@/sanity/lib/live';
 import { PROTOCOLS_PAGE_QUERY } from '@/sanity/lib/query';
-import { notFound } from 'next/navigation';
-import { Principle } from './_sections/Principles';
+import { Flow } from './_sections/Flow';
+import { Hero } from './_sections/Hero';
 import { Philosophy } from './_sections/Philosophy';
+import { Principle } from './_sections/Principles';
 
 export const metadata: Metadata = {
   title: 'Protocols',

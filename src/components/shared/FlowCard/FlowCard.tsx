@@ -1,6 +1,6 @@
-import { PROTOCOLS_PAGE_QUERY_RESULT } from '@/sanity/types';
 import { cn } from 'cn';
-import React from 'react';
+import type React from 'react';
+import type { PROTOCOLS_PAGE_QUERY_RESULT } from '@/sanity/types';
 
 type FlowCardProps = {
   className?: string;

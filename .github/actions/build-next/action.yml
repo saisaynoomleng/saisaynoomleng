@@ -13,7 +13,6 @@ runs:
     - name: Setup pnpm, Node and install
       uses: pnpm/setup@v3
       with:
-        version: 12
         runtime: node@${{ inputs.node-version }}
         cache: true
         require-lockfile: true

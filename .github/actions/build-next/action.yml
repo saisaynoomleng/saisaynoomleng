@@ -1,0 +1,23 @@
+name: Build Next.js
+description: Install dependencies, lint, and build Next.js
+
+inputs:
+  node-version:
+    description: Node.js version
+    required: false
+    default: '26'
+
+runs:
+  using: composite
+  steps:
+    - name: Setup pnpm, Node and install
+      uses: pnpm/setup@v3
+      with:
+        version: 12
+        runtime: node@${{ inputs.node-version }}
+        cache: true
+        require-lockfile: true
+
+    - name: Build
+      run: pnpm run build
+      shell: bash

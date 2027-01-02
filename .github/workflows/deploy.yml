@@ -19,9 +19,14 @@ jobs:
           cache: true
           require-lockfile: true
 
-      - run: npm install -g vercel@latest
-      - run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
-      - run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+      - name: install vercel globally
+        run: npm install -g vercel@latest
+
+      - name: pull vercel env vars
+        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: build vercel
+        run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
 
       - name: upload artifact
         uses: actions/upload-artifact@v7

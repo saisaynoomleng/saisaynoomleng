@@ -25,4 +25,4 @@ jobs:
 
   deploy:
     runs-on: ubuntu-latest
-    need: build
+    needs: build

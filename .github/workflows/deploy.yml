@@ -19,10 +19,29 @@ jobs:
           cache: true
           require-lockfile: true
 
-      - name: build next.js
-        run: pnpm build
-        shell: bash
+      - name: build vercel
+        run: npm install -g vercel@latest
+        run: vercel pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
+        run: vercel build --prod --token=${{ secrets.VERCEL_TOKEN }}
+
+      - name: upload artifact
+        uses: actions/upload-artifact@v7
+        with:
+          name: vercel-output
+          path: .vercel/output
+          include-hidden-files: true
 
   deploy:
     runs-on: ubuntu-latest
     needs: build
+    env:
+      VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
+      VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/download-artifact@v7
+        with:
+          name: vercel-output
+          path: .vercel/output
+      - run: npm install -g vercel@latest
+      - run: vercel deploy --prebuilt --prod --token=${{ secrets.VERCEL_TOKEN }}
